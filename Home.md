@@ -3,15 +3,11 @@ In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtu
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
 
-### Hellorld! on the Centurion
-
-### Hellorld! on Minicomputers
-
-### Hellorld! on Microcomputers
-
-### Hellorld! on Homebrew Computers
-
-### Hellorld! on All The Things!
+## [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
+## [Hellorld! on Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
+## [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
+## [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
+## [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
 
 # "Hellorld!" on the Centurion
 The very first code written for the Centurion in probably 30 years was a simple "Hello World!" program that phire wrote in pure hexadecimal for me to type directly in using the Test Operating System. Unfortunately, when I was typing in the program, I got the location of my "o" confused, and after I typed in the first "o" from "Hello," I picked up starting after the second "o" in "World!" The result was "Hellorld!"
