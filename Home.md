@@ -1,7 +1,7 @@
 # Hellorld!
 In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtube.com/@UsagiElectric) YouTube channel began restoring a [Centurion minicomputer](https://github.com/Nakazoto/CenturionComputer/wiki). A typo during testing took on a life of its own and propagated across several YouTube channels related to retorcomoputing and homebrewing.
 
-ADD IMAGE HERE!
+![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
 
 ### Hellorld! on the Centurion
 
