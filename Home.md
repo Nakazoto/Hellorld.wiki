@@ -71,4 +71,19 @@ Let's break it down and figure out what's going on!
   * Now we're getting into the meat of the program. This is the subroutine that will print our Hellorld! to the screen. But first, we have to make sure the serial MUX is ready, and the first step to that is creating a mask that we can compare a status bit against. That mask is X'02', which we wrote out in Binary. This value is loaded into the A register byte, and the `=` means it's a literal load.
 * `          XAYB                     ; AL -> YL`
   * There isn't a load Y instruction, but we want our mask byte to live in the Y register. So we load it into A and then use XAYB to transfer the A register byte to the Y register.
-
+* `PNLOOP    LDBB+     X+             ; Load the next byte`
+  * We're creating a new label here we can loop back to called PNLOOP. And the first instruction of this loop is to Load the B register Byte with an indirect value. That value is the value currently stored at where the X register points. This is our tricky bit, because when we run a Jump SubRoutine instruction, the return vector is stored in the X register, so it's currently pointing at the bytes we laid down earlier with DW, DC and DB. The plus sign after X says to increment the X register by one after we've read the value in, moving it up to the next byte.
+'*           BZ        PNEND          ; If 0, we are done`
+  * If that byte we just read in is a 0, then we've hit our null terminator. BZ is a Branch if Zero instruction, and we'll branch to the label PNEND. If it's not zero, let's get to printing.
+* `PNWAIT    LDAB/     X'F200'        ; AL = MUX status byte`
+  * Another new label, another new loop! This loop is for waiting for the transmit buffer to clear up, and the first step in that is loading up what is stored in the transmit buffer. X'F200' is the MUX card MMIO port for reading the status byte. So, we'll read that byte in and store it in the A register.
+* `          ANDB      YL,AL          ; Check if transmit buffer empty`
+  * We then AND the A register byte with the Y register byte and store the result back in the A register. The Y register is still holding our mask from earlier, so this is our first step to checking that the buffer is empty.
+* `          BZ        PNWAIT         ; If not empty, loop`
+  * The MUX card status register sets the second bit if it's ready to go, but if that second bit isn't set, we'll AND our two bytes into a big 'ol zero, and if it's zero, we'll branch back up to PNWAIT and loop around again, checking and waiting.
+* `          STBB/     X'F201'        ; Store the character to the MUX data`
+  * If the bit did get set, let's go! The B register is storing our ASCII byte, so we'll store that byte into the MUX MMIO port for receiving a byte, which is X'F201'.
+* `          JMP       PNLOOP         ; Go to the next character`
+  * Then, we just do a relative jump back up to PNLOOP to grab the next character and start the whole process again!
+* `PNEND     RSR`
+  * Finally, here's our PNEND label that we jump to if that next character was a zero, and all it does is return from the subroutine.
