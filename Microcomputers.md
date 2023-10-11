@@ -10,7 +10,7 @@ $J 000E
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/SWTPC_Hex.jpg)
 
-# The Wangwriter
+## The Wangwriter
 The Wangwriter is a really interesting system because it's actually a full-fledged Z80 based computer with 96k of RAM masquerading as a word processor. However, without the system disk, the machine is essentially OS-less, making it just a very pretty paperweight. That is, unless you get crafty and take an archive disk, which has a "Not a System Disk" routine at the beginning of it, rewrite some bits and get it to print "Hellorld!" The code to get this done is actually quite intense, and we still have a lot to learn about the system, but it's going to be a properly fun project to dive into!
 
 [Check out more on the Wangwriter here.](https://github.com/Nakazoto/WangWriter5503/wiki)
