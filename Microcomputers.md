@@ -45,8 +45,8 @@ f4 48 45 4c 4c 4f 52 4c 44 21 00 00 b8 00 00 00
           mov es, ax                     ; copy into the segment register
           xor di, di                     ; we will be using ES:DI for writing
           
-CLS:      xor ax, ax                     ; clear AX
-          stosw                          ; copy AX to ES:DI, inc DI
+          xor ax, ax                     ; clear AX
+CLS:      stosw                          ; copy AX to ES:DI, inc DI
           cmp di, 0x7D0                  
           jle CLS                        ; are we less than 80*25?
 
@@ -59,7 +59,7 @@ PRINTS:   lodsb                          ; load byte from SS:SI into AL, inc SI
           cmp al, 0                      
           jne PRINTS                     ; have we printed the entire string?
 
-done:     jmp done
+DONE:     jmp DONE
           hlt                            ; end
 
 MESSAGE:  db "HELLORLD!",0               ; message to display
@@ -69,7 +69,6 @@ VGAMEM:   dw 0xB800                      ; top of (color) VGA Textmode
           dw 0xAA55                      ; place magic bootsector token
 
           times 0xB3E00 - ($ - $$) db 0  ; pad to 720KB
-
 ```
 
 
