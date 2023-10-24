@@ -108,3 +108,82 @@ str_hello:
 
 ```
 A SDCC based SDK for those machines is available on [HotKey's Github](https://github.com/hotkeymuc/vgldk).
+
+***
+
+## Multitech MPF-1 (aka Microprofessor).
+The MPF-1 was introduced in 1981 as a training board to teach the fundamentals of Z80 assembly in schools and colleges. Featuring a Z80-A running at 1.7MHz it supports 158 instructions, programmed as hex using a modest keyboard, and a 6 character 7-segment display to show various parameters about the system. It has a ROM monitor program that runs in the background. Admittedly this code does CALL the screen drawing routine, which reads in 6 bytes from an address starting at the location pointed at by register IX, with each byte broken down into binary coded segment positions.
+It uses a nested loop of XTHL (Stack exchange HL-HL') to slow the output to a readable speed. 
+HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
+
+![MPF-1 in middle of Hellorld](https://github.com/Nakazoto/Hellorld/assets/87023977/56d5c09d-0385-43f3-89a5-11fd4212834e)
+[Code](https://github.com/Nakazoto/Hellorld/files/13091212/HELLORLD.for.MPF1.txt)
+
+```
+1800	LD IX, &1850	DD 21 50 18		;Display register text string starts at &183C
+1804	LD A, &11	3E 11			;Length of text string
+1806	LD &1820, A	32 20 18		;Stick that into scratch memory at &1820
+
+1809	CALL &0624	CD 24 06		;Display what IX points to
+180C	CALL &1821	CD 21 18		;CALL the pause loop
+180F	LD A, &1820	3A 20 18		;Pull string position pointer in from memory
+1812	DEC A		3D			;Decrease text string pointer
+1813	LD &1820, A	32 20 18		;Save it in memory
+1816	JZ &1800	CA 00 18		;If Text string pointer is zero redo from start
+1819	INC IX		DD 2B			;If not, increase counter (dec to scroll other way)
+181B	JP &1809	C3 09 18		;Move to next character
+
+181E	NOP		00			;Gap
+181F	NOP		00			;Gap
+1820	SCRATCH MEMORY	00			;Text string position pointer
+
+1821	LD A, 15	3E 15			;Speed of scroll multiplier- secondary loop (loop multiplier)
+1823	LD B, A		47			;Load value into register B
+1824	LD A, 20	3E 20			;Speed of scroll loop- primary loop counter value
+1826	LD C, A		4F			;Load that value into register C. Loop will operate B*C times. One loop of C is appx 0.1s.
+
+1827	CALL &1832	CD 32 18		;Call the primary loop code to slow the output down.
+182A	DEC C		0D			;Decrease multiplier counter one time.
+182B	JNZ &182A	C2 2A 18		;Repeat calling the primary loop until multiplier reaches zero.
+182E	CALL &0624	CD 24 06		;Call Display routine again because loop code kills screen
+1831	RET		C9			;Return
+
+1832	XTHL		E3			;Stack Exchange HL-HL'  (Primary loop starts here)
+1833	XTHL		E3			;Stack Exchange HL-HL'
+1834	DEC B		05			;Decrease loop counter by one
+1835	CALL &0624	CD 24 06		;Call Display routine because XTHL kills screen
+1838	JNZ &1832	C2 32 18		;Loop until loop counter reaches zero
+183B	RET		C9			;Return
+
+183C	TEXT 		00			;Space
+			00			;Space
+			00			;Space
+			00			;Space
+			00			;Space
+			00			;Space
+			50			;!
+			B3			;D
+			85			;L
+			03			;R
+			BD			;O
+			85			;L
+			85			;L
+			8F			;E
+			37			;H
+			00			;Space
+			00			;Space
+			00			;Space
+			00			;Space
+			00			;Space
+1850			00			;Space
+```
+
+The Starts At position is far right memory location minus six empty spaces unless you want the screen to begin with text on. Calculate the number of characters you have and put that in as Length of Text String. It'll sit and loop by itself all day long.
+
+![Segment Calculator](https://github.com/Nakazoto/Hellorld/assets/87023977/ab4df320-bc85-42bc-b4e7-6fe5719f1554)
+
+From the Users Guide:- the Text data can be created using this- pick the segments, allocate them a 1 in the bitwise table, calculate the value in hex and insert it in memory for it to display.
+
+
+***
+
