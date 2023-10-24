@@ -151,8 +151,8 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 1832	XTHL		E3			;Stack Exchange HL-HL'  (Primary loop starts here)
 1833	XTHL		E3			;Stack Exchange HL-HL'
 1834	DEC B		05			;Decrease loop counter by one
-1835	CALL &0624	CD 24 06		;Call Display routine because XTHL kills screen
-1838	JNZ &1832	C2 32 18		;Loop until loop counter reaches zero
+1835	JNZ &1832	C2 32 18		;Loop until loop counter reaches zero
+1838	CALL &0624	CD 24 06		;Call Display routine because XTHL kills screen
 183B	RET		C9			;Return
 
 183C	TEXT 		00			;Space
