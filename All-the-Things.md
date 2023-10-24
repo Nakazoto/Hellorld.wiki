@@ -120,7 +120,7 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 [Code](https://github.com/Nakazoto/Hellorld/files/13091212/HELLORLD.for.MPF1.txt)
 
 ```
-1800	LD IX, &1850	DD 21 50 18		;Display register text string starts at &183C
+1800	LD IX, &1850	DD 21 50 18		;Display register text string starts at &184B
 1804	LD A, &11	3E 11			;Length of text string
 1806	LD &1820, A	32 20 18		;Stick that into scratch memory at &1820
 
@@ -130,7 +130,7 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 1812	DEC A		3D			;Decrease text string pointer
 1813	LD &1820, A	32 20 18		;Save it in memory
 1816	JZ &1800	CA 00 18		;If Text string pointer is zero redo from start
-1819	INC IX		DD 2B			;If not, increase counter (dec to scroll other way)
+1819	DEC IX		DD 2B			;If not, Decrease register pointer IX
 181B	JP &1809	C3 09 18		;Move to next character
 
 181E	NOP		00			;Gap
@@ -170,7 +170,7 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 			85			;L
 			8F			;E
 			37			;H
-			00			;Space
+184B			00			;Space
 			00			;Space
 			00			;Space
 			00			;Space
@@ -178,7 +178,8 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 1850			00			;Space
 ```
 
-The Starts At position is far right memory location minus six empty spaces unless you want the screen to begin with text on. Calculate the number of characters you have and put that in as Length of Text String. It'll sit and loop by itself all day long.
+The Starts At position is far right memory location minus six empty spaces unless you want the screen to begin with text on. Calculate the number of characters you have and put that in as Length of Text String. 
+IX is shifted down through memory locations, which displays the "window" of 6 characters.
 
 ![Segment Calculator](https://github.com/Nakazoto/Hellorld/assets/87023977/ab4df320-bc85-42bc-b4e7-6fe5719f1554)
 
