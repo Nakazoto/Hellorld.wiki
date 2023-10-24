@@ -120,7 +120,7 @@ HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
 [Code](https://github.com/Nakazoto/Hellorld/files/13091212/HELLORLD.for.MPF1.txt)
 
 ```
-1800	LD IX, &1850	DD 21 50 18		;Display register text string starts at &184B
+1800	LD IX, &1850	DD 21 4B 18		;Display register text string starts at &184B
 1804	LD A, &11	3E 11			;Length of text string
 1806	LD &1820, A	32 20 18		;Stick that into scratch memory at &1820
 
