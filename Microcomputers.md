@@ -23,3 +23,20 @@ C3 31 02 48 45 4C 4C 4F 52 4C 44 21 00
 3E 14 D3 44 3E 1F D3 45 3E 17 D3 46 C9 E1 E3 78 B1 28 02 ED B0 C9
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Wangwriter.jpg)
+
+## Intel 8088 (and compatibles)
+The Microcomputer we all know and love - it simply needs no introduction, Intel's very own 8088.
+This code here is designed to be run as a (floppy) boot-sector, about as bare metal as reasonably possible.
+We start at `0x7C00` for our text segment, while poking the (color) VGA memory at `0xB800` directly.
+The padding until offset `0x1FD` is truncated and is simply followed by the magic boot-sector byte `0x55AA`.
+Write this to your own floppy for some boot time shenanigans! 
+
+Code:
+```
+a1 2b 7c 8e c0 31 ff 31 c0 ab 81 ff d0 07 7e f7
+be 21 7c bf c6 07 b4 0f ac ab 3c 00 75 fa eb fe
+f4 48 45 4c 4c 4f 52 4c 44 21 00 00 b8 00 00 00
+```
+
+
+![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
