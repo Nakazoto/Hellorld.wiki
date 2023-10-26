@@ -73,3 +73,68 @@ VGAMEM:   dw 0xB800                      ; top of (color) VGA Textmode
 
 
 ![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
+
+## SAGE II 68000 (later known as Stride)
+This is a Motorola 68000 microcomputer from 1982 that my friend Dick Lord recently gave me explore for the nostalgia 80's computing. It has BASIC, Pascal, Fortran 77, and Modula-2, all of which I learned to program before I finished college. The first computer I owned was a Z80-based CP/M machine so as much as that operating system is still bizarre to me, at least it's familiar. This video seemed like a really good excuse to break out those rusty machine language programming skills and have some fun. We booted the 40 year old CP/M 68K disks with NO errors and the machine runs like a champ. I have since found a box of sealed, unopened floppy disks on Amazon (of course) and started making backups. I have also found backups on the internet but I currently have no way of making physical disks because I don't have any other machines with a 5-1/2" floppy drive.
+
+![SAGE-II](https://github.com/Nakazoto/Hellorld/assets/22845408/ca4ccae7-813d-4f63-af06-1190bc0dd7f3)
+
+I did two versions of the code, the first uses a BIOS call to print to the terminal and the second uses the CP/M BDOS function to do the same thing...I just wanted to understand how do that in assembly...
+
+AS68 BIOS version
+
+```
+* Hellorld
+* by Erich Whitney
+* October 2023
+* Sage II
+* CP/M AS68 BIOS Version
+                .text
+                .globl  _init
+_init:  lea     txtstr,a0
+loop:   move.b  (a0)+,d0
+        beq     lend
+        trap    #10
+        bra     loop
+        lend:   rts
+txtstr: .dc.b   "Hellorld!",13,10,0
+        .end
+```
+
+Code: 
+```
+41F8 000E 1018 6704 4E4A 60F8 4E75
+4865 6C6C 6F72 6C64 210D 0A00
+```
+
+AS68 BDOS Version
+
+```
+* Hellorld
+* by Erich Whitney
+* October 2023
+* Sage II
+* CP/M 68K BDOS Version
+                .text
+                .globl  _init
+_init:  lea     txtstr,a0
+loop:   move.b  (a0)+,d1
+        beq     lend
+        move.w  #$2,d0
+        trap    #2
+        bra     loop
+        lend:   rts
+        .data
+txtstr: .dc.b   "Hellorld!",13,10,0
+        .end
+```
+
+Code: (note in this version the second word of the code has to be edited to point to the data segment wherever it gets stored in memory)
+```
+.text
+41F8 0000 1218 6708 303C 0002 4E42 60F4 4E75  
+.data
+4865 6C6C 6F72 6C64 210D 0A00
+```
+![Hellorld-Screenshot](https://github.com/Nakazoto/Hellorld/assets/22845408/5215ebee-64e2-4edb-8747-1b703a250a38)
+
