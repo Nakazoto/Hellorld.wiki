@@ -5,7 +5,7 @@ In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtu
 
 However, a few rules:
 1. The program needs to be as low level as possible using just assembly or raw machine code through a memory monitor.
-2. We're really looking to highlight unique or rare machines.
+2. We're really looking to highlight it running on real hardware that unique or rare.
 
 With that said, scroll on down for links to "Hellorld!" on all sorts of epic stuff!
 
