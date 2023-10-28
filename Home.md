@@ -1,13 +1,30 @@
 # Hellorld!
-In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtube.com/@UsagiElectric) YouTube channel began restoring a [Centurion minicomputer](https://github.com/Nakazoto/CenturionComputer/wiki). A typo during testing took on a life of its own and propagated across several YouTube channels related to retorcomoputing and homebrewing.
+In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtube.com/@UsagiElectric) YouTube channel began restoring a [Centurion minicomputer](https://github.com/Nakazoto/CenturionComputer/wiki). A typo during testing took on a life of its own and propagated across several YouTube channels related to retorcomoputing and homebrewing. 
+
+"HELLORLD!" as a test phrase actually makes a lot of sense as it's 7-segment display friendly, really opening up the number of devices that it can run on. If you have "HELLORLD!" running on a unique machine, this Wiki is publicly editable, so feel free to add it!
+
+However, a few rules:
+1. The program needs to be as low level as possible using just assembly or raw machine code through a memory monitor.
+2. We're really looking to highlight unique or rare machines.
+
+With that said, scroll on down for links to "Hellorld!" on all sorts of epic stuff!
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
 
 ## [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
+The full story on how this madness began!
+
 ## [Hellorld! on Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
+Minicomputers are decidedly not "mini" by today's standards, but I just love seeing large scale systems run "Hellorld!"
+
 ## [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
+Microcomputers changed the world, but now we get to change microcomputers by running "Hellorld!" on them!
+
 ## [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
+Homebrews showcase some of the greatest skill and design ingenuity you'll ever see in this hobby, and it's even cooler when they run "Hellorld!"
+
 ## [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
+"Hellorld!" can be run on so, so much - calculators, trainers, multimeters, if it has a display, let's get "Hellorld!" on it!
 
 # "Hellorld!" on the Centurion
 The very first code written for the Centurion in probably 30 years was a simple "Hello World!" program that phire wrote in pure hexadecimal for me to type directly in using the Test Operating System. Unfortunately, when I was typing in the program, I got the location of my "o" confused, and after I typed in the first "o" from "Hello," I picked up starting after the second "o" in "World!" The result was "Hellorld!"
