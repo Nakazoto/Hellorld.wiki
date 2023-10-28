@@ -26,6 +26,9 @@ Homebrews showcase some of the greatest skill and design ingenuity you'll ever s
 ## [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
 "Hellorld!" can be run on so, so much - calculators, trainers, multimeters, if it has a display, let's get "Hellorld!" on it!
 
+## [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
+These are implementations that are almost there. Perhaps you can lend a helping hand!
+
 # "Hellorld!" on the Centurion
 The very first code written for the Centurion in probably 30 years was a simple "Hello World!" program that phire wrote in pure hexadecimal for me to type directly in using the Test Operating System. Unfortunately, when I was typing in the program, I got the location of my "o" confused, and after I typed in the first "o" from "Hello," I picked up starting after the second "o" in "World!" The result was "Hellorld!"
 
