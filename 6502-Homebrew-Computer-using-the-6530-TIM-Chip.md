@@ -6,8 +6,11 @@ This is the hand complied machine code:
 
 And here is the code as entered into the 6502:
 .M  1000 A0 00 B9 11 10 F0 07 20
+
 .M  1008 C6 72 C8 4C 02 10 00 0E
+
 .M  1010 10 20 48 45 4C 4C 4F 52
+
 .M  1018 4C 44 21 00 07 00 0B 02
 
 For more information; please see my YouTube video: https://youtu.be/tdzJDQhEao0
