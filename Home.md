@@ -11,23 +11,25 @@ With that said, scroll on down for links to "Hellorld!" on all sorts of epic stu
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
 
-## [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
+### [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
 The full story on how this madness began!
 
-## [Hellorld! on Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
+### [Hellorld! on Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
 Minicomputers are decidedly not "mini" by today's standards, but I just love seeing large scale systems run "Hellorld!"
 
-## [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
+### [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
 Microcomputers changed the world, but now we get to change microcomputers by running "Hellorld!" on them!
 
-## [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
+### [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
 Homebrews showcase some of the greatest skill and design ingenuity you'll ever see in this hobby, and it's even cooler when they run "Hellorld!"
 
-## [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
+### [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
 "Hellorld!" can be run on so, so much - calculators, trainers, multimeters, if it has a display, let's get "Hellorld!" on it!
 
-## [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
+### [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
 These are implementations that are almost there. Perhaps you can lend a helping hand!
+
+INSERT PICTURE HERE!!
 
 # "Hellorld!" on the Centurion
 The very first code written for the Centurion in probably 30 years was a simple "Hello World!" program that phire wrote in pure hexadecimal for me to type directly in using the Test Operating System. Unfortunately, when I was typing in the program, I got the location of my "o" confused, and after I typed in the first "o" from "Hello," I picked up starting after the second "o" in "World!" The result was "Hellorld!"
