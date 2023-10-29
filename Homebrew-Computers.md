@@ -35,7 +35,7 @@ Code:
 000000E0   FF FF FF FF  FF FF FF FF  FF FF FF FF  FF FF FF FF  ................
 000000F0   FF FF FF FF  FF FF FF FF  FF FF 0D FF  0D FF 0D FF  ................
 ```
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Barnacle%20Thing/barnacle2.jpg)
+[Full schematic available here!](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Barnacle%20Thing/6502_lv8153.pdf)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Barnacle%20Thing/barnacle1.jpg)
 
