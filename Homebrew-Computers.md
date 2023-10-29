@@ -1,4 +1,10 @@
 # Hellorld! on Homebrew Computers
+There's nothing I love more than seeing the ingenuity and heart poured into homebrew computers - except for seeing "Hellorld!" running on said homebrews! If you have a computer that you built from scratch, this is 100% the place for it. Entries are in alphabetical order.
+
+Quick links:
+| | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| | | | |
 
 ## The Sharman CPU
 In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
