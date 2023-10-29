@@ -4,7 +4,7 @@ This is a page dedicated to seeing "Hellorld!" run on Microcomputers. The classi
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| DEC Rainbow | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) |
+| [DEC Rainbow](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#dec-rainbow) | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) |
 | [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) | | | |
 
 ## DEC Rainbow
