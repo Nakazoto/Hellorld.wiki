@@ -44,6 +44,40 @@ end
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/RC2014Pro.jpg)
 
+## Interis 64
+The [Interis 64](https://github.com/interis64) has some pretty impressive specifications for a homebrew:
+* Zilog Z80 CPU at 7.4MHz
+* 32KB System ROM
+* 64KB SRAM
+* PS/2 Keyboard Support
+* RS-232 Serial Port
+* Battery-backed SRAM and Realtime Clock
+* Four expansion card slots
+The expansion slots in particular are quite neat, priming the system for future expansion. Of course, the most important expansion is running "Hellorld!" which it does with ease!
+
+Code:
+```
+     ORG  $1000          ; Start address
+     LD   HL, Hellorld   ; Load the pointer
+     LD   A, $06         ; $06 is the ROM system call for PrintChar
+     LD   ($FFFF),A      ; Set the system call ID
+Loop:
+     LD   A,(HL)         ; Get character at HL
+     OR   A              ; Is it $00?
+     RET  Z              ; If so, then we're at the end and can return
+     RST  $10            ; Execute the ROM system call to print it
+     INC  HL             ; Next character
+     JR   Loop           ; Continue until $00
+Hellorld:
+     DB   $0D
+     DB   $0A
+     DB   "Hellorld!"
+     DB   $00
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Cajun%20Cs%20Iternis64/interis64.JPG)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Cajun%20Cs%20Iternis64/interis64Hex.JPG)
+
 ## James Sharman's CPU
 In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
 
