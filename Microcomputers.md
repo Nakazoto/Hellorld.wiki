@@ -1,6 +1,11 @@
 # Hellorld! on Microcomputers
 This is a page dedicated to seeing "Hellorld!" run on Microcomputers. The classification of microcomputer can sometimes get a little blurry, but we'll try to stick with what is traditionally considered a micro here. Listings are in alphabetical order.
 
+Quick links:
+| | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) | [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) |
+
 ## SAGE II 68000 (later known as Stride)
 This is a Motorola 68000 microcomputer from 1982 that my friend Dick Lord recently gave me (ecwhitney42) to explore for the nostalgia of 80's computing. It has BASIC, Pascal, Fortran 77, and Modula-2, all of which I learned to program before I finished college. The first computer I owned was a Z80-based CP/M machine so as much as that operating system is still bizarre to me, at least it's familiar. [This video](https://youtu.be/gQ6mwbTGXGQ) seemed like a really good excuse to break out those rusty machine language programming skills and have some fun. We booted the 40 year old CP/M 68K disks with NO errors and the machine runs like a champ. I have since found a box of sealed, unopened floppy disks on Amazon (of course) and started making backups. I have also found backups on the internet but I currently have no way of making physical disks because I don't have any other machines with a 5-1/2" floppy drive.
 
