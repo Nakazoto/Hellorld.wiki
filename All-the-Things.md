@@ -80,6 +80,18 @@ IX is shifted down through memory locations, which displays the "window" of 6 ch
 
 From the Users Guide:- the Text data can be created using this- pick the segments, allocate them a 1 in the bitwise table, calculate the value in hex and insert it in memory for it to display.
 
+## Psion Organiser II LZ
+The Psion Organiser launched in 1984 and was marketed as a full-on pocket computer. The Oragniser 2 shown here was released in 1986 as the successor the Organiser 1. The 2 was rocking an 8-bit Hitachi 6301 family processor, 64kb of battery backed RAM, and datapak support for expansion. The keyboard was “much improved” over the 1 model, but, you know, that still looks daunting. Which is even more impressive that Staven managed to get it to Hellorld! The code is just a string of raw hexadecimal that I have absolutely zero clue what means, but Staven has a Github dedicated to the project with all sorts of wonderful information.
+
+[ Click here for Staven’s Github on this project](https://codeberg.org/Storkman/hellorld-psion2/src/branch/master).
+
+Code:
+```
+CE0000200A48454C4C4F524C44210086193F14A600084D27043F1020F63F4839
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Psion.jpg)
+
 ## VTech Genius Leader 4000 (aka. PreComputer)
 The "Genius Leader" is a line of Z80 based learning computers, known in the US as "PreComputer". If an (E)EPROM contains the correct signature, the machine happily executes any Z80 code you throw at it. This "hellorld!" does not use firmware ROM syscalls to display the text, but instead communicates with the LCD controller directly. That's why the code must include the whole HD44780 initialization code.
 
