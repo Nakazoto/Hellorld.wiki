@@ -1,6 +1,11 @@
 # Hellorld! on Minicomputers
 This is a page dedicated to "Hellorld!" running on minicomputers. What exactly classifies a computer as a "minicomputer" is sometimes a little blurry, but in general, we're focusing on large scale systems that aren't quite full on mainframes. Entries are in alphabetical order.
 
+Quick links:
+| | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | | |
+
 ## MERA-400
 The MERA-400 is a 16-bit Polish minicomputer from the mid 70s. See [here](https://mera400.pl/files/mera400-introduction.pdf) for more details and [here](https://mera400.pl/Galeria) for some pictures.
 
