@@ -17,6 +17,8 @@ a1 2b 7c 8e c0 31 ff 31 c0 ab 81 ff d0 07 7e f9
 be 21 7c bf c6 07 b4 0f ac ab 3c 00 75 fa eb fe
 f4 48 45 4c 4c 4f 52 4c 44 21 00 00 b8 00 00 00
 ```
+![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
+
 ## Sega SG-1000
 The Sega SG-1000 is the predecessor the famous Master System and rocks the venerable Zilog Z80 with a TMS9918 VDP. Seatsafetyswitch over on the Discord got fired up about writing some assembly for it and came up with this masterpiece! The assembly could potentially run on a Master System or Genesis if, and I quote, "you're willing to get really weird with it." I'm 100% on-board if someone wants to get "weird" with it and get some Hellorld! on a Genesis!
 
@@ -57,4 +59,3 @@ VGAMEM:   dw 0xB800                      ; top of (color) VGA Textmode
 
           times 0xB3E00 - ($ - $$) db 0  ; pad to 720KB
 ```
-![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
