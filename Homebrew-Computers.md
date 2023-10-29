@@ -220,6 +220,7 @@ This is a very cool homebrew in that it is fully on breadboard’s, drawing insp
 
 Here is a small snippet of code:
 ```
+...
 000286  0111                ;Set port B as outputs
 000287  0111                LCDPIO_SET_B_OUT
 000288  0111  3E CF         	ld a, LCDPIO_Mode3
@@ -238,6 +239,7 @@ Here is a small snippet of code:
 000303  0123                LCDPIO_A_OUT
 000304  0123  D3 00         	out (LCDPIO_A_Data), a
 000305  0125  C9            ret
+...
 ```
 Full code available at [this link](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/TestNuke/testnuke.asm).
 
