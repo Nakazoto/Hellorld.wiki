@@ -22,6 +22,34 @@ Code:
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Rainbow.jpg)
 
+## Northstar Advantage
+The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true dual-boot system that could boot CP/M or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
+
+Sage wrote a bare-metal version of “Hellorld!” that runs on the Z80 processor along with an NSGDOS version that runs on the 8088 processor. 
+
+Check this link for Sage’s Github on the project.
+
+Code:
+```
+          LXI       D,MSG
+          CALL      PRINT
+          CALL      RESTART
+          HLT
+PRINT:
+          LDAX      D
+          CPI       0
+          RZ
+          MOV       B,A
+          MVI       A,0
+          CALL      COUT
+          INX       D
+          JMP       PRINT
+MSG:
+          'HELLORLD!',CR,LF,0
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Northstar.jpg)
+
 ## SAGE II 68000 (later known as Stride)
 This is a Motorola 68000 microcomputer from 1982 that my friend Dick Lord recently gave me (ecwhitney42) to explore for the nostalgia of 80's computing. It has BASIC, Pascal, Fortran 77, and Modula-2, all of which I learned to program before I finished college. The first computer I owned was a Z80-based CP/M machine so as much as that operating system is still bizarre to me, at least it's familiar. [This video](https://youtu.be/gQ6mwbTGXGQ) seemed like a really good excuse to break out those rusty machine language programming skills and have some fun. We booted the 40 year old CP/M 68K disks with NO errors and the machine runs like a champ. I have since found a box of sealed, unopened floppy disks on Amazon (of course) and started making backups. I have also found backups on the internet but I currently have no way of making physical disks because I don't have any other machines with a 5-1/2" floppy drive.
 
