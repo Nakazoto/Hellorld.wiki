@@ -9,7 +9,7 @@ However, a few rules:
 
 With that said, scroll on down for links to "Hellorld!" on all sorts of epic stuff!
 
-![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
+![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Asm.jpg)
 
 ### [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
 The full story on how this madness began!
@@ -29,14 +29,12 @@ Homebrews showcase some of the greatest skill and design ingenuity you'll ever s
 ### [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
 These are implementations that are almost there. Perhaps you can lend a helping hand!
 
-INSERT PICTURE HERE!!
-
 # "Hellorld!" on the Centurion
+![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex.jpg)
+
 The very first code written for the Centurion in probably 30 years was a simple "Hello World!" program that phire wrote in pure hexadecimal for me to type directly in using the Test Operating System. Unfortunately, when I was typing in the program, I got the location of my "o" confused, and after I typed in the first "o" from "Hello," I picked up starting after the second "o" in "World!" The result was "Hellorld!"
 
 I think it's simultaneously beautiful and hilarious that the first code written for the Centurion in so long had a bug in it. But, I love it all the same and "Hellorld!" is the new gold standard in my book!
-
-ADD IMAGE HERE!
 
 ## The Code
 The code is incredibly simple:
@@ -54,6 +52,8 @@ Let's break it down!
   * This is a simple Jump direct to the address of 0x8001, which is the beginning of the of the DIAG board ROM program.
 
 ## The Better Code
+![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex2.jpg)
+
 However, we're using a print to screen routine that already exists on the DIAG board. We can do better!
 ```
           TITLE     'HELLORLD'
