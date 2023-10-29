@@ -215,6 +215,34 @@ DD 21 00 00 DD 7E 33 FE 00 28 07 D3 01 DD 23 C3
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PIX80.jpg)
 
+## Test_Nuke's Z80 Breadboard Computer
+This is a very cool homebrew in that it is fully on breadboard’s, drawing inspiration from Ben Eater’s series. However, instead of a 6502, this one uses a Z80, PIO, CIA, 32k SRAMs, and an AT28C256 ROM. Ben Eater wasn’t the only inspiration however, the RC2014 also lent a hand. Clocked at 1 MHz, it’s a pretty impressive little breadboard homebrew. The million dollar question though is “can breadboards ‘Hellorld’?” And the answer is a resounding yes! The code is quite long, coming in at 351 lines, but it’S beautifully baremetal.
+
+Here is a small snippet of code:
+```
+000286  0111                ;Set port B as outputs
+000287  0111                LCDPIO_SET_B_OUT
+000288  0111  3E CF         	ld a, LCDPIO_Mode3
+000289  0113  D3 03         	out (LCDPIO_B_Command), a
+000290  0115  3E 00         	ld a, LCDPIO_Mode3OUT
+000291  0117  D3 03         	out (LCDPIO_B_Command), a
+000292  0119  C9            ret
+000294  011A                ;Set port B as inputs
+000295  011A                LCDPIO_SET_B_IN
+000296  011A  3E CF         	ld a, LCDPIO_Mode3
+000297  011C  D3 03         	out (LCDPIO_B_Command), a
+000298  011E  3E FF         	ld a, LCDPIO_Mode3IN
+000299  0120  D3 03         	out (LCDPIO_B_Command), a
+000300  0122  C9            ret
+000302  0123                ;Transmit to port a
+000303  0123                LCDPIO_A_OUT
+000304  0123  D3 00         	out (LCDPIO_A_Data), a
+000305  0125  C9            ret
+```
+Full code available at [this link](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/TestNuke/testnuke.asm).
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/TestNuke/TestNuke.jpg)
+
 ## Tholin's 2650
 I love homebrew computers, but I love homebrew's that use weird, unconventional chips even more, and Tholin's computer is the perfect embodiment of that. At the heart of the machine is a Signetics 2650, an 8-bit microprocessor from 1975 that has some pretty weird design elements, especially when it comes to addressing. With comparatively so few of them actually made it's really awesome to see one of them being put to use in a homebrew! Tholin goes in to a lot more detail on this quirky chip and their entire homebrew system at the link below, but the real question is "Will it Hellorold!"? You bet!
 
