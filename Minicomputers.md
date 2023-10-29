@@ -1,19 +1,8 @@
 # Hellorld! on Minicomputers
-
-## SEL810A
-Aint nothing like getting an oil and gas pipeline mini-computer from the 60s to print "Hellorld!" which is exactly what SomeComputerGuy did, and it's every bit as glorious as it sounds! Not only that, he got it to literally print using an ASR33 teletype as the terminal! The SEL810A is a beautiful "little" minicomputer that's actually built using discrete transistor cards that plug into wire-wrapped backplanes. The machine is surprisingly reliable for creeping up on 70 years old, and it's an absolute work of art inside!
-
-[Here's a video of this very SEL810A running Lunar Lander](https://youtu.be/L743MjJthHY)
-
-Code:
-
-![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A_code.png)
-
-![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A.jpg)
+This is a page dedicated to "Hellorld!" running on minicomputers. What exactly classifies a computer as a "minicomputer" is sometimes a little blurry, but in general, we're focusing on large scale systems that aren't quite full on mainframes. Entries are in alphabetical order.
 
 ## MERA-400
-
-MERA-400 is a 16-bit Polish minicomputer from the mid 70s. See [here](https://mera400.pl/files/mera400-introduction.pdf) for more details and [here](https://mera400.pl/Galeria) for some pictures.
+The MERA-400 is a 16-bit Polish minicomputer from the mid 70s. See [here](https://mera400.pl/files/mera400-introduction.pdf) for more details and [here](https://mera400.pl/Galeria) for some pictures.
 
 Below is the assembly code for a simple "HELLORLD!" written in ASSM syntax - this is the original MERA-400 assembler:
 ```
@@ -78,4 +67,13 @@ Finally, this is the result of "HELLORLD!" running on MERA-400 with a MERA 7953N
 
 <img src="https://github.com/Nakazoto/Hellorld/assets/1270167/43d43d9a-84c8-48c4-92a4-b221e62c722c" width="800">
 
+## SEL810A
+Aint nothing like getting an oil and gas pipeline mini-computer from the 60s to print "Hellorld!" which is exactly what SomeComputerGuy did, and it's every bit as glorious as it sounds! Not only that, he got it to literally print using an ASR33 teletype as the terminal! The SEL810A is a beautiful "little" minicomputer that's actually built using discrete transistor cards that plug into wire-wrapped backplanes. The machine is surprisingly reliable for creeping up on 70 years old, and it's an absolute work of art inside!
 
+[Here's a video of this very SEL810A running Lunar Lander](https://youtu.be/L743MjJthHY)
+
+Code:
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A_code.png)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A.jpg)
