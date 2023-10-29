@@ -25,14 +25,13 @@ C3 31 02 48 45 4C 4C 4F 52 4C 44 21 00
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Wangwriter.jpg)
 
 ## SAGE II 68000 (later known as Stride)
-This is a Motorola 68000 microcomputer from 1982 that my friend Dick Lord recently gave me explore for the nostalgia 80's computing. It has BASIC, Pascal, Fortran 77, and Modula-2, all of which I learned to program before I finished college. The first computer I owned was a Z80-based CP/M machine so as much as that operating system is still bizarre to me, at least it's familiar. This video seemed like a really good excuse to break out those rusty machine language programming skills and have some fun. We booted the 40 year old CP/M 68K disks with NO errors and the machine runs like a champ. I have since found a box of sealed, unopened floppy disks on Amazon (of course) and started making backups. I have also found backups on the internet but I currently have no way of making physical disks because I don't have any other machines with a 5-1/2" floppy drive.
+This is a Motorola 68000 microcomputer from 1982 that my friend Dick Lord recently gave me (ecwhitney42) to explore for the nostalgia of 80's computing. It has BASIC, Pascal, Fortran 77, and Modula-2, all of which I learned to program before I finished college. The first computer I owned was a Z80-based CP/M machine so as much as that operating system is still bizarre to me, at least it's familiar. [This video](https://youtu.be/gQ6mwbTGXGQ) seemed like a really good excuse to break out those rusty machine language programming skills and have some fun. We booted the 40 year old CP/M 68K disks with NO errors and the machine runs like a champ. I have since found a box of sealed, unopened floppy disks on Amazon (of course) and started making backups. I have also found backups on the internet but I currently have no way of making physical disks because I don't have any other machines with a 5-1/2" floppy drive.
 
 ![SAGE-II](https://github.com/Nakazoto/Hellorld/assets/22845408/ca4ccae7-813d-4f63-af06-1190bc0dd7f3)
 
-I did two versions of the code, the first uses a BIOS call to print to the terminal and the second uses the CP/M BDOS function to do the same thing...I just wanted to understand how do that in assembly...
+I did two versions of the code, the first uses a BIOS call to print to the terminal and the second uses the CP/M BDOS function to do the same thing. I just wanted to understand how do that in assembly.
 
 AS68 BIOS version
-
 ```
 * Hellorld
 * by Erich Whitney
@@ -58,7 +57,6 @@ Code:
 ```
 
 AS68 BDOS Version
-
 ```
 * Hellorld
 * by Erich Whitney
