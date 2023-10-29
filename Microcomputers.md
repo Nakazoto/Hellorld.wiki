@@ -23,14 +23,18 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Rainbow.jpg)
 
 ## Northstar Advantage
-The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true dual-boot system that could boot CP/M or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
+The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true tri-boot system that could boot CP/M, NS-GDOS, or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
 
-Sage wrote a bare-metal version of “Hellorld!” that runs on the Z80 processor along with an NSGDOS version that runs on the 8088 processor. 
+Sage wrote a bare-metal version of “Hellorld!” that runs on the Z80 processor along with an NS-GDOS version that runs on the Z80 processor. 
 
 [Check this link for Sage’s Github on the project](https://github.com/sage-etcher/nsadv-hellorld/tree/main).
 
 Code:
 ```
+COUT      EQU       0F80DH
+RESTART   EQU       0F828H
+
+          ORG       00000H
           LXI       D,MSG
           CALL      PRINT
           CALL      RESTART
@@ -45,7 +49,7 @@ PRINT:
           INX       D
           JMP       PRINT
 MSG:
-          'HELLORLD!',CR,LF,0
+          'HELLORLD!',0DH,0AH,0
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Northstar.jpg)
