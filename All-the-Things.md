@@ -1,4 +1,14 @@
 # Hellorld! on All the Things
+One of the greatest things about "Hellorld!" is it's really friendly for being displayed on all sorts of interesting displays, even 7-segment LED displays. This page is dedicated to getting all sorts of wild things to show "Hellorld!" Entries are in alphabetical order.
+
+Quick links:
+| | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+|  |  | | |
+
+
+Multitech MPF-1 (aka Microprofessor)
+VTech Genius Leader 4000 
 
 ## VTech Genius Leader 4000 (aka. PreComputer)
 The "Genius Leader" is a line of Z80 based learning computers, known in the US as "PreComputer". If an (E)EPROM contains the correct signature, the machine happily executes any Z80 code you throw at it. This "hellorld!" does not use firmware ROM syscalls to display the text, but instead communicates with the LCD controller directly. That's why the code must include the whole HD44780 initialization code.
@@ -111,7 +121,7 @@ A SDCC based SDK for those machines is available on [HotKey's Github](https://gi
 
 ***
 
-## Multitech MPF-1 (aka Microprofessor).
+## Multitech MPF-1 (aka Microprofessor)
 The MPF-1 was introduced in 1981 as a training board to teach the fundamentals of Z80 assembly in schools and colleges. Featuring a Z80-A running at 1.7MHz it supports 158 instructions, programmed as hex using a modest keyboard, and a 6 character 7-segment display to show various parameters about the system. It has a ROM monitor program that runs in the background. Admittedly this code does CALL the screen drawing routine, which reads in 6 bytes from an address starting at the location pointed at by register IX, with each byte broken down into binary coded segment positions.
 It uses a nested loop of XTHL (Stack exchange HL-HL') to slow the output to a readable speed. 
 HELLORLD! does not fit in 6 characters, so the scroll was deemed necessary.
