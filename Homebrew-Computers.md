@@ -6,18 +6,18 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | | | | |
 
-## The Sharman CPU
-In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
 
-Code: 
 
-`0000: 50 0B 06 00 27 05 02 06 E1 5F 60 48 65 6C 6C 6F 72 6C 64 21 0D 0A`
+## Catelyn's 6502 Testbed
+Sometimes you gotta build a computer to test things for your computer. Catelyn did just that with the 6502 Testbed seen here. At the heart is a 65C02, which is hidden under the address decode board alongside a 65C22 and 32K of RAM (only 16k is accessible in the current configuration). Above that are two ROMs, one is 512k of Flash (though only 32k is currently accessible) and the other is decoder for the 7-segment displays. Over on the bottom right is a 16C550 UART chip, which, along with the address decoding logic board, is removable to allow for more configurability for testing. While it may just be a testbed for something even cooler in the works, it can still "Hellorld!" with the best of them!
 
-[James Sharman's Excellent Channel](https://www.youtube.com/c/weirdboyjim)
-
-[The Sharman CPU Running Hellorld!](https://youtu.be/cKe8Qtyswo4)
-
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Sharman_Hex.jpg)
+Code:
+```
+W2800: 48 65 6C 6C 6F 72 6C 64 21 0D 0A 00 00
+W2000: A9 28 A2 00 20 17 81 60
+G2000
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Catemon.jpg)
 
 ## Jayne's 6502 Homebrew
 I always love seeing Hellorld on homebrew systems, and this one is a really clean homebrew! The board itself is based on a Western Design Centre 65C02, clocked at 4MHz (though it can go to 14MHz), along with a 65C22 VIA and 65C51 ACIA for terminal communication. There is 128k of flash ROM (flash is cheap compared to EEPROM), but only the top 20k is actually decoded. Likewise with the RAM, only 40k of the 128k is usable. The 4k in-between AC00-ACFF is for I/O. Address decoding is done by a ATF16V8 programmable logic chip (GAL), and allows the memory map to be changed simply by burning a new GAL.
@@ -34,17 +34,21 @@ Code:
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Jayne.jpg)
 
-## The BBZ80
-This is a cool little Homebrew built by ZephyrZ80. If the name of the homebrew and the name of the mad scientist who built it didn't give it away, it's a Z80 based computer running at 10MHz with 32KB of SRAM, 8KB of NVRAM, and a Z85C30 SCC acting as a UART connection for input and output. What's really cool though is it's all currently living on a breadboard, and I always love seeing breadboard computers!
+## MAGI-B 2015
+This one is unique among the homebrew world for one very big reason, but first, the main specs. It's a Z80 based homebrew running at 1.834MHz with 32k of RAM and ROM and an 8251 USART for serial communication with a terminal. But if you look closely, the text on the screen isn't being printed by serial communication, it's coming from a full on TMS9918 Video Display Processor! The very same VDP used in the venerable TI-99, a system I have [a particular soft spot for](https://youtu.be/VPdfSVC9P4Y). This particular setup uses an SRAM chip to give the 9918 VDP access to 16k of video memory. It also uses a PATA port for mass storage, a PIO for future keyboard support and expansion, as well as an SN76489 for some audio shenanigans that are in the works (another TI chip, so another point from me!). 
 
-Code:
+Code (this is just the code for the first two letters):
 ```
-8000: 21 0C 80 7E A7 28 04 D7 23 18 F8 CF 0D 0A 48 45
-8010: 4C 4C 4F 52 4C 44 21 00 1A 1A 1A 1A 1A 1A 1A 1A
+LD HL, 0x0800 ;NAME TABLE BASE
+LD A, 0x28 ;H
+CALL VDP_WRITEADDR
+LD HL, 0x0801
+LD A, 0x25 ;E
+CALL VDP_WRITEADDR
 ```
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/BBZ80.jpg)
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magi-B_2015.jpg)
 
-## PIX80
+## PixelBrush's PIX80
 The PIX80 is a very cool little homebrew designed by PixelBrush. It's designed to be as simple as possible so anyone can get their own version of it up and running using a minimum number of chips. It's helping to break down the barrier of entry for homebrews, and that makes it very special in my book! At it's core, it just needs a Z80 based CPU, 32k of ROM and 32k of RAM, but there are several working and planned peripherals like an LCD display, PS/2 keyboard port, RS-232, VGA and more.
 
 [Check out PixelBrush's Wiki on the PIX80 here!](https://github.com/OfficialPixelBrush/Pix80/wiki)
@@ -83,6 +87,20 @@ C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
 
+## The Sharman CPU
+In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
+
+Code: 
+
+`0000: 50 0B 06 00 27 05 02 06 E1 5F 60 48 65 6C 6C 6F 72 6C 64 21 0D 0A`
+
+[James Sharman's Excellent Channel](https://www.youtube.com/c/weirdboyjim)
+
+[The Sharman CPU Running Hellorld!](https://youtu.be/cKe8Qtyswo4)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Sharman_Hex.jpg)
+
+
 ## Tholin's 2650
 I love homebrew computers, but I love homebrew's that use weird, unconventional chips even more, and Tholin's computer is the perfect embodiment of that. At the heart of the machine is a Signetics 2650, an 8-bit microprocessor from 1975 that has some pretty weird design elements, especially when it comes to addressing. With comparatively so few of them actually made it's really awesome to see one of them being put to use in a homebrew! Tholin goes in to a lot more detail on this quirky chip and their entire homebrew system at the link below, but the real question is "Will it Hellorold!"? You bet!
 
@@ -94,17 +112,6 @@ Code:
 6F 72 6C 64 21 0D 0A 00
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Tholin.jpg)
-
-## 6502 Testbed
-Sometimes you gotta build a computer to test things for your computer. Catelyn did just that with the 6502 Testbed seen here. At the heart is a 65C02, which is hidden under the address decode board alongside a 65C22 and 32K of RAM (only 16k is accessible in the current configuration). Above that are two ROMs, one is 512k of Flash (though only 32k is currently accessible) and the other is decoder for the 7-segment displays. Over on the bottom right is a 16C550 UART chip, which, along with the address decoding logic board, is removable to allow for more configurability for testing. While it may just be a testbed for something even cooler in the works, it can still "Hellorld!" with the best of them!
-
-Code:
-```
-W2800: 48 65 6C 6C 6F 72 6C 64 21 0D 0A 00 00
-W2000: A9 28 A2 00 20 17 81 60
-G2000
-```
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Catemon.jpg)
 
 ## Zolatron64
 The Zolatron64, designed and built by the very capable MSpeculatrix, is easily one of the most beautiful homebrews I've seen yet.  But it's no slouch from a hardware perspective either. Here's a breakdown of each card:
@@ -152,16 +159,12 @@ end
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/RC2014Pro.jpg)
 
-## MAGI-B 2015
-This one is unique among the homebrew world for one very big reason, but first, the main specs. It's a Z80 based homebrew running at 1.834MHz with 32k of RAM and ROM and an 8251 USART for serial communication with a terminal. But if you look closely, the text on the screen isn't being printed by serial communication, it's coming from a full on TMS9918 Video Display Processor! The very same VDP used in the venerable TI-99, a system I have [a particular soft spot for](https://youtu.be/VPdfSVC9P4Y). This particular setup uses an SRAM chip to give the 9918 VDP access to 16k of video memory. It also uses a PATA port for mass storage, a PIO for future keyboard support and expansion, as well as an SN76489 for some audio shenanigans that are in the works (another TI chip, so another point from me!). 
+## ZephyrZ80's BBZ80
+This is a cool little Homebrew built by ZephyrZ80. If the name of the homebrew and the name of the mad scientist who built it didn't give it away, it's a Z80 based computer running at 10MHz with 32KB of SRAM, 8KB of NVRAM, and a Z85C30 SCC acting as a UART connection for input and output. What's really cool though is it's all currently living on a breadboard, and I always love seeing breadboard computers!
 
-Code (this is just the code for the first two letters):
+Code:
 ```
-LD HL, 0x0800 ;NAME TABLE BASE
-LD A, 0x28 ;H
-CALL VDP_WRITEADDR
-LD HL, 0x0801
-LD A, 0x25 ;E
-CALL VDP_WRITEADDR
+8000: 21 0C 80 7E A7 28 04 D7 23 18 F8 CF 0D 0A 48 45
+8010: 4C 4C 4F 52 4C 44 21 00 1A 1A 1A 1A 1A 1A 1A 1A
 ```
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magi-B_2015.jpg)
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/BBZ80.jpg)
