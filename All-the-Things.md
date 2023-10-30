@@ -151,6 +151,11 @@ TXT:           | F014: 48 45 4C 4C | 'HELLORLD!' and a CR in ASCII
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD2.jpg)
 
+## Oscilloscope (analog)
+An analog oscilloscope isn't a computer but it does have a CRT and thus it can display Hellord. This series of coordinates was painstakingly made by hand-tracing points in Inkscape and then cleaning it up in a spreadsheet. When converted to WAV sample data and connecting the analog output to the X-Y inputs on an oscilloscope the vector graphic is displayed.
+![Hellord displayed on oscilloscope](https://github.com/eDoc2020/hellord-xyscope/raw/main/hellord-on-hitachi-scope.jpg)
+More details and the actual file on eDoc2020's [project page](https://github.com/eDoc2020/hellord-xyscope). David, you are free to copy it to your repo if desired.
+
 ## Protec Microsystems PRO-83
 The Protect Microsystems PRO-80 was released in 1981 and in 1983 was updated to the PRO-83. Finding information on this trainer is very difficult indeed as it was quite rare. The PRO-80 featured a Z80 microprocessor, 1KB of RAM (expandable up to 2KB), 1KB EPROM with the memory monitor, 2 parallel I/O ports, audio cassette interface, 16-key Hex with 8 additional keys, and a 6-position Hex display. The PRO-83 is very similar indeed, using the same display, keyboard, processor, etc. 
 
