@@ -80,6 +80,26 @@ IX is shifted down through memory locations, which displays the "window" of 6 ch
 
 From the Users Guide:- the Text data can be created using this- pick the segments, allocate them a 1 in the bitwise table, calculate the value in hex and insert it in memory for it to display.
 
+## Multitech MPF-1P (w/ VFD)
+Normally, I try to avoid duplicate entries on systems, but not only is the code pretty dramatically different, this particular MPF-1 has a gorgeous Vacuum Fluorescent Display! The code does lean on system calls, so it is an interesting contrast to the MPF-1 shown above, which appears to be a bit more bare metal. 
+
+Code:
+```
+  CALL  CLEAR  | F000: CD B9 09    | Clear Display
+  LD HL,TXT    | F003: 21 14 F0    | Load pointer to text data to HL register
+  CALL  MSG    | F006: CD CA 09    | Write text at HL pointer until Carriage-Return
+  LD IX,DISPBF | F009: DD 21 2C FF | Load pointer to display buffer into IX register
+  CALL  SCAN   | F00E: CD 46 02    | Wait for the user to press a key
+  JP    PRI_MPF| F011: C3 00 00    | Jump back to the start of the monitor
+TXT:           | F014: 48 45 4C 4C | 'HELLORLD!' and a CR in ASCII
+  'HELLORLD!\N'| F018: 4F 52 4C 44 | 
+               | F01C: 21 0D       | 
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD1.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD2.jpg)
+
 ## Psion Organiser II LZ
 The Psion Organiser launched in 1984 and was marketed as a full-on pocket computer. The Oragniser 2 shown here was released in 1986 as the successor the Organiser 1. The 2 was rocking an 8-bit Hitachi 6301 family processor, 64kb of battery backed RAM, and datapak support for expansion. The keyboard was “much improved” over the 1 model, but, you know, that still looks daunting. Which is even more impressive that Staven managed to get it to Hellorld! The code is just a string of raw hexadecimal that I have absolutely zero clue what means, but Staven has a Github dedicated to the project with all sorts of wonderful information.
 
