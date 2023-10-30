@@ -100,6 +100,71 @@ TXT:           | F014: 48 45 4C 4C | 'HELLORLD!' and a CR in ASCII
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD2.jpg)
 
+## Protec Microsystems PRO-83
+The Protect Microsystems PRO-80 was released in 1981 and in 1983 was updated to the PRO-83. Finding information on this trainer is very difficult indeed as it was quite rare. The PRO-80 featured a Z80 microprocessor, 1KB of RAM (expandable up to 2KB), 1KB EPROM with the memory monitor, 2 parallel I/O ports, audio cassette interface, 16-key Hex with 8 additional keys, and a 6-position Hex display. The PRO-83 is very similar indeed, using the same display, keyboard, processor, etc. 
+
+The big question though - can it Hellorld? You bet it can!
+
+Check a [video of it running here](https://youtu.be/DYbtP1FoEdE?si=4BSRgfne0jWMuTXf).
+
+Code:
+```
+[1000] 21 33 10     Start:        LD    HL, Data                ; Point at the start of our string 
+[1003] 06 0e                      LD    B, $0E                  ; Number of times to scroll before restarting 
+[1005] c5           ScrollLoop:   PUSH  BC                      ; Preserve the scroll counter
+[1006] 06 10                      LD    B, $10                  ; Number of times to redraw the display before scrolling 
+[1008] c5           DrawAllChars: PUSH  BC                      ; Preserve the redraw counter 
+[1009] 06 06                      LD    B, $06                  ; Increment the character pointer by 6 
+[100b] 23                         INC   HL                      ;  (cont.) 
+[100c] 10 fd                      DJNZ  $ - 1                   ;  (cont.) 
+[100e] 3e fe                      LD    A, $FE                  ; Start with the right-most character 
+[1010] 06 06                      LD    B, $06                  ; Iterate 6 times 
+[1012] d3 48        DrawNextChar: OUT   ($48), A                ; Set enable the character 
+[1014] f5                         PUSH  AF                      ; Preserve the character mask 
+[1015] 7e                         LD    A, (HL)                 ; Load the character data 
+[1016] d3 4c                      OUT   ($4C), A                ; Output the character data 
+[1018] c5                         PUSH  BC                      ; Preserve the character counter 
+[1019] 06 00                      LD    B, $00                  ; Set up a delay counter 
+[101b] 10 fe                      DJNZ  $                       ; Delay here while the display is on 
+[101d] c1                         POP   BC                      ; Restore the character counter 
+[101e] 3e 00                      LD    A, $00                  ; Load a blank character 
+[1020] d3 4c                      OUT   ($4C), A                ; Clear the current character 
+[1022] f1                         POP   AF                      ; Restore the character mask 
+[1023] 07                         RLCA                          ; Shift to the next character to the left  
+[1024] 2b                         DEC   HL                      ; Decrement the character pointer 
+[1025] 10 eb                      DJNZ  DrawNextChar            ; Do it again. 
+[1027] c1                         POP   BC                      ; Restore the redraw counter 
+[1028] 10 de                      DJNZ  DrawAllChars            ; Go back to redraw the display 
+[102a] c1                         POP   BC                      ; Restore the scroll counter
+[102b] 05                         DEC   B                       ; Decrement the scroll counter 
+[102c] ca 00 10                   JP    Z, Start                ; Done scrolling? Start over! 
+[102f] 23                         INC   HL                      ; Otherwise, increment the character pointer 
+[1030] c3 05 10                   JP    ScrollLoop              ; And do it all again 
+
+[1033] 00           Data:         DB 0x00                       ; Blank 
+[1034] 00                         DB 0x00                       ; Blank 
+[1035] 00                         DB 0x00                       ; Blank 
+[1036] 00                         DB 0x00                       ; Blank 
+[1037] 00                         DB 0x00                       ; Blank 
+[1038] 00                         DB 0x00                       ; Blank 
+[1039] 76                         DB 0x76                       ; H 
+[103a] 79                         DB 0x79                       ; E 
+[103b] 38                         DB 0x38                       ; L 
+[103c] 38                         DB 0x38                       ; L 
+[103d] 3f                         DB 0x3F                       ; O 
+[103e] 50                         DB 0x50                       ; r 
+[103f] 38                         DB 0x38                       ; L 
+[1040] 5e                         DB 0x5E                       ; d 
+[1041] 00                         DB 0x00                       ; Blank 
+[1042] 00                         DB 0x00                       ; Blank 
+[1043] 00                         DB 0x00                       ; Blank 
+[1044] 00                         DB 0x00                       ; Blank 
+[1045] 00                         DB 0x00                       ; Blank 
+[1046] 00                         DB 0x00                       ; Blank 
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/PRO-83.jpg)
+
 ## Psion Organiser II LZ
 The Psion Organiser launched in 1984 and was marketed as a full-on pocket computer. The Oragniser 2 shown here was released in 1986 as the successor the Organiser 1. The 2 was rocking an 8-bit Hitachi 6301 family processor, 64kb of battery backed RAM, and datapak support for expansion. The keyboard was “much improved” over the 1 model, but, you know, that still looks daunting. Which is even more impressive that Staven managed to get it to Hellorld! The code is just a string of raw hexadecimal that I have absolutely zero clue what means, but Staven has a Github dedicated to the project with all sorts of wonderful information.
 
