@@ -26,6 +26,40 @@ f4 48 45 4c 4c 4f 52 4c 44 21 00 00 b8 00 00 00
 ```
 ![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
 
+## Intel x86 Assembly
+Like the 8088, this is for x86 based machines and written by the very capable Alice. It's great code, just looking for a unique machine or homebrew to run on!
+
+Code:
+```
+org 0x7c00
+bits 16
+
+main:
+    cli
+    cld
+    xor ax, ax
+    mov ds, ax
+    mov ah, 0x0e
+    mov si, string
+
+loop:
+    lodsb
+    or al, al
+    jz hltloop
+    int 0x10
+    jmp loop
+
+hltloop:
+    hlt
+    jmp hltloop
+
+string:
+    db 'Hellorld!',0
+
+times 510-($-$$) db 0
+dw 0xAA55
+```
+
 ## Sega SG-1000
 The Sega SG-1000 is the predecessor the famous Master System and rocks the venerable Zilog Z80 with a TMS9918 VDP. Seatsafetyswitch over on the Discord got fired up about writing some assembly for it and came up with this masterpiece! The assembly could potentially run on a Master System or Genesis if, and I quote, "you're willing to get really weird with it." I'm 100% on-board if someone wants to get "weird" with it and get some Hellorld! on a Genesis!
 
