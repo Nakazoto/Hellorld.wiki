@@ -7,6 +7,56 @@ Quick links:
 | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | 
 | [VTech Genius Leader 4000 ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | | | |
 
+## Fluke Digital Multimeter
+This is my kind of crazy! Getting Hellorld! running on bonkers things is 100% up my alley, but a digital multimeter is taking it to an extreme that makes me smile ear-to-ear. The Fluke 45 is based upon a HD6303Y CPU from Hitachi, has a 16 bit address bus and 8 bit data bus. Hiding out on that address/data bus is a 64kb not-reprogrammable ROM, so Pengi got to work making an adapter to stuff an 8kB AT28C64B EEPROM in place and get the multimeter to do some tricky things.
+
+[The whole process is outlined here on Pengi's github.](https://github.com/pengi/hellorld-fluke45).
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Fluke_rom_board.jpg)
+
+Code:
+The code is a couple hundred lines long, and [available in its entirety here](https://github.com/pengi/hellorld-fluke45/blob/develop/src/hellorld.asm). Included below is a short excerpt.
+```
+...
+disp_d:
+                TSX
+                LDAB    $02,X              ; All calls use the same top argument
+                PSHB
+
+                JSR     disp_clear_digit
+
+                LDAA    #1
+                PSHA
+                JSR     disp_set_segment
+                PULA
+
+                LDAA    #2
+                PSHA
+                JSR     disp_set_segment
+                PULA
+
+                LDAA    #3
+                PSHA
+                JSR     disp_set_segment
+                PULA
+
+                LDAA    #4
+                PSHA
+                JSR     disp_set_segment
+                PULA
+
+                LDAA    #6
+                PSHA
+                JSR     disp_set_segment
+                PULA
+
+                PULB
+                RTS
+...
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Fluke.jpg)
+
 ## Multitech MPF-1 (aka Microprofessor)
 The MPF-1 was introduced in 1981 as a training board to teach the fundamentals of Z80 assembly in schools and colleges. Featuring a Z80-A running at 1.7MHz it supports 158 instructions, programmed as hex using a modest keyboard, and a 6 character 7-segment display to show various parameters about the system. It has a ROM monitor program that runs in the background. Admittedly this code does CALL the screen drawing routine, which reads in 6 bytes from an address starting at the location pointed at by register IX, with each byte broken down into binary coded segment positions.
 It uses a nested loop of XTHL (Stack exchange HL-HL') to slow the output to a readable speed. 
