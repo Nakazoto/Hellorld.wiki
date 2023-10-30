@@ -24,6 +24,42 @@ a1 2b 7c 8e c0 31 ff 31 c0 ab 81 ff d0 07 7e f9
 be 21 7c bf c6 07 b4 0f ac ab 3c 00 75 fa eb fe
 f4 48 45 4c 4c 4f 52 4c 44 21 00 00 b8 00 00 00
 ```
+
+Assembly:
+```asm
+          org 0x7C00                     ; bootsector is copied to 7C00 by BIOS
+
+          mov ax, [VGAMEM]               ; set the top of VGA memory
+          mov es, ax                     ; copy into the segment register
+          xor di, di                     ; we will be using ES:DI for writing
+          
+          xor ax, ax                     ; clear AX
+CLS:      stosw                          ; copy AX to ES:DI, inc DI
+          cmp di, 0x7D0                  
+          jle CLS                        ; are we less than 80*25?
+
+          mov si, MESSAGE                ; string start byte pointer
+          mov di, 0x7C6                  ; start at row 12, col 71
+          mov ah, 0xF                    ; set color 7, high intensity
+PRINTS:   lodsb                          ; load byte from SS:SI into AL, inc SI
+          stosw                          ; copy AX to ES:DI, inc DI
+
+          cmp al, 0                      
+          jne PRINTS                     ; have we printed the entire string?
+
+DONE:     jmp DONE
+          hlt                            ; end
+
+MESSAGE:  db "HELLORLD!",0               ; message to display
+VGAMEM:   dw 0xB800                      ; top of (color) VGA Textmode 
+
+          times 0x1FE - ($ - $$) db 0    ; pad a maximum of 510 bytes          
+          dw 0xAA55                      ; place magic bootsector token
+
+          times 0xB3E00 - ($ - $$) db 0  ; pad to 720KB
+```
+
+
 ![8088](https://github.com/Nakazoto/Hellorld/assets/321592/ce0f568f-ab34-4d31-a05c-19565505978a)
 
 ## Intel x86 Assembly
@@ -68,35 +104,3 @@ Code:
 It's actually too long to paste here in its entirety, but check out the [full Assembly file by clicking here!](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_Code.asm)
 
 ![](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_ASM.png)
-```asm
-          org 0x7C00                     ; bootsector is copied to 7C00 by BIOS
-
-          mov ax, [VGAMEM]               ; set the top of VGA memory
-          mov es, ax                     ; copy into the segment register
-          xor di, di                     ; we will be using ES:DI for writing
-          
-          xor ax, ax                     ; clear AX
-CLS:      stosw                          ; copy AX to ES:DI, inc DI
-          cmp di, 0x7D0                  
-          jle CLS                        ; are we less than 80*25?
-
-          mov si, MESSAGE                ; string start byte pointer
-          mov di, 0x7C6                  ; start at row 12, col 71
-          mov ah, 0xF                    ; set color 7, high intensity
-PRINTS:   lodsb                          ; load byte from SS:SI into AL, inc SI
-          stosw                          ; copy AX to ES:DI, inc DI
-
-          cmp al, 0                      
-          jne PRINTS                     ; have we printed the entire string?
-
-DONE:     jmp DONE
-          hlt                            ; end
-
-MESSAGE:  db "HELLORLD!",0               ; message to display
-VGAMEM:   dw 0xB800                      ; top of (color) VGA Textmode 
-
-          times 0x1FE - ($ - $$) db 0    ; pad a maximum of 510 bytes          
-          dw 0xAA55                      ; place magic bootsector token
-
-          times 0xB3E00 - ($ - $$) db 0  ; pad to 720KB
-```
