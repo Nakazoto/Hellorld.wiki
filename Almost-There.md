@@ -6,6 +6,13 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Intel 8088](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-8088-and-compatibles) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | | |
 
+## Apple II
+The Apple II itself is not exactly a rare or unique machine, but I'm a sucker for a fully kitted out original machine. An early Apple II with Sanyo VM-2409 and proper disk drive (essentially recreating the original Apple II ad from 1977) could definitely find a place! If you happen to have this exact setup, Mouse over on the Discord has written some excellent code that could work on it!
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Almost%20There/Apple21.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Almost%20There/Apple22.png)
+
 ## Intel 8088 (and compatibles)
 The Microcomputer we all know and love - it simply needs no introduction, Intel's very own 8088. This code here is designed to be run as a (floppy) boot-sector, about as bare metal as reasonably possible. We start at `0x7C00` for our text segment, while poking the (color) VGA memory at `0xB800` directly. The padding until offset `0x1FD` is truncated and is simply followed by the magic boot-sector byte `0x55AA`.
 
