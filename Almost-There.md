@@ -109,7 +109,7 @@ More details and the actual file on eDoc2020's [project page](https://github.com
 ## PDP-12
 SpaceHobo over on the Discord did some pretty amazing work getting "Hellorld!" to run a PDP-12! Unfortunately, we haven't managed to get this to run on the real deal germanium just yet. If anyone out there has a PDP-12, give this a go!
 
-[Full code with comments available here](https://zork.net/git/SpaceHobo/hellorld-pdp12/src/branch/main/helrld.pa)!
+[Full code with comments available here](https://zork.net/git/SpaceHobo/hellorld-pdp12)!
 
 Code:
 ```
