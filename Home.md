@@ -57,8 +57,6 @@ Let's break it down!
 ## The Better Code
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Asm.jpg)
 
-![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex2.jpg)
-
 However, we're using a print to screen routine that already exists on the DIAG board. We can do better!
 ```
           TITLE     'HELLORLD'
@@ -84,6 +82,9 @@ Which breaks down into pure hexadecimal as:
 ```
 7B 0D 8D 8A C8 C5 CC CC CF D2 CC C4 A1 00 00 80 02 4C C5 41 14 0C 81 F2 00 42 71 14 F9 E1 F2 01 73 F0 09
 ```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Centurion_Hex2.jpg)
+
 Let's break it down and figure out what's going on!
 * `          TITLE     'HELLORLD'`
 * `ZHELLORLD BEGIN     X'1000'`
