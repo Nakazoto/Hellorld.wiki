@@ -109,18 +109,51 @@ More details and the actual file on eDoc2020's [project page](https://github.com
 ## PDP-12
 SpaceHobo over on the Discord did some pretty amazing work getting "Hellorld!" to run a PDP-12! Unfortunately, we haven't managed to get this to run on the real deal germanium just yet. If anyone out there has a PDP-12, give this a go!
 
+[Full code with comments available here](https://zork.net/git/SpaceHobo/hellorld-pdp12/src/branch/main/helrld.pa)!
+
 Code:
 ```
-<html><body>
-<!--StartFragment-->
-
 / helrld.pa, by Nick Moffitt <nick@zork.net>
---
 
+	LINC=6141	/ Instruction to switch to LINC mode
+	PDP=2		/ Instruction to switch back to PDP-8 mode
 
-<code class="code-inner">$</code><!--EndFragment-->
-</body>
-</html>
+	HORIZ=1		/ LINC register 1, for horizontal position
+	HALFCH=2	/ LINC register 2, points to each half of character
+
+	*200		/ Standard starting page for instructions.
+	
+	JMP HLRLD	/ Everything from here to HELRLD is data.
+
+DATA,	1077; 7710	/H
+	4577; 4145	/E
+	0177; 0301	/L
+	0177; 0301	/L
+	4177; 7741	/O
+	4477; 3146	/R
+	0177; 0301	/L
+	4177; 3641	/D
+	7500; 0000	/!
+
+	DATA-1		/ Pointer to our text patterns
+	0334 		/ Initial horizontal value
+HLRLD,	CLA
+	TAD HLRLD-1	/ Load initial horizontal position
+	DCA HORIZ	/ and put it in LINC register 1
+	TAD HLRLD-2	/ Get our DATA pointer
+	DCA HALFCH	/ Put it in the pattern register
+
+PUTCH,  LINC
+	1762		/ DSC I 2
+	PDP
+
+	/ The DSC instruction pre-increments the bitmap "register"
+	TAD I HALFCH	/ Take a look at the value we printed.
+	SNA		/ If it's zero,
+	JMP HLRLD	/ then we're done.  Refresh!
+	CLA		/ Otherwise reset vertical to 0
+	JMP PUTCH	/ And display it
+$
 ```
 
 ## Sega SG-1000
