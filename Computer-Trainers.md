@@ -6,6 +6,82 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | |
 
+## Rockwell AIM-65
+The Rockwell AIM-65 was introduced in 1978 as a 6502 trainer. Interestingly, it is quite similar to the KIM-1, only with more features and capability. Unlike most other trainers, it has a Built-in full-sized QWERTY keyboard, a 20 character alphanumeric LED display (16 segments), an integrated 20 character thermal printer, and a 20 mA current-loop serial interface that can be adapted to RS-232. With a 6502, 6522, 4kB of RAM, and five sockets for expanded ROM, it's a quite capable little machine. But can it "Hellorld!"? You betcha!
+
+Code:
+```
+==0000
+       .OPT LIS, GEN, NOE
+
+; WRITTEN FOR THE AIM-65
+; BY JOHN JONES OCTOBER 2023
+
+; ENTRY ADDRS OF USED MONITOR SUBROUTINES
+; ---------------------------------------
+==0000 CRLF=$E9F0
+==0000 OUTALL=$E9BC
+==0000 CRCK=$EA24
+
+; MAIN PROGRAM
+; ------------
+; START ADDRESS
+==0000
+       *=$0200
+
+==0200
+; OUTPUT A CR AND LF TO ACTIVE OUTPUT DEVICE
+20F0E9 JSR CRLF
+
+; LOAD #FF INTO X SO IT CAN INC FROM #00
+A2FF   LDX #$FF
+
+; START OF LOOP TO LOAD AND OUTPUT MSG1 CHARS
+==0205 LOOP1
+
+; INCREMENT X
+E8     INX
+
+; LOAD X CHAR OF MSG1 INTO A
+BD1702 LDA MSG1,X
+
+; CHECK IF CHAR IS THE TERMINATING CHAR (;)
+C93B   CMP #';'
+
+; IF TERMINATING CHAR DETECTED BRANCH TO PRT
+F006   BEQ PRT
+
+; OUTPUT CONTENT OF A TO DEFAULT OUTPUT DEVICE AS ASCII
+20BCE9 JSR OUTALL
+
+; JUMP BACK TO START OF LOOP
+4C0502 JMP LOOP1
+
+==0213 PRT
+; OUTPUT PRINT BUFFER
+2024EA JSR CRCK
+60     RTS
+
+; MESSAGE TO PRINT
+; ----------------
+==0217 MSG1
+2048   .BYT ' HELLORLD!;'
+454C
+4C4F
+524C
+44213B
+
+; END DIRECTIVE
+; ----------------
+       .END
+```
+
+Which gives us a trifecta of output, on the hex displays, the integrated printer and on the terminal!
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/AIM-65_1.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/AIM-65_2.jpg)
+
 ## Multitech MPF-1 (aka Microprofessor)
 The MPF-1 was introduced in 1981 as a training board to teach the fundamentals of Z80 assembly in schools and colleges. Featuring a Z80-A running at 1.7MHz it supports 158 instructions, programmed as hex using a modest keyboard, and a 6 character 7-segment display to show various parameters about the system. It has a ROM monitor program that runs in the background. Admittedly this code does CALL the screen drawing routine, which reads in 6 bytes from an address starting at the location pointed at by register IX, with each byte broken down into binary coded segment positions.
 It uses a nested loop of XTHL (Stack exchange HL-HL') to slow the output to a readable speed. 
