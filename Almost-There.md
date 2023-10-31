@@ -114,3 +114,31 @@ Code:
 It's actually too long to paste here in its entirety, but check out the [full Assembly file by clicking here!](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_Code.asm)
 
 ![](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_ASM.png)
+
+## TI-83 Plus
+Oooh, I'm 100% on board for this one! The TI-83 is really a highly specialized Z80 computer, which means it can do computery things, like print "Hellorld!" Which is exactly what stamasd over on the Discord did. Unfortunately, neither them nor I have the appropriate cable to transfer the program over to our calculators. If someone out there does, shoot me some photos of the program running on the real-deal hardware!
+
+Code:
+```
+.NOLIST
+#define   end   .end
+#include "ti83plus.inc"
+.LIST
+    .org 9D93h
+    .db $BB,$6D
+    ld a,0
+    ld (CURCOL),a
+    ld (CURROW),a
+    ld hl,text
+    bcall(_NewLine) 
+    bcall(_NewLine) 
+    bcall(_PutS)
+    bcall(_NewLine) 
+    ret
+text:
+    .db "Hellorld!",0
+.end
+end 
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/TI-83_Hellorld.png)
