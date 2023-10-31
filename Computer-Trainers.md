@@ -81,7 +81,7 @@ IX is shifted down through memory locations, which displays the "window" of 6 ch
 From the Users Guide:- the Text data can be created using this- pick the segments, allocate them a 1 in the bitwise table, calculate the value in hex and insert it in memory for it to display.
 
 ## Multitech MPF-1P (w/ VFD)
-Normally, I try to avoid duplicate entries on systems, but not only is the code pretty dramatically different, this particular MPF-1 has a gorgeous Vacuum Fluorescent Display! The code does lean on system calls, so it is an interesting contrast to the MPF-1 shown above, which appears to be a bit more bare metal. 
+At first glance, this appears to be a very similar system to the Multitech above, but not only is the code pretty dramatically different, the hardware has some pretty dramatic differences as well, most notably, this one has a gorgeous Vacuum Fluorescent Display! The code does lean on system calls, so it is an interesting contrast to the MPF-1 shown above, which appears to be a bit more bare metal. 
 
 Code:
 ```
