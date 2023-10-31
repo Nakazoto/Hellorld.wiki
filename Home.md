@@ -20,6 +20,9 @@ Minicomputers are decidedly not "mini" by today's standards, but I just love see
 ### [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
 Microcomputers changed the world, but now we get to change microcomputers by running "Hellorld!" on them!
 
+### [Hellorld! on Computer Trainers](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers)
+Computer trainers taught us how to use smart rocks, and now they're teaching us how to "Hellorld!"
+
 ### [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
 Homebrews showcase some of the greatest skill and design ingenuity you'll ever see in this hobby, and it's even cooler when they run "Hellorld!"
 
