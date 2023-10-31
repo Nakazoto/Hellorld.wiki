@@ -106,6 +106,23 @@ More details and the actual file on eDoc2020's [project page](https://github.com
 
 -Dave: Unfortunately, the links appear to be broken and the repository linked doesn't appear to exist. Once we hunt down the right links, I'll move this over to "All the Things!"
 
+## PDP-12
+SpaceHobo over on the Discord did some pretty amazing work getting "Hellorld!" to run a PDP-12! Unfortunately, we haven't managed to get this to run on the real deal germanium just yet. If anyone out there has a PDP-12, give this a go!
+
+Code:
+```
+<html><body>
+<!--StartFragment-->
+
+/ helrld.pa, by Nick Moffitt <nick@zork.net>
+--
+
+
+<code class="code-inner">$</code><!--EndFragment-->
+</body>
+</html>
+```
+
 ## Sega SG-1000
 The Sega SG-1000 is the predecessor the famous Master System and rocks the venerable Zilog Z80 with a TMS9918 VDP. Seatsafetyswitch over on the Discord got fired up about writing some assembly for it and came up with this masterpiece! The assembly could potentially run on a Master System or Genesis if, and I quote, "you're willing to get really weird with it." I'm 100% on-board if someone wants to get "weird" with it and get some Hellorld! on a Genesis!
 
