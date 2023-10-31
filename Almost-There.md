@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Apple II](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#apple-ii) | [Intel 8088](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-8088-and-compatibles) | [Intel x86 Assembly](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-x86-assembly) | [Oscilloscope (Analog)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#oscilloscope-analog) | 
-| [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | [TI-83 Plus](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#ti-83-plus) | | |
+| [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#pdp-12) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | [TI-83 Plus](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#ti-83-plus) | |
 
 ## Apple II
 The Apple II itself is not exactly a rare or unique machine, but I'm a sucker for a fully kitted out original machine. An early Apple II with Sanyo VM-2409 and proper disk drive (essentially recreating the original Apple II ad from 1977) could definitely find a place! If you happen to have this exact setup, Mouse over on the Discord has written some excellent code that could work on it!
