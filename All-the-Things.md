@@ -68,6 +68,75 @@ CE0000200A48454C4C4F524C44210086193F14A600084D27043F1020F63F4839
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Psion.jpg)
 
+## Tranz330 Credit Card Machine
+The Tranz 330 is a Zilog Z80 based credit card terminal that uses standard Z80 peripherals and is [very hacker friendly](https://github.com/al177/tranz330_re). As of 2023 these are still plentiful and cheap on the used market. I absolutely love seeing things like this get hacked for hilarious purposes. The Z80 is a wonderful little processor, and it makes perfect sense to use it in something like a Point of Sale device. But, being Z80 makes it perfect for "Hellorld!", which Andrew did and I absolutely adore it!
+
+In the code below, spaces and newlines were eliminated to make it as compact as possible for display here.
+The full code, with comments, as well as information on how to implement is available on [Andrew's Github at this link.](https://github.com/al177/tranz330_hellorld)
+
+Code:
+```
+; Barebones program to write to the Tranz 330 VFD
+; 2023 by Andrew Litt
+            .ORG $0000
+PIO_A_DAT   .EQU $00
+PIO_A_CON   .EQU $01
+STACK       .EQU $9000      ; seems like a decent place...
+RST:
+    DI                      ;interrupts stay off
+    LD      HL, STACK       ; set up stack though we don't use it
+    LD      SP, HL
+    LD      A, $CF          ; enter PIO_A bit mode (3)
+    OUT     (PIO_A_CON), A  ; next byte must be I/O direction
+    LD      A, $80          ; All outputs except bit 7
+    OUT     (PIO_A_CON), A
+    LD      A, $07          ; disable PIO interrupts
+    OUT     (PIO_A_CON), A  ; next byte must be GPIO int mask
+    LD      A, $FF          ; PIO int mask (redundant)
+    OUT     (PIO_A_CON), A
+    LD      A, $3F          ; initial GPIO port state
+    OUT     (PIO_A_DAT), A
+    LD      A, $2F          ; assert display reset
+    OUT     (PIO_A_DAT), A
+    LD      B, $30          ; display reset hold time
+VFD_RST_WAIT:
+    DJNZ    VFD_RST_WAIT
+    LD      A, $3F          ; deassert reset
+    OUT     (PIO_A_DAT), A
+    LD      HL, PAYLOAD
+STRING_SEND_LOOP:
+    LD      A, (HL)         ; test if the current string char is zero
+    OR      A
+    JR      Z, INFINITY
+    LD      C, A
+
+    LD      B, $08          ; 8 bits to xfer, MSB first
+BIT_SEND_LOOP:
+    IN      A, (PIO_A_DAT)  ; get current port state
+    AND     A, $9F          ; mask off the CLK and DAT bits
+    RLC     C               ; rotate left w/ MSb into carry
+    JR      NC, BIT_IS_ZERO ; if the MSb is zero, skip setting it
+    OR      A, $20          ; MSb is one, set the DAT bit to match
+BIT_IS_ZERO:
+    OUT     (PIO_A_DAT), A  ; data setup with CLK low
+    OR      A, $40          ; toggle CLK high
+    OUT     (PIO_A_DAT), A
+    AND     A, $BF          ; toggle CLK low
+    OUT     (PIO_A_DAT), A
+    DJNZ    BIT_SEND_LOOP   ; next bit
+
+    INC     HL              ; next byte
+    JP      STRING_SEND_LOOP
+INFINITY:
+    JP      INFINITY
+PAYLOAD:
+    .BYTE   $FF             ; display to max brightness
+    .BYTE   $AF             ; cursor to beginning of line
+    .BYTE "    HELLORLD    ",0
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/tranz330_open.jpg)
+
 ## VTech Genius Leader 4000 (aka. PreComputer)
 The "Genius Leader" is a line of Z80 based learning computers, known in the US as "PreComputer". If an (E)EPROM contains the correct signature, the machine happily executes any Z80 code you throw at it. This "hellorld!" does not use firmware ROM syscalls to display the text, but instead communicates with the LCD controller directly. That's why the code must include the whole HD44780 initialization code.
 
