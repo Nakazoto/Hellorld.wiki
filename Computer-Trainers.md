@@ -4,7 +4,7 @@ This is a page dedicated to seeing "Hellorld!" run on Computer Trainers. This is
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | |
+| [Rockwel AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) |
 
 ## Rockwell AIM-65
 The Rockwell AIM-65 was introduced in 1978 as a 6502 trainer. Interestingly, it is quite similar to the KIM-1, only with more features and capability. Unlike most other trainers, it has a Built-in full-sized QWERTY keyboard, a 20 character alphanumeric LED display (16 segments), an integrated 20 character thermal printer, and a 20 mA current-loop serial interface that can be adapted to RS-232. With a 6502, 6522, 4kB of RAM, and five sockets for expanded ROM, it's a quite capable little machine. But can it "Hellorld!"? You betcha!
