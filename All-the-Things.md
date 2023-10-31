@@ -68,7 +68,7 @@ CE0000200A48454C4C4F524C44210086193F14A600084D27043F1020F63F4839
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Psion.jpg)
 
-## Tranz330 Credit Card Machine
+## Tranz 330 Credit Card Machine
 The Tranz 330 is a Zilog Z80 based credit card terminal that uses standard Z80 peripherals and is [very hacker friendly](https://github.com/al177/tranz330_re). As of 2023 these are still plentiful and cheap on the used market. I absolutely love seeing things like this get hacked for hilarious purposes. The Z80 is a wonderful little processor, and it makes perfect sense to use it in something like a Point of Sale device. But, being Z80 makes it perfect for "Hellorld!", which Andrew did and I absolutely adore it!
 
 In the code below, spaces and newlines were eliminated to make it as compact as possible for display here.
