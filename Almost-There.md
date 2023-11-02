@@ -14,6 +14,58 @@ The Apple II itself is not exactly a rare or unique machine, but I'm a sucker fo
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Almost%20There/Apple22.png)
 
+# Bally Astrocade Home Console
+The Bally Astrocade is defintiely a weird/unique system, and it absolutely can "Hellorld!" However, we don't quite have the original hardware at hand. Commander Dave over on the Discord modified some original code by Adam Trionfo on the who runs the  https://ballyalley.com/ website and the Bally Astrocade discussion group at https://groups.io/g/ballyalley, among  other interesting things.
+
+Code:
+```
+INCLUDE "HVGLIB.H"
+        ORG    $2000    ; First byte of Cartridge
+        DB     "U"      ; User System Sentinel 
+        DW     MENUST   ; Next menu link
+        DW     PRGNAM   ; Address of title for program
+        DW     PRGST    ; Jump here if prog is selected
+; Main Program
+PRGST:  DI
+        SYSTEM (INTPC) 
+        DO     (SETOUT)
+        DB     $B0        ; Vertical Blanking Line
+        DB     $2C        ; Left/Right Color Boundary
+        DB     $08        ; Interrupt Mode
+        DO     (COLSET)
+        DW     COLTAB     ; Color Table
+        DO     (FILL)
+        DW     NORMEM     ; Destination
+        DW     4000D      ; Bytes to move
+        DB     $00        ; Background color
+        DO     (STRDIS)
+        DB     0          ; X coordinate
+        DB     0          ; Y coordinate
+        DB     $0C        ; Options
+        DW     STRING     ; Address of string to display
+        EXIT
+LOOP:   NOP
+        JP     LOOP       ; Infinite loop
+; Color Table #1
+COLTAB: DB     $00        ; Color 3 Left  - Black
+        DB     $5A        ; Color 2 Left  - Red
+        DB     $77        ; Color 1 Left  - Yellow
+        DB     $07        ; Color 0 Left  - White
+        DB     $00        ; Color 3 Right - Black
+        DB     $5A        ; Color 2 Right - Red
+        DB     $77        ; Color 1 Right - Yellow
+        DB     $07        ; Color 0 Right - White
+PRGNAM: DB     "DISPLAY STRING"
+        DB     $00        ; End String
+STRING: DB     "HELLORLD!"
+        DB     $00        ; End string
+        ORG    $2FFF
+        DB     $00        ; Last byte of 4K Cart
+        END
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Almost%20There/BallyAstrocade.jpg)
+
 ## Intel 8088 (and compatibles)
 The Microcomputer we all know and love - it simply needs no introduction, Intel's very own 8088. This code here is designed to be run as a (floppy) boot-sector, about as bare metal as reasonably possible. We start at `0x7C00` for our text segment, while poking the (color) VGA memory at `0xB800` directly. The padding until offset `0x1FD` is truncated and is simply followed by the magic boot-sector byte `0x55AA`.
 
