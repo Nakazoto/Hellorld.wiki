@@ -185,7 +185,11 @@ CALL VDP_WRITEADDR
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magi-B_2015.jpg)
 
 ## Maniek86's 6502 
-Maniek86 over on the Discord submitted their cool little 6502 homebrew, and it looks to be packing an old-school MOS 6502 CPU, an M82C55A PIO, an X2816CP 2k x8 EEPROM, and... some type of SRAM (I can't quite make out the readings on the chip). But, the real party piece is that the mad-lad wired it all up with point-to-point wiring using magnet wire! The back-side of the PCB is my kind of madness for sure! The LCD is an ST7920 128x64 jobbie connected to Port A of the PIO. 
+Maniek86 over on the Discord submitted their cool little 6502 homebrew, and it's packing an old-school 6502 at 1MHz, 32 KB of RAM, 2 / 16 KB selectable ROM, an Intel 8255 I/O chip, an integrated keyboard controller, and 3 expansion slots. This computer was mostly made out of scrap salvaged from other broken electronics. The LCD is ST7920 128x64 and is connected to Port A of 8255 via pin header.
+
+Maniek86: "_This one was actually challenging to do as I don't usually do a lot of stuff in assembly (I usually go with C or something else). It was a cool small project that helped me learn more about assembly._" 
+
+[Full schematic available here.](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Maniek86_6502_schem.pdf)
 
 The code is quite long, so only an excerpt is included below.
 
