@@ -208,6 +208,21 @@ C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
 
+## Pngwen's 1802 Membership Card
+The [1802 Membership Card](https://www.sunrise-ev.com/1802.htm) is a really cool little homebrew that is a recreation of the old Popular Elf Computer repackaged to fit in an Altoids tin. It features an 1802 microprocessor, up to 64k bytes of memory, 22 bits of I/O, clock, reset, and power supply circuits, plus a supercapacitor to maintain memory contents without power. Pengwen built up one of these membership card computers and [outlined the process here](https://pngwen.sdf.org/2022/09/11/1802-membership-build.html), but once it was up and running, it was time to do the most important computing in the world - running "Hellorld!" Pengwen went above and beyond though and hand wrote the code for it!
+
+[More info on Pengwen's "Hellorld!" program here](https://pngwen.sdf.org/2023/10/28/hellorld-1802.html).
+
+Code:
+```
+F8 00 B3 B4 E3 F8 2D A4 F8 A2 0A 35 0B 34 0D 84 A3 F8 06 A2 3C 14 64 34 17 F0 3A 1F F8
+2D A3 22 82 3A 14 25 85 3A OF 14 04 32 35 30 08 48 45 4C 4C 4F 52 46 4C 44 20 20 00
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/1802_boards.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/1802_running.gif)
+
 ## PixelBrush's PIX80
 The PIX80 is a very cool little homebrew designed by PixelBrush. It's designed to be as simple as possible so anyone can get their own version of it up and running using a minimum number of chips. It's helping to break down the barrier of entry for homebrews, and that makes it very special in my book! At it's core, it just needs a Z80 based CPU, 32k of ROM and 32k of RAM, but there are several working and planned peripherals like an LCD display, PS/2 keyboard port, RS-232, VGA and more.
 
