@@ -161,6 +161,44 @@ CALL VDP_WRITEADDR
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magi-B_2015.jpg)
 
+## Maniek86's 6502 
+Maniek86 over on the Discord submitted their cool little 6502 homebrew, and it looks to be packing an old-school MOS 6502 CPU, an M82C55A PIO, an X2816CP 2k x8 EEPROM, and... some type of SRAM (I can't quite make out the readings on the chip). But, the real party piece is that the mad-lad wired it all up with point-to-point wiring using magnet wire! The back-side of the PCB is my kind of madness for sure! The LCD is an ST7920 128x64 jobbie connected to Port A of the PIO. 
+
+The code is quite long, so only an excerpt is included below.
+
+[Check out this link for the full code listing.](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86.asm)
+
+Code:
+```
+...
+    LDX #$00            ; RS = 0 (instr)
+    LDA #%00001100      ; Display on; cursor off; blink off
+    JSR send_byte
+    LDA #%00000110      ; Entry mode
+    JSR send_byte
+    LDA #%00000001      ; Clear display
+    JSR send_byte
+    ; We are in basic instruction set which is text only, so lets print the "Hellord!"
+    LDY #$00            ; String pointer
+    @loop:
+    LDX #$FF            ; RS = 1 (data)
+    TYA                 ; send_byte destroys Y, so we need to save it before loading char
+    PHA
+    LDA message, Y      ; load char and display it
+    JSR send_byte
+    PLA                 ; restore Y
+    TAY
+    LDA message, Y      ; we need to load again char as send_byte destroyed A too
+    CMP #$00            ; if end of string, break
+    BEQ end
+    INY                 ; Increase Y
+    JMP @loop
+... 
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_1.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_2.jpg)
+
 ## MSpeculatrix's Zolatron64
 The Zolatron64, designed and built by the very capable MSpeculatrix, is easily one of the most beautiful homebrews I've seen yet.  But it's no slouch from a hardware perspective either. Here's a breakdown of each card:
 * CPU board: 65C02 processor; AS6C62256 32KB RAM chip; AT28C256 EEPROM (32KB in use); 1MHz oscillator; reset button
