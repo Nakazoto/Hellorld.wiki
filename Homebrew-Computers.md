@@ -137,6 +137,28 @@ Code:
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Jayne.jpg)
 
+## John Winan's Z80 Retro!
+This Z80 single board computer is specifically designed to be affordable and easy to build. It is exactly 100x100 mm, because both PCBway and JLCpcb offer steep discounts at or below that size. The only SMD parts are the µSD card socket and a 3.3V regulator on the back, but those can be raplaced by a Sparkfun SD card holder. That way, no SMD soldering is required to build the board.  
+It runs a Z80 at 10 MHz, has 512kB of banked SRAM, 128k of Flash ROM (I used an EPROM because I had one), a Zilog SIO for 2 serial ports, a Zilog CTC for programmable baudrates, and a printer port implemented with TTL chips.
+John ported CP/M 2.2 on it, and I Have ported CP/M 3 to it as a first project in Z80 assembly. It also runs FUZIX, and there are multiple ROM variants for it.
+John has a large [Playlist](https://www.youtube.com/watch?v=oekucjDcNbA&list=PL3by7evD3F51Cf9QnsAEdgSQ4cz7HQZX5) where he goes through the whole process of designing and building the board and porting CP/M for it.  
+He also created a [GitHub](https://github.com/Z80-Retro) repo for the project with everything you need to get started.  
+[Here](https://makertube.net/w/pdihHKGDx3wFreTeGuhVpu) is me booting my CP/M 3 on it and writing, assembling and linking Hellorld! on it. Couldn't resist the temptation to play around a bit.
+![](https://github.com/Nakazoto/Hellorld/assets/18348100/1594a42d-caa1-43d1-9778-9d3f98e43ad3)
+![](https://github.com/Nakazoto/Hellorld/assets/18348100/d2461cbd-ee9b-4769-b7af-c1fd6059f35f)
+
+Code:
+```
+org 100h
+ld c,9          ; The BDOS print function
+ld de,string    ; The string adress
+call 5          ; Entry to CP/M BDOS
+jp 0            ; Exit through warm boot
+string: db 'Hellorld!',10,13,'$'
+end
+```
+
+
 ## Kaos116's 6502 Homebrew
 This is a really tidy homebrew on a single board. At the heart is a WDC 65C02, and it's supported by an AS7C1024 128k SRAM, AT28C256 256k EEPROM, a UM6551 interface adapter, and a GAL20V8 programmable logic array. There are also three expansion ports added in and (I believe) bit-banged serial input/output. All in all a very neat little homebrew! But, can it "Hellorld!"?
 
