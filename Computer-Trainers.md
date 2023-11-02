@@ -176,6 +176,22 @@ TXT:           | F014: 48 45 4C 4C | 'HELLORLD!' and a CR in ASCII
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD2.jpg)
 
+## PROFI-5/50 E
+The PROFI series of computer trainers is an interesting German made trainer based around either an 8080A or 8085A. This particular PROFI-5/50E is an 8085A machine clocked at I believe 6MHz with 8k ROM and 2k RAM. Interestingly, it's rocking a full-on Intersil UART and has a Centronics interface. It's a quite capable little machine and looks primed and ready to be expanded into a full-fledged computer, but in it's base state with teh built in keyboard and 7-segment displays, it's the perfect trainer for "Hellorld!"
+
+Code:
+```
+8000 01 00 83
+8003 CD 60 03
+8006 76
+
+8300 76 79 38
+8303 38 3F 50
+8306 38 5E
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/profi550e.jpg)
+
 ## Protec Microsystems PRO-83
 The Protect Microsystems PRO-80 was released in 1981 and in 1983 was updated to the PRO-83. Finding information on this trainer is very difficult indeed as it was quite rare. The PRO-80 featured a Z80 microprocessor, 1KB of RAM (expandable up to 2KB), 1KB EPROM with the memory monitor, 2 parallel I/O ports, audio cassette interface, 16-key Hex with 8 additional keys, and a 6-position Hex display. The PRO-83 is very similar indeed, using the same display, keyboard, processor, etc. 
 
