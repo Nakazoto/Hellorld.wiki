@@ -22,6 +22,36 @@ Code:
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/Rainbow.jpg)
 
+## NABU
+Initially, I thought getting "Hellorld!" to run on a NABU would be fairly trivial, but turns out, it's far more intense than I was expecting! I'll let Atkelar explain:
+
+"The code runs as boot code, pretty much as a stripped down version of the "Hardware-Testcode/FirstSteps" in [my modem project](https://github.com/Atkelar/nabunet). The modem PCB you can see in the picture between the Nabu and keybaord is homebrew, because it doesn't have any storage device on its own. It was supposed to boot via a cable TV modem and provide a sort of "Teletext" (that's what we call it around here) with a bit enhanced features. It only contains a small 4k boot ROM that has enough smarts for a bit of hardware checking and requesting an actual program from the modem. My code inside the modem mimics the required responses to transfer the Z80 assembly compiled code into the RAM, where it gets executed from the boot ROM. Since the video display is based on a TMS9918A chip, there is no built in character set. The ROM comes with "upper case only" letters; the lower case ones form the NABU logo on the splash screen. I am calling the "print" routine that the boot ROM provides to print out the "HELLORLD!" message."
+
+Code:
+```
+org 0140Dh      ; OS Entry point is 0140Fh, but binary is loaded to 0140Dh...
+
+defw 0          ; ...so we need filler bytes for alignement
+
+program_entry_point:        ; the boot ROM jumps here after loading the code.
+
+    ld hl, hellorld_msg_1
+    call 056bh              ; "print" method in boot rom;
+
+    halt                    ; Interrupts are disabled, so halt should stop perpetually.
+    jr program_entry_point  ; loop, just in case, but halt should stop us.
+
+
+;   NABU ROM "print" method expects the number of characters, screen RAM offset (2-bytes)
+;   followed by the text. The character set is set up by the ROM initially;
+
+hellorld_msg_1:
+defb 9              ;   the number of characters to print
+defw 02f8h          ;   the screen RAM offset (40*line+column)
+defb "HELLORLD!"    ;   our text message.
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/NabuWAtkelarModemHellorld.jpg)
+
 ## Northstar Advantage
 The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true tri-boot system that could boot CP/M, NS-GDOS, or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
 
