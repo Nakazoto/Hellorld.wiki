@@ -76,6 +76,40 @@ end
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/RC2014Pro.jpg)
 
+## Grant Searle's Minimal Chip Count Z80
+Back in 2007 Grant Searle released a really elegant design for a minimal chip count Z80 homebrew computer. It uses a Z80 CPU at 7MHz, 8K of ROM
+56K of RAM, and a 115200 Baud serial interface. Dadecoza over on the Discord built one of these little gems up and got it running "Hellorld!" Also, not for nothing, that Wyse terminal Dadecoz is using is absolutely stunning! 
+
+For more information on Grant Searle's Z80, [check this link here](http://searle.x10host.com/z80/SimpleZ80.html).
+
+Code:
+```
+          ORG 0x5000        ; Program start at address 5000H
+          LD  HL, message   ; Load memory location of message into HL
+nextChar  LD  A,(HL)        ; Read a character from the memory location stored in HL
+          CP 0              ; Check if it is the null terminator
+          JR Z,done         ; If it is jump to done
+          RST  08H          ; Else print the chacter to the screen
+          INC  HL           ; Increment HL
+          JR nextChar       ; Continue with the next character
+done      RET
+message   DEFB 0x48         ; 'H'
+          DEFB 0x65         ; 'e'
+          DEFB 0x6C         ; 'l'
+          DEFB 0x6C         ; 'l'
+          DEFB 0x6F         ; 'o'
+          DEFB 0x72         ; 'r'
+          DEFB 0x6C         ; 'l'
+          DEFB 0x64         ; 'd'
+          DEFB 0x21         ; '!'
+          DEFB 0x0D         ; CR
+          DEFB 0x0A         ; LF
+          DEFB 0            ; Null Terminator
+          END
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/GrantSearle.jpg)
+
 ## Interis 64
 The [Interis 64](https://github.com/interis64) has some pretty impressive specifications for a homebrew:
 * Zilog Z80 CPU at 7.4MHz
