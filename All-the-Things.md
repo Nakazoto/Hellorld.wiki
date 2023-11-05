@@ -331,3 +331,62 @@ str_hello:
 
 ```
 A SDCC based SDK for those machines is available on [HotKey's Github](https://github.com/hotkeymuc/vgldk).
+
+## TI-83 Plus / TI-86
+Oooh, I'm 100% on board for this one! The TI-83 is really a highly specialized Z80 computer, which means it can do computery things, like print "Hellorld!" Which is exactly what stamasd over on the Discord did. After ordering a cable and a bit of code tweaking, stamasd was able to upload the assembled code and execute it on the real deal hardware, proving that even calculators can "Hellorld!" in style! But, they didn't stop there, stamasd got on a roll and managed to get it working on a TI-86 as well, absolutely epic!
+
+TI-83 Plus Code:
+```
+.NOLIST
+#define bcall(xxxx) rst 28h \ .dw xxxx
+_newline    .equ 452Eh
+_PutS        .equ 450Ah
+_ClrLCDFull    .equ 4540h
+.LIST
+    .org 9D93h
+    .db $BB,$6D
+    ld a,0
+    bcall(_ClrLcdFull)
+    ld hl,tx1
+    bcall(_NewLine) 
+    bcall(_PutS)
+    ld hl,tx2
+    bcall(_NewLine) 
+    bcall(_PutS)
+    bcall(_NewLine)
+    ret
+tx1:
+    .db "Hellorld!",0
+tx2:
+    .db "Courtesy of Z80",0
+.end
+.end
+```
+
+TI-86 Code:
+```
+_asm_exec_ram    .equ 0D748h
+_clrLCD        .equ 4A7Eh
+_curRow        .equ 0C00Fh
+_curCol        .equ 0C010h
+_puts        .equ 4A37h
+_getkey        .equ 55AAh
+
+.org     _asm_exec_ram 
+    call _clrLCD
+    ld a,0
+    ld (_curRow),a
+    ld a,0
+    ld (_curCol),a
+    ld hl,hellorld
+    call _puts
+    call _getkey
+    ret
+
+hellorld: .db "Hellorld!",0
+
+.end
+.end
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/TI83_86.jpg)
