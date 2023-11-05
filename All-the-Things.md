@@ -4,7 +4,8 @@ One of the greatest things about "Hellorld!" is it's really friendly for being d
 Quick links:
 | | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
-| [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) |
+| [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [TI-83 / TI-86](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ti-83-plus--ti-86) | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | 
+| [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | | | |
 
 ## CARDIAC
 CARDIAC is short for CARDboard Illustrative Aid to Computation.  It was created by Bell Labs to teach how computers work to school children. I use it in my introductory Computer Science class at Drexel University.  For the purposes of Hellorld, the CARDIAC doesn't have textual output, so I have had it output the ASCII codes in decimal form.  My [CARDIAC page](https://www.cs.drexel.edu/~bls96/museum/cardiac.html) will tell you more than you ever want to know about it.
@@ -153,6 +154,65 @@ CE0000200A48454C4C4F524C44210086193F14A600084D27043F1020F63F4839
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Psion.jpg)
+
+## TI-83 Plus / TI-86
+Oooh, I'm 100% on board for this one! The TI-83 is really a highly specialized Z80 computer, which means it can do computery things, like print "Hellorld!" Which is exactly what stamasd over on the Discord did. After ordering a cable and a bit of code tweaking, stamasd was able to upload the assembled code and execute it on the real deal hardware, proving that even calculators can "Hellorld!" in style! But, they didn't stop there, stamasd got on a roll and managed to get it working on a TI-86 as well, absolutely epic!
+
+TI-83 Plus Code:
+```
+.NOLIST
+#define bcall(xxxx) rst 28h \ .dw xxxx
+_newline    .equ 452Eh
+_PutS        .equ 450Ah
+_ClrLCDFull    .equ 4540h
+.LIST
+    .org 9D93h
+    .db $BB,$6D
+    ld a,0
+    bcall(_ClrLcdFull)
+    ld hl,tx1
+    bcall(_NewLine) 
+    bcall(_PutS)
+    ld hl,tx2
+    bcall(_NewLine) 
+    bcall(_PutS)
+    bcall(_NewLine)
+    ret
+tx1:
+    .db "Hellorld!",0
+tx2:
+    .db "Courtesy of Z80",0
+.end
+.end
+```
+
+TI-86 Code:
+```
+_asm_exec_ram    .equ 0D748h
+_clrLCD        .equ 4A7Eh
+_curRow        .equ 0C00Fh
+_curCol        .equ 0C010h
+_puts        .equ 4A37h
+_getkey        .equ 55AAh
+
+.org     _asm_exec_ram 
+    call _clrLCD
+    ld a,0
+    ld (_curRow),a
+    ld a,0
+    ld (_curCol),a
+    ld hl,hellorld
+    call _puts
+    call _getkey
+    ret
+
+hellorld: .db "Hellorld!",0
+
+.end
+.end
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/TI83_86.jpg)
 
 ## Tranz 330 Credit Card Machine
 The Tranz 330 is a Zilog Z80 based credit card terminal that uses standard Z80 peripherals and is [very hacker friendly](https://github.com/al177/tranz330_re). As of 2023 these are still plentiful and cheap on the used market. I absolutely love seeing things like this get hacked for hilarious purposes. The Z80 is a wonderful little processor, and it makes perfect sense to use it in something like a Point of Sale device. But, being Z80 makes it perfect for "Hellorld!", which Andrew did and I absolutely adore it!
@@ -331,62 +391,3 @@ str_hello:
 
 ```
 A SDCC based SDK for those machines is available on [HotKey's Github](https://github.com/hotkeymuc/vgldk).
-
-## TI-83 Plus / TI-86
-Oooh, I'm 100% on board for this one! The TI-83 is really a highly specialized Z80 computer, which means it can do computery things, like print "Hellorld!" Which is exactly what stamasd over on the Discord did. After ordering a cable and a bit of code tweaking, stamasd was able to upload the assembled code and execute it on the real deal hardware, proving that even calculators can "Hellorld!" in style! But, they didn't stop there, stamasd got on a roll and managed to get it working on a TI-86 as well, absolutely epic!
-
-TI-83 Plus Code:
-```
-.NOLIST
-#define bcall(xxxx) rst 28h \ .dw xxxx
-_newline    .equ 452Eh
-_PutS        .equ 450Ah
-_ClrLCDFull    .equ 4540h
-.LIST
-    .org 9D93h
-    .db $BB,$6D
-    ld a,0
-    bcall(_ClrLcdFull)
-    ld hl,tx1
-    bcall(_NewLine) 
-    bcall(_PutS)
-    ld hl,tx2
-    bcall(_NewLine) 
-    bcall(_PutS)
-    bcall(_NewLine)
-    ret
-tx1:
-    .db "Hellorld!",0
-tx2:
-    .db "Courtesy of Z80",0
-.end
-.end
-```
-
-TI-86 Code:
-```
-_asm_exec_ram    .equ 0D748h
-_clrLCD        .equ 4A7Eh
-_curRow        .equ 0C00Fh
-_curCol        .equ 0C010h
-_puts        .equ 4A37h
-_getkey        .equ 55AAh
-
-.org     _asm_exec_ram 
-    call _clrLCD
-    ld a,0
-    ld (_curRow),a
-    ld a,0
-    ld (_curCol),a
-    ld hl,hellorld
-    call _puts
-    call _getkey
-    ret
-
-hellorld: .db "Hellorld!",0
-
-.end
-.end
-```
-
-![](https://github.com/Nakazoto/Hellorld/blob/main/Others/TI83_86.jpg)
