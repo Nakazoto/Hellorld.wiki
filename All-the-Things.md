@@ -2,9 +2,95 @@
 One of the greatest things about "Hellorld!" is it's really friendly for being displayed on all sorts of interesting displays, even 7-segment LED displays. This page is dedicated to getting all sorts of wild things to show "Hellorld!" Entries are in alphabetical order.
 
 Quick links:
-| | | | |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) |
+| | | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
+| [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) |
+
+## CARDIAC
+CARDIAC is short for CARDboard Illustrative Aid to Computation.  It was created by Bell Labs to teach how computers work to school children. I use it in my introductory Computer Science class at Drexel University.  For the purposes of Hellorld, the CARDIAC doesn't have textual output, so I have had it output the ASCII codes in decimal form.  My [CARDIAC page](https://cs.drexel.edu/~bls96/cardiac.html) will tell you more than you ever want to know about it.
+
+![](https://www.cs.drexel.edu/~bls96/museum/cardbk-s.jpg)
+
+![](https://www.cs.drexel.edu/~bls96/museum/cardiac2-s.jpg)
+
+The assembly language code for Hellorld on the CARDIAC is as follows:
+
+```
+10	130	loop	CLA	msg
+11	320		TAC	done
+12	530	doout	OUT	msg
+13	110		CLA	loop
+14	200		ADD	00
+15	610		STO	loop
+16	112		CLA	doout
+17	200		ADD	00
+18	612		STO	doout
+19	810		JMP	loop
+20	900	done	HRS	00
+
+30	072	msg	DATA	72, 101, 108, 108, 111, 114, 108, 100, 33, -1
+31	101
+32	108
+33	108
+34	111
+35	114
+36	108
+37	100
+38	033
+39	-001
+```
+Running the code on an [online implementation](https://www.cs.drexel.edu/~bls96/museum/cardsim.html) of the CARDIAC results in:
+
+![](https://www.cs.drexel.edu/~bls96/museum/cardiac_hellorld.jpg)
+
+The following is a bootable card deck that can be put into the simulator and run.
+```
+002
+800
+010
+130
+011
+320
+012
+530
+013
+110
+014
+200
+015
+610
+016
+112
+017
+200
+018
+612
+019
+810
+020
+900
+030
+072
+031
+101
+032
+108
+033
+108
+034
+111
+035
+114
+036
+108
+037
+100
+038
+033
+039
+-001
+810
+```
 
 ## Fluke Digital Multimeter
 This is my kind of crazy! Getting Hellorld! running on bonkers things is 100% up my alley, but a digital multimeter is taking it to an extreme that makes me smile ear-to-ear. The Fluke 45 is based upon a HD6303Y CPU from Hitachi, has a 16 bit address bus and 8 bit data bus. Hiding out on that address/data bus is a 64kb not-reprogrammable ROM, so Pengi got to work making an adapter to stuff an 8kB AT28C64B EEPROM in place and get the multimeter to do some tricky things.
