@@ -199,7 +199,37 @@ This is a really tidy homebrew on a single board. At the heart is a WDC 65C02, a
 
 Code:
 ```
-Insert copy pasta here.
+.org $c000
+RESET       LDA #$1E                 ;* Init ACIA to 9600 Baud.
+                    STA $BF03        ;* Stor in ACIA Control Register
+                    LDA #$0B                ;* No Parity.
+                    STA $BF02        ;* Stor in ACIA Command Register
+                    LDA #<MSG        ;* Get low byte of MSG location
+                    STA $2C            ;* Store it for later use
+                    LDA #>MSG        ;* Get High byte of MSG location
+                    STA $2D            ;* Store it for later use
+                    JSR SHWMSG         ;* Show Welcome.
+ECHO        AND #$7F                 ;* Change to "standard ASCII"
+                    STA $BF00             ;* Send it.
+WAIT          LDA $BF01             ;* Load status register for ACIA
+                    AND #$10                 ;* Mask bit 4.
+                    BEQ WAIT                     ;* ACIA not done yet, wait.
+                    RTS                             ;* Done, over and out...
+SHWMSG LDY #$0                 ;* Set counter (Y) to zero
+PRINT       LDA ($2C),Y             ;* Load character with y offset
+                   BEQ DONE             ;* If it's zero we are done
+                   JSR ECHO                 ;* Send it out to terminal
+                   INY                      ;* Increment Y for next character
+                   BNE PRINT         ;* Do it again
+DONE       RTS 
+
+MSG         .byte "HELLORLD!",0
+NMI:          RTI
+IRQ:           RTI
+                  .org $FFFA
+                  .word NMI
+                  .word RESET
+                  .word IRQ
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Kaos116.jpg)
