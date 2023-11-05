@@ -178,7 +178,7 @@ TXT:           | F014: 48 45 4C 4C | 'HELLORLD!' and a CR in ASCII
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/MPF-1P_VFD2.jpg)
 
 ## PROFI-5/50 E
-The PROFI series of computer trainers is an interesting German made trainer based around either an 8080A or 8085A. This particular PROFI-5/50E is an 8085A machine clocked at I believe 6MHz with 8k ROM and 2k RAM. Interestingly, it's rocking a full-on Intersil UART and has a Centronics interface. It's a quite capable little machine and looks primed and ready to be expanded into a full-fledged computer, but in it's base state with teh built in keyboard and 7-segment displays, it's the perfect trainer for "Hellorld!"
+The PROFI series of computer trainers is an interesting German made trainer based around either an 8080A or 8085A. This particular PROFI-5/50E is an 8085A machine clocked at I believe 6MHz with 8k ROM and 2k RAM. Interestingly, it has full serial capability and has a Centronics interface, but the Intersil chip, which I initially thought was the UART is actually a mega-rare 7-segment driver IC! It's a quite capable little machine and looks primed and ready to be expanded into a full-fledged computer, but in it's base state with the built in keyboard and 7-segment displays, it's the perfect trainer for "Hellorld!"
 
 Code:
 ```
