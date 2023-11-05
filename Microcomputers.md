@@ -7,6 +7,39 @@ Quick links:
 | [DEC Rainbow](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#dec-rainbow) | [NABU](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#nabu) | [Northstar Advantage](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#northstar-advantage) | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) |
 | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) | [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) | | 
 
+## Atari 2600
+At first blush, this one seems ill-suited to this compendium of "Hellorld!" The Atari 2600 was a very common 8-bit video games console that debuted in 1977. As a matter of fact, the first video game I ever played was Frogger on an Atari. And I actually scrolled right by Dadecoza's submission, thinking it wasn't rare enough. Then it hit me - the Atari isn't a computer. It doesn't have a keyboard, but this submission is raw assembly dumped in through a hexadecimal memory monitor! Now we're talking!
+
+Dadecoza not only ported [Wozmon to the Atari 2600](https://github.com/dadecoza/atari2600-monitor), they built a custom hexadecimal number pad for keying in values, transforming the 2600 from a mere games console to a proper computer. Now, that's exactly my kind of madness!
+
+Code:
+```
+      1  f017                           PROCESSOR 6502
+      2  f017    00 a5       MsgPtr     EQU $a5        ; Address containing address of message data
+      3  f017    fc d6       PrintMsg   EQU $fcd6      ; Monitor subrouting for displaying text
+      4  f017    fd c0       Done       EQU $fdc0      ; Address for returning control to monitor
+      5  f000                           ORG $F000      ; Our code starts at F000
+      6  f000    a9 0e                  LDA #<Message  ; Get high byte of message address
+      7  f002    85 a5                  STA MsgPtr     ; Store it in MsgPtr
+      8  f004    a9 f0                  LDA #>Message  ; Get low byte of message address
+      9  f006    85 a6                  STA MsgPtr+1   ; Store it in MsgPtr+1
+     10  f008    20 d6 fc               JSR PrintMsg   ; Call subrouting to display the message
+     11  f00b    4c c0 fd               JMP Done       ; Return control to the monitor
+     12  f00e    04          Message    .byte.b #$04   ; New Line
+     13  f00f    19                     .byte.b #$19   ; 'H'
+     14  f010    16                     .byte.b #$16   ; 'E'
+     15  f011    1d                     .byte.b #$1d   ; 'L'
+     16  f012    1d                     .byte.b #$1d   ; 'L'
+     17  f013    20                     .byte.b #$20   ; 'O'
+     18  f014    23                     .byte.b #$23   ; 'R'
+     19  f015    1d                     .byte.b #$1d   ; 'L'
+     20  f016    15                     .byte.b #$15   ; 'D'
+     21  f017    00                     .byte.b #$00   ; String terminator
+     22  f017                           END
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/2600hellorld.jpg)
+
 ## DEC Rainbow
 I don’t think DEC would be too happy with us calling the Rainbow a rare machine as they made an absolute ton of them. But, as a fellow Rainbow owner, I couldn’t help but love to see Mechafinch get “Hellrold!” running on their Rainbow. So, I think we can squeeze the Rainbow into this list simply because it makes me smile! This particular code was written in the DOS debug prompt.
 
