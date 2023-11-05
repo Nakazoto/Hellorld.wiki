@@ -5,7 +5,7 @@ Quick links:
 | | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
 | [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [TI-83 / TI-86](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ti-83-plus--ti-86) |
-| [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | | |
+| [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VMU (Dreamcast)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#visual-memory-unit-dreamcast) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | |
 
 ## CARDIAC
 CARDIAC is short for CARDboard Illustrative Aid to Computation.  It was created by Bell Labs to teach how computers work to school children. I use it in my introductory Computer Science class at Drexel University.  For the purposes of Hellorld, the CARDIAC doesn't have textual output, so I have had it output the ASCII codes in decimal form.  My [CARDIAC page](https://www.cs.drexel.edu/~bls96/museum/cardiac.html) will tell you more than you ever want to know about it.
