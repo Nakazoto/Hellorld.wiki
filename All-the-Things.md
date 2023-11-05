@@ -283,6 +283,67 @@ PAYLOAD:
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/tranz330_open.jpg)
 
+## Visual Memory Unit (Dreamcast)
+The SEGA Dreamcast was a pretty righteous little game console, I remember being beyond hyped about Phantasy Star Online on the Dreamcast, but one of the coolest things about the Dreamcast was the memory card. It plugged into the controller, but it was so, so much more than a memory card. It was a full-fledged handheld game console by itself! It had an 8-bit Sanyo LC8670 CPU, a monochrome LCD, multiplayer gaming capability, second functionality, a real-time clock, file manager, 100KB of flash memory, and sound capability. All that in a memory card, absolutely bonkers!
+
+But, can it "Hellorld"? Not easily. Fortunately, user insize over on the Discord is on the case! A lot of this is over my head, so I'll paraphrase here:
+
+"The VMU has got only a bitmap so I had to program my own font engine. It's monospace to keep things simple but it still ended up getting pretty big. The font is encoded as Shift-JIS because it's the same that the VMU and Dreamcast use internally, it's a mix of Japanese characters with normal English ones (ASCII). The program first initializes the register and clears the screen to all zeroes. Then it enters the main loop to execute the print characters function. 'Print characters' gets called, and it first clears out some RAM to use as a buffer, and then initializes a few temporary registers. Then begins the print loop. First it takes a character from the string you fed it, then checks its value to see if it matches these ranges: 0x20 trough 0x80 for English characters or 0xA0 trough 0xE0 Japanese characters. If either fail it "prints" a blank char (skips the process and goes to the next char). Then it checks if the print position is odd or even, and if it's odd it has to shift the character 4 pixels to the right because the screen is encoded with the good ol' horizontal bytes. It then masks the new character, stores it into the buffer and moves to the next character in the string. When the whole procedure is done it copies the buffer into the main screen RAM and stalls the CPU."
+
+[The font engine is available at this link](https://github.com/Nakazoto/Hellorld/blob/main/Others/dc_hellorld.vms).
+
+Below is just an excerpt of the code, [the full code can be found at this link](https://github.com/Nakazoto/Hellorld/blob/main/Others/dc_hellorld.s).
+
+```
+...
+;    /////////////////////////////////////////////////////////////
+;   ///                      SUBROUTINES                      ///
+;  /////////////////////////////////////////////////////////////	
+PrintStringFlash:
+	; r2 and XBNK = XRAM location (make sure even line)
+	; temp1 = char count
+	; temp2 = flash address low
+	; temp3 = flash address high
+	
+	; initialize WRAM
+	ld temp1
+	clr1 PSW, 7
+	rorc
+	addc #0
+	st 1
+  call ClearCharCellsWRAM
+
+	; render text
+	ld temp1
+	st 1
+	mov #0, chptr
+.StringLoop:
+	ld temp2
+	st TRL
+	ld temp3
+	st TRH
+	ldf
+  call DrawChar
+	inc temp2
+	ld temp2
+  bnz .NoCarry
+	inc temp3
+.NoCarry:
+  dbnz 1, .StringLoop
+
+	; copy result
+	ld temp1
+	clr1 PSW, 7
+	rorc
+	addc #0
+	st 1
+  call PrintCharCells
+  ret
+...
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Dreamcast.jpg)
+
 ## VTech Genius Leader 4000 (aka. PreComputer)
 The "Genius Leader" is a line of Z80 based learning computers, known in the US as "PreComputer". If an (E)EPROM contains the correct signature, the machine happily executes any Z80 code you throw at it. This "hellorld!" does not use firmware ROM syscalls to display the text, but instead communicates with the LCD controller directly. That's why the code must include the whole HD44780 initialization code.
 
