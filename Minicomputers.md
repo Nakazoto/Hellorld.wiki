@@ -72,6 +72,72 @@ Finally, this is the result of "HELLORLD!" running on MERA-400 with a MERA 7953N
 
 <img src="https://github.com/Nakazoto/Hellorld/assets/1270167/43d43d9a-84c8-48c4-92a4-b221e62c722c" width="800">
 
+## PDP-12
+The story of this one is absolutely epic! The PDP-12 is an interesting combination of the LINC computer and the PDP-8 from 1969. The PDP-12 does have a front panel and a screen, but using that screen is no small feat. SpaceHobo over on the Discord did some pretty amazing work getting "Hellorld!" to run in an emulator, and once confident in the program, handed it off to their buddy to toggle into a real-deal running and working PDP-12! And here's where things get exciting.
+
+When toggled in, it didn't actually work. It seems that the the AC never clears after returning from LINC mode: the AC always seems to have 0030 in it. That was weird indeed, so SpaceHobo sent his code over to another buddy who also has a real deal running and working PDP-12 and got the same exact result! [This sparked a ton of interesting conversation and deep-diving](https://forum.vcfed.org/index.php?threads/pdp-12-435-at-the-university-of-minnesota-duluth.1241469/page-7#post-1346224). 
+
+It turns out, it was a bug in the emulator!
+
+To quote SpaceHobo:
+
+"Incidentally, we found this because my friend sent me a video of him single-stepping through the code on the console in Duluth.  I watched the blinkylights on my phone while having a pint down the pub here in London, and scribbled my diagnosis and (what I first thought was) a workaround on a copy of the listing.
+Vince tried it on his 12 in Oregon, and found that both machines behaved the same way.  He had a fix in the emulator shortly after, and confirmed my "workaround" was actually a correct fix."
+
+Y'all, do you know what this means? We're not just printing "Hellorld!" we're doing science stuff over here! This has got to be one of the coolest "Hellorld!" stories on the planet!
+
+[Full code with comments available here](https://zork.net/git/SpaceHobo/hellorld-pdp12).
+
+Code:
+```
+/ helrld.pa, by Nick Moffitt <nick@zork.net>
+
+	LINC=6141	/ Instruction to switch to LINC mode
+	PDP=0002	/ Instruction to switch back to PDP-8 mode
+
+	HORIZ=1		/ LINC register 1, for horizontal position
+	HALFCH=2	/ LINC register 2, points to each half of character
+
+	*200		/ Standard starting page for instructions.
+	
+	JMP HLRLD	/ Initial vector to cleanup at end of block.
+			/ AC should be clear at start,
+			/ but the only side-effect is a single frame
+			/ at the wrong y-value.  It's self-correcting.
+
+DATA,	1077; 7710	/H
+	4577; 4145	/E
+	0177; 0301	/L
+	0177; 0301	/L
+	4177; 7741	/O
+	4477; 3146	/R
+	0177; 0301	/L
+	4177; 3641	/D
+	7500; 0000	/!
+
+	DATA-1		/ Pointer to our text patterns
+	0334 		/ Initial horizontal value
+HLRLD,	TAD HLRLD-1	/ Load initial horizontal position
+	DCA HORIZ	/ and put it in LINC register 1
+	TAD HLRLD-2	/ Get our DATA pointer
+	DCA HALFCH	/ Put it in the pattern register
+
+PUTCH,  LINC
+	1762		/ DSC I 2
+	PDP
+	CLA		/ DSC leaves 0030 in AC
+
+	/ The DSC instruction pre-increments the bitmap "register"
+	TAD I HALFCH	/ Take a look at the value we printed.
+	SNA		/ If it's zero,
+	JMP HLRLD	/ then we're done.  Refresh!
+	CLA		/ Otherwise reset vertical to 0
+	JMP PUTCH	/ And display it
+$
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP12.jpg)
+
 ## SEL810A
 Aint nothing like getting an oil and gas pipeline mini-computer from the 60s to print "Hellorld!" which is exactly what SomeComputerGuy did, and it's every bit as glorious as it sounds! Not only that, he got it to literally print using an ASR33 teletype as the terminal! The SEL810A is a beautiful "little" minicomputer that's actually built using discrete transistor cards that plug into wire-wrapped backplanes. The machine is surprisingly reliable for creeping up on 70 years old, and it's an absolute work of art inside!
 
