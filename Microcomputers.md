@@ -16,14 +16,14 @@ Code:
 ```
       1  f017                           PROCESSOR 6502
       2  f017    00 a5       MsgPtr     EQU $a5        ; Address containing address of message data
-      3  f017    fc d6       PrintMsg   EQU $fcd6      ; Monitor subrouting for displaying text
+      3  f017    fc d6       PrintMsg   EQU $fcd6      ; Monitor subroutine for displaying text
       4  f017    fd c0       Done       EQU $fdc0      ; Address for returning control to monitor
       5  f000                           ORG $F000      ; Our code starts at F000
       6  f000    a9 0e                  LDA #<Message  ; Get high byte of message address
       7  f002    85 a5                  STA MsgPtr     ; Store it in MsgPtr
       8  f004    a9 f0                  LDA #>Message  ; Get low byte of message address
       9  f006    85 a6                  STA MsgPtr+1   ; Store it in MsgPtr+1
-     10  f008    20 d6 fc               JSR PrintMsg   ; Call subrouting to display the message
+     10  f008    20 d6 fc               JSR PrintMsg   ; Call subroutine to display the message
      11  f00b    4c c0 fd               JMP Done       ; Return control to the monitor
      12  f00e    04          Message    .byte.b #$04   ; New Line
      13  f00f    19                     .byte.b #$19   ; 'H'
