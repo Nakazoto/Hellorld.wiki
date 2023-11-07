@@ -342,7 +342,7 @@ PrintStringFlash:
 ...
 ```
 
-![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Dreamcast.jpg)
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/Dreamcast_1.jpg)
 
 ## VTech Genius Leader 4000 (aka. PreComputer)
 The "Genius Leader" is a line of Z80 based learning computers, known in the US as "PreComputer". If an (E)EPROM contains the correct signature, the machine happily executes any Z80 code you throw at it. This "hellorld!" does not use firmware ROM syscalls to display the text, but instead communicates with the LCD controller directly. That's why the code must include the whole HD44780 initialization code.
