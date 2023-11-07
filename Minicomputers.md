@@ -77,6 +77,8 @@ The PDP-10 is a 36-bit mainframe class machine from 1966. Early models were full
 
 You bet your bottom dollar it will!
 
+[Check out this link for a video of it running](https://youtu.be/QdMM98X-XoE?si=LhMKkPXjuSlCIrxW)!
+
 Code:
 ```
 1000   ILDB 0,1010        ; Increment the byte pointer at 1010, then use it to get nine bits in AC 0.
