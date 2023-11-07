@@ -99,7 +99,7 @@ Code:
 1014   000000,,000000     ; ...and more nulls than we need.
 ```
 
-![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP10_3.jpg)
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP10_3.jpeg)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP10_1.jpg)
 
