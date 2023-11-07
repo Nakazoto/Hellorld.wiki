@@ -1,5 +1,5 @@
-# Hellorld! on Minicomputers
-This is a page dedicated to "Hellorld!" running on minicomputers. What exactly classifies a computer as a "minicomputer" is sometimes a little blurry, but in general, we're focusing on large scale systems that aren't quite full on mainframes. Entries are in alphabetical order.
+# Hellorld! on Mainframes and Minicomputers
+This is a page dedicated to "Hellorld!" running on large scale systems. What exactly classifies a computer as a "minicomputer" vs. a a "mainframe" is sometimes a little blurry, but in general, we're focusing on large scale systems. Entries are in alphabetical order.
 
 Quick links:
 | | | | |
@@ -71,6 +71,37 @@ Since I don't have an operating system running on my machine, code has been cros
 Finally, this is the result of "HELLORLD!" running on MERA-400 with a MERA 7953N terminal connected:
 
 <img src="https://github.com/Nakazoto/Hellorld/assets/1270167/43d43d9a-84c8-48c4-92a4-b221e62c722c" width="800">
+
+## PDP-10
+The PDP-10 is a 36-bit mainframe class machine from 1966. Early models were fully transistorized and built using logic modules called flip-chips, making the PDP-10 is the very definition of "large-scale." The PDP-10 architecture is very similar to the preceding PDP-6, just with a slightly expanded instruction set. Later models of the PDP-10, such as the KS10, evolved to use ICs, including the venerable AM-2901 bit-slice ALU. Suzuran, over on the RTC Discord happens to have a KS10, and they found themselves asking the most important question in programming: "Will it Hellorld!"
+
+You bet your bottom dollar it will!
+
+Code:
+```
+1000   ILDB 0,1010        ; Increment the byte pointer at 1010, then use it to get nine bits in AC 0.
+                          ; The rest of the word will be zeroed. The ninth bit is the "Character Pending" flag for the 8080.
+1001   SKIPN 0            ; Skip if AC 0 is not zero
+1002   JRST 0,DDT         ; Jump to DDT's entry point. "DDT" is a symbol that DDT knows about (it goes to 774000)
+1003   MOVEM 0,33         ; Move the character and flag to the console output status word in the 8080 mailbox
+1004   CONO APR,12000     ; Set the processor condition bits to ring the 8080's doorbell
+1005   SKIPE 33           ; Skip the next instruction if the 8080 has zeroed the console output status word.
+1006   JRST 1005          ; Otherwise wait, the 8080 will zero the word when it is done printing on the CTY.
+1007   JRST 1000          ; Jump back to 1000
+
+1010   001100,,001010     ; Location 1010 has the byte pointer. It describes a string of nine-bit bytes
+                          ; starting at bit 0 of this word. Since our first operation increments this,
+                          ; the actual first character comes from bit 9 of the next word.
+                          ; Each byte has the high-order bit set, as described earlier
+1011   510505,,514514     ; Next are the characters "HELL"
+1012   517522,,514504     ; ..."ORLD"
+1013   441415,,412407     ; ..."!", a carriage return, a line feed, and a bell
+1014   000000,,000000     ; ...and more nulls than we need.
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP10_2.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP10_1.jpg)
 
 ## PDP-12
 The story of this one is absolutely epic! The PDP-12 is an interesting combination of the LINC computer and the PDP-8 from 1969. The PDP-12 does have a front panel and a screen, but using that screen is no small feat. SpaceHobo over on the Discord did some pretty amazing work getting "Hellorld!" to run in an emulator, and once confident in the program, handed it off to Dr. Peterson to toggle into a real-deal running and working PDP-12! And here's where things get exciting.
