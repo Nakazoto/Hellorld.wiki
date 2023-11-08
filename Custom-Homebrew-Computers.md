@@ -4,7 +4,7 @@ These ones are particularly special because they started from scratch. The archi
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| Bill's Magic-1 | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#paulas-pj5) | |
+| [Bill's Magic-1](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#bill-buzbees-magic-1) | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#paulas-pj5) | |
 
 ## Bill Buzbee's Magic-1
 Coming soon
