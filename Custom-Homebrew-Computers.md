@@ -25,6 +25,8 @@ Code:
 ## Paula's PJ5
 The PJ5 is one of my favorite homebrews because it's just so aesthetically pleasing - I mean, just look at that gorgeous display! But, the PJ5 is also one awesome little computer. It's a proper one instruction per clock cycle RISC CPU with an 8x8 hardware multiply and 8x8 hardware divide, as well as shift/rotate and the obligatory 74181 based ALU. It features 16 registers and can run at up to 4MIPS and 4MHz. It is custom architecture and instruction set built from TTL logic chips not based on anything else out there. 
 
+[Check out the full instruction set and architecture here!](https://pj5cpu.wordpress.com/2020/08/16/architecture-instructions/)
+
 [Check out this homebrew running Hellorld here!](https://youtu.be/-qPy9ntTjf0)
 
 [The PJ5 also has a website with more information here!](https://pj5cpu.wordpress.com/)
@@ -43,4 +45,7 @@ C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15
 90 0F 64 32 00 8F 42 68 81 90 0F 21 32 00 8F 42 68 81 90 0F 20 32 00 8F 42 
 68 81 18 00 35 90 09 FF 42 69 91 42 60 91 12 00 56 18 00 35
 ```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5_Arch.jpg)
+
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
