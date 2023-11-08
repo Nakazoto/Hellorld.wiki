@@ -3,6 +3,7 @@
 * [Hellorld! on Mainframes and Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
 * [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
 * [Hellorld! on Computer Trainers](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers)
-* [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
+* [Hellorld! on Completely Custom Homebrews](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers)
+* [Hellorld! on Homebrew Computers with Known CPUs](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
 * [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
 * [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
