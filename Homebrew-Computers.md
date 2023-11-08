@@ -5,10 +5,10 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#commodorezs-cactus) | [Frank's RC2014 Pro](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#franks-rc2014-pro) |
-| [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#james-sharmans-cpu) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) |
-| [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) | [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) |
-| [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#paulas-pj5) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) |
-| [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) | |
+| [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) | [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) |
+| [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | 
+| [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | 
+| [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) | | | |
 
 ## Barnacle's ROM-less 6502
 I'm (barnacle) looking at ways in which a single board computer can be used in the same way as a modern microcontroller development board - say an Arduino, a Nucleo, or some of the RISCV and ARM dev boards. Basically, write code on a development system and then upload to an SBC. This is a proof of concept of one way of doing this which has only RAM on the board - no rom/eprom/eeprom/flash/whatever. It takes a carefully crafted binary image which is simply generated from a hex file.
@@ -143,19 +143,6 @@ Hellorld:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Cajun%20Cs%20Iternis64/interis64.JPG)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Cajun%20Cs%20Iternis64/interis64Hex.JPG)
-
-## James Sharman's CPU
-In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
-
-Code: 
-
-`0000: 50 0B 06 00 27 05 02 06 E1 5F 60 48 65 6C 6C 6F 72 6C 64 21 0D 0A`
-
-[James Sharman's Excellent Channel](https://www.youtube.com/c/weirdboyjim)
-
-[The Sharman CPU Running Hellorld!](https://youtu.be/cKe8Qtyswo4)
-
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Sharman_Hex.jpg)
 
 ## Jayne's 6502 Homebrew
 I always love seeing Hellorld on homebrew systems, and this one is a really clean homebrew! The board itself is based on a Western Design Centre 65C02, clocked at 4MHz (though it can go to 14MHz), along with a 65C22 VIA and 65C51 ACIA for terminal communication. There is 128k of flash ROM (flash is cheap compared to EEPROM), but only the top 20k is actually decoded. Likewise with the RAM, only 40k of the 128k is usable. The 4k in-between AC00-ACFF is for I/O. Address decoding is done by a ATF16V8 programmable logic chip (GAL), and allows the memory map to be changed simply by burning a new GAL.
@@ -313,29 +300,6 @@ JMP 2000
 [ Check out this website for more information on the Zolatron64!](https://mansfield-devine.com/speculatrix/projects/zolatron-64-6502-homebrew-microcomputer/)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Zolatron64.jpg)
-
-## Paula's PJ5
-The PJ5 is one of my favorite homebrews because it's just so aesthetically pleasing - I mean, just look at that gorgeous display! But, the PJ5 is also one awesome little computer. It's a proper one instruction per clock cycle RISC CPU with an 8x8 hardware multiply and 8x8 hardware divide, as well as shift/rotate and the obligatory 74181 based ALU. It features 16 registers and can run at up to 4MIPS and 4MHz. It is custom architecture and instruction set built from TTL logic chips not based on anything else out there. 
-
-[Check out this homebrew running Hellorld here!](https://youtu.be/-qPy9ntTjf0)
-
-[The PJ5 also has a website with more information here!](https://pj5cpu.wordpress.com/)
-
-Code:
-```
-10 00 02 02 00 00 90 02 80 90 03 00 90 04 F0 90 05 00 90 06 09 90 07 00 90 
-08 00 90 09 00 90 0A 00 90 0B 00 90 0C 00 90 0D 00 90 0E 00 90 0F 00 90 0A 
-01 90 0B 01 90 0C 01 90 0D 01 90 0E 01 40 96 61 90 05 00 90 03 19 10 00 32 
-50 0A A1 50 0B B1 50 0C C1 50 0D D1 50 0E E1 90 05 00 90 03 21 10 00 55 42 
-60 E2 12 00 15 42 66 61 90 05 00 90 03 27 10 00 32 51 0A A1 51 0B B1 51 0C 
-C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15 
-80 08 60 90 0F 20 32 00 8F 42 68 81 90 0F 48 32 00 8F 42 68 81 90 0F 65 32 
-00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 90 0F 
-6F 32 00 8F 42 68 81 90 0F 72 32 00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 
-90 0F 64 32 00 8F 42 68 81 90 0F 21 32 00 8F 42 68 81 90 0F 20 32 00 8F 42 
-68 81 18 00 35 90 09 FF 42 69 91 42 60 91 12 00 56 18 00 35
-```
-![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
 
 ## Pngwen's 1802 Membership Card
 The [1802 Membership Card](https://www.sunrise-ev.com/1802.htm) is a really cool little homebrew that is a recreation of the old Popular Elf Computer repackaged to fit in an Altoids tin. It features an 1802 microprocessor, up to 64k bytes of memory, 22 bits of I/O, clock, reset, and power supply circuits, plus a supercapacitor to maintain memory contents without power. Pengwen built up one of these membership card computers and [outlined the process here](https://pngwen.sdf.org/2022/09/11/1802-membership-build.html), but once it was up and running, it was time to do the most important computing in the world - running "Hellorld!" Pengwen went above and beyond though and hand wrote the code for it!
