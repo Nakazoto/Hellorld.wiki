@@ -23,7 +23,10 @@ Microcomputers changed the world, but now we get to change microcomputers by run
 ### [Hellorld! on Computer Trainers](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers)
 Computer trainers taught us how to use smart rocks, and now they're teaching us how to "Hellorld!"
 
-### [Hellorld! on Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
+### [Hellorld! on Completely Custom Homebrew Computers](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers)
+These ones are really special because everything was desinged from the ground up! Even the code to run "Hellorld!"
+
+### [Hellorld! on Homebrews with Known CPUs](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
 Homebrews showcase some of the greatest skill and design ingenuity you'll ever see in this hobby, and it's even cooler when they run "Hellorld!"
 
 ### [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
