@@ -1,0 +1,46 @@
+# Hellorld! on Completely Custom Homebrew Computers
+These ones are particularly special because they started from scratch. The architecture, instruction set, overall design - every aspect of the machine is a perfect reflection of the creator! And seeing "Hellorld!" run on these just warms my heart! Entries are in alphabetical order.
+
+Quick links:
+| | | | |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| Bill's Magic-1 | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#paulas-pj5) | |
+
+## Bill Buzbee's Magic-1
+Coming soon
+
+## James Sharman's CPU
+In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
+
+Code: 
+
+`0000: 50 0B 06 00 27 05 02 06 E1 5F 60 48 65 6C 6C 6F 72 6C 64 21 0D 0A`
+
+[James Sharman's Excellent Channel](https://www.youtube.com/c/weirdboyjim)
+
+[The Sharman CPU Running Hellorld!](https://youtu.be/cKe8Qtyswo4)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Sharman_Hex.jpg)
+
+## Paula's PJ5
+The PJ5 is one of my favorite homebrews because it's just so aesthetically pleasing - I mean, just look at that gorgeous display! But, the PJ5 is also one awesome little computer. It's a proper one instruction per clock cycle RISC CPU with an 8x8 hardware multiply and 8x8 hardware divide, as well as shift/rotate and the obligatory 74181 based ALU. It features 16 registers and can run at up to 4MIPS and 4MHz. It is custom architecture and instruction set built from TTL logic chips not based on anything else out there. 
+
+[Check out this homebrew running Hellorld here!](https://youtu.be/-qPy9ntTjf0)
+
+[The PJ5 also has a website with more information here!](https://pj5cpu.wordpress.com/)
+
+Code:
+```
+10 00 02 02 00 00 90 02 80 90 03 00 90 04 F0 90 05 00 90 06 09 90 07 00 90 
+08 00 90 09 00 90 0A 00 90 0B 00 90 0C 00 90 0D 00 90 0E 00 90 0F 00 90 0A 
+01 90 0B 01 90 0C 01 90 0D 01 90 0E 01 40 96 61 90 05 00 90 03 19 10 00 32 
+50 0A A1 50 0B B1 50 0C C1 50 0D D1 50 0E E1 90 05 00 90 03 21 10 00 55 42 
+60 E2 12 00 15 42 66 61 90 05 00 90 03 27 10 00 32 51 0A A1 51 0B B1 51 0C 
+C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15 
+80 08 60 90 0F 20 32 00 8F 42 68 81 90 0F 48 32 00 8F 42 68 81 90 0F 65 32 
+00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 90 0F 
+6F 32 00 8F 42 68 81 90 0F 72 32 00 8F 42 68 81 90 0F 6C 32 00 8F 42 68 81 
+90 0F 64 32 00 8F 42 68 81 90 0F 21 32 00 8F 42 68 81 90 0F 20 32 00 8F 42 
+68 81 18 00 35 90 09 FF 42 69 91 42 60 91 12 00 56 18 00 35
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
