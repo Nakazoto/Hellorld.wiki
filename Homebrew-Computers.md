@@ -1,4 +1,4 @@
-# Hellorld! on Homebrew Computers
+# Hellorld! on Homebrew Computers with Known CPUs
 There's nothing I love more than seeing the ingenuity and heart poured into homebrew computers - except for seeing "Hellorld!" running on said homebrews! If you have a computer that you built from scratch, this is 100% the place for it. Entries are in alphabetical order.
 
 Quick links:
