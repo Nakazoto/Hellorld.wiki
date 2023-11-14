@@ -452,3 +452,6 @@ str_hello:
 
 ```
 A SDCC based SDK for those machines is available on [HotKey's Github](https://github.com/hotkeymuc/vgldk).
+## T-962A Reflow Oven
+Recently completed a custom controller for this oven, based on an STM32F405VGT6 ARM Cortex M4 microcontroller. It drives a Samsung KS0108 128x64 LCD, with custom written GUI code.
+![PXL_20231114_095211749](https://github.com/Nakazoto/Hellorld/assets/52154423/7ab04eea-6bf8-4878-91be-e6761498d235)
