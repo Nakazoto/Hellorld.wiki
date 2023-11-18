@@ -4,8 +4,9 @@ This is a page dedicated to seeing "Hellorld!" run on Microcomputers. The classi
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Atari 2600](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#atari-2600) | [DEC Rainbow](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#dec-rainbow) | [NABU](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#nabu) | [Northstar Advantage](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#northstar-advantage) | 
-| [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) | [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) |
+| [Atari 2600](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#atari-2600) | [DEC Rainbow](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#dec-rainbow) | [NABU](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#nabu) | [NDR Klein with SC/MP](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ndr-klein-with-scmp) |
+| [Northstar Advantage](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#northstar-advantage) | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) |
+| [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) | | | |
 
 ## Atari 2600
 At first blush, this one seems ill-suited to this compendium of "Hellorld!" The Atari 2600 was a very common 8-bit video games console that debuted in 1977. As a matter of fact, the first video game I ever played was Frogger on an Atari. And I actually scrolled right by Dadecoza's submission, thinking it wasn't rare enough. Then it hit me - the Atari isn't a computer. It doesn't have a keyboard, but this submission is raw assembly dumped in through a hexadecimal memory monitor! Now we're talking!
