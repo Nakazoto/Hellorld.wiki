@@ -85,6 +85,51 @@ defb "HELLORLD!"    ;   our text message.
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/NabuWAtkelarModemHellorld.jpg)
 
+## NDR Klein with SC/MP
+This is a really interesting one! The NDR Klein Computer is a German do-it-yourself micrcomputer kit. I believe it would have come with a Zilog ZS80 or Motorola 68020, which would have been very cool indeed. However, Mhaardt took it one step further and decided to use a new HEXIO card packing the very interesting National Semiconductor SC/MP - Simple Cost-effective Micro Processor. If that seems a little hard to follow, fret not, Mhaardt has a full write up on the system and the new card at the link below!
+
+[Click me for more information on the SC/MP card for the NDR Klein.](http://www.moria.de/tech/scmp/hexio/)
+
+But can it Hellorld? You bet it can! The seven segment display is put to good use here, display Hellorld in all it's glory!
+
+Code:
+```
+       1/       0 :                     l function n,n&0xff
+       2/       0 :                     h function n,n>>8
+       3/       0 :                     
+       4/     C00 :                       org 0xc00
+       5/     C00 : C4 08                 ldi l(0x708)
+       6/     C02 : 31                    xpal p1
+       7/     C03 : C4 07                 ldi h(0x708)
+       8/     C05 : 35                    xpah p1
+       9/     C06 : C4 16                 ldi l(msg)
+      10/     C08 : 32                    xpal p2
+      11/     C09 : C4 0C                 ldi h(msg)
+      12/     C0B : 36                    xpah p2
+      13/     C0C :                     loop:
+      14/     C0C : C6 01                 ld @1(p2)
+      15/     C0E : 98 04                 jz done
+      16/     C10 : CD FF                 st @-1(p1)
+      17/     C12 : 90 F8                 jmp loop
+      18/     C14 :                     done:
+      19/     C14 : 90 FE                 jmp done
+      20/     C16 :                     
+      21/     C16 :                     msg:
+      22/     C16 : 76                    db 2|4|16|32|64       ; H
+      23/     C17 : 79                    db 1|8|16|32|64       ; E
+      24/     C18 : 38                    db 8|16|32            ; L
+      25/     C19 : 38                    db 8|16|32            ; L
+      26/     C1A : 3F                    db 1|2|4|8|16|32      ; O
+      27/     C1B : 50                    db 16|64              ; r
+      28/     C1C : 38                    db 8|16|32            ; L
+      29/     C1D : 5E                    db 2|4|8|16|64        ; d
+      30/     C1E : 00                    db 0
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/SCMP2.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/SCMP1.jpg)
+
 ## Northstar Advantage
 The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true tri-boot system that could boot CP/M, NS-GDOS, or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
 
