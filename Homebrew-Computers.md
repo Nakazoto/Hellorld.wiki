@@ -383,3 +383,43 @@ Code:
 8010: 4C 4C 4F 52 4C 44 21 00 1A 1A 1A 1A 1A 1A 1A 1A
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/BBZ80.jpg)
+
+## 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
+The 6502 Microprocessor Kit is designed for self-learning the low level programming of 6502 CPU. Kit provides 32kB RAM for testing the 6502 instruction directly. The monitor program provides functions for memory examining, user registers for saving CPU status, insert/delete byte, and single step running.
+
+Hardware features:
+
+* CPU: 6502, 8-bit Microprocessor @1MHz clock
+* Memory: 32kB RAM, 16kB EPROM
+* Decoder chip: GAL16V8 PLD 
+* Display: 6-digit 7-segment LED
+* Keyboard: 36 keys
+* RS232 port: 2400 bit/s
+* Debugging LED: 8-bit GPIO1 LED
+* SystemTick: 10ms tick
+* Text LCD interface: direct CPU bus interface text LCD
+* Expansion header: 40-pin header
+
+To see the eBay listing, click [here.](https://www.ebay.com/usr/kswichit)
+
+More technical details: User's Manual, Hardware schematic, Program examples, please visit
+https://kswichit.net/6502/6502.html
+
+Code:
+[Github](https://github.com/makarcz/Hellorld/blob/main/Others/hellord6502Kit.asm)
+```
+:180200004C70024D4F532036353032204B69740048656C6C6F72642119
+:180218000048AD02902980D0F968602019028D0090602019028D0190FC
+:1802300060201902A90120230260A938202302A90C202302203102A2B7
+:1802480000A000204F02608AC900D0089818698020230260C901D00822
+:18026000981869C02023026060201902202A0260203A02A200BD030201
+:18027800F006206902E8D0F5A000A201204F02A200BD1002F00620699C
+:0602900002E8D0F50000B9
+:05030000203A0200009C
+:00000001FF
+```
+
+![](https://github.com/makarcz/Hellorld/blob/main/Others/make6502Kit.png)
+![](https://github.com/makarcz/Hellorld/blob/main/Others/6502KitHellord.JPG)
+
+
