@@ -93,9 +93,9 @@ This is a really interesting one! The NDR Klein Computer is a German do-it-yours
 
 To quote Mhaardt directly:
 
-"The SC/MP is an early microprocessor featured in an Elektor series from the end of the 70s. The NDR Klein Computer is a modular DIY system from the early 80s, comparable to S100, ECB and RC2014 systems, featured in a German educational TV series and in the magazine mc microcoputer. What you see is a new edition of the HEXIO and CPU card of the Elektor system adapted to the NDR Klein Computer bus. If you load the hex code using the monitor program and run it: Hellorld
+"_The SC/MP is an early microprocessor featured in an Elektor series from the end of the 70s. The NDR Klein Computer is a modular DIY system from the early 80s, comparable to S100, ECB and RC2014 systems, featured in a German educational TV series and in the magazine mc microcoputer. What you see is a new edition of the HEXIO and CPU card of the Elektor system adapted to the NDR Klein Computer bus. If you load the hex code using the monitor program and run it: Hellorld_
 
-The odd looking string are the bits set in the 7 segment display, loaded directly at address 0x700-0x707 (from right to left)."
+_The odd looking string are the bits set in the 7 segment display, loaded directly at address 0x700-0x707 (from right to left)._"
 
 But can it Hellorld? You bet it can! The seven segment display is put to good use here, display Hellorld in all it's glory!
 
