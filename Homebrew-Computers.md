@@ -8,7 +8,7 @@ Quick links:
 | [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) | [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) |
 | [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | 
 | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | 
-| [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) |[6502 SBC Kit from kswichit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#6502-kit-mos-6502-based-sbc-from-ebay-kswichit) | | |
+| [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) |[6502 SBC Kit from kswichit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#6502-kit-mos-6502-based-sbc-from-ebay-kswichit) |[PAL-1 (KIM-1 replica)](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers/_edit#pal-1-modern-kim-1-replica) | |
 
 ## Barnacle's ROM-less 6502
 I'm (barnacle) looking at ways in which a single board computer can be used in the same way as a modern microcontroller development board - say an Arduino, a Nucleo, or some of the RISCV and ARM dev boards. Basically, write code on a development system and then upload to an SBC. This is a proof of concept of one way of doing this which has only RAM on the board - no rom/eprom/eeprom/flash/whatever. It takes a carefully crafted binary image which is simply generated from a hex file.
@@ -422,4 +422,27 @@ Code:
 ![](https://github.com/makarcz/Hellorld/blob/main/Others/make6502Kit.png)
 ![](https://github.com/makarcz/Hellorld/blob/main/Others/6502KitHellord.JPG)
 
+## PAL-1, modern KIM-1 replica 
 
+Check out [the seller's page](https://www.tindie.com/products/tkoak/pal-1-a-mos-6502-powered-computer-kit/) and also [KIM-1 and KIM clones manuals/resources, including PAL-1.](http://retro.hansotten.nl/6502-sbc/kim-1-manuals-and-software/kim-replicas-and-clones/pal-1/)
+
+Code:
+[Github](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_hellorld.asm)
+
+MOS hex dump:
+```
+;1802004CB202F6F9B8B8BFD0F9B8B8BFD0B8B8B8BFD0B8DEB8BFD01194
+;180218B8DE00BFD0B8DE00F3D0B8DE00F3F7B8DE00F3F7B8DE00F31039
+;180230F7B8C000F3F7B8C086F3F7B8C08600F7B8C0860000B8C0860F7C
+;180248000000C086000000008600000000F600000000F6F90000000513
+;180260F6F9B80000F6F9B8B800F6F9B8B8BFAA090B0D0F111300040BA0
+;180278FF8A489848AE7702A0FF88D0FDCAF002D0F668A868AA60A20F04
+;18029000AC76028E4017BD70028D4217B903028D4017A9018D7702081A
+;1802A8207902C8E8E006D0E660A97F8D4117A9008D7602A9308D780BA2
+;1802C002208F02CE7802D0F8EE7602EE7602EE7602EE7602EE76020B9B
+;1002D8EE7602AE7602BD0302C9AAF0D238B0D40929
+;00
+```
+
+![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldMakeAndPtpListing.png)
+![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldScroll.gif)
