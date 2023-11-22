@@ -446,3 +446,53 @@ Code:
 8010: 4C 4C 4F 52 4C 44 21 00 1A 1A 1A 1A 1A 1A 1A 1A
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/BBZ80.jpg)
+
+## MKHBC-8-R2, MOS 6502 based system
+This is a generic purpose MOS 6502 based homebrew micro designed and built by Makarcz. The system's name acronym stands for "MK's Homebrew Computer - 8 bit - Revision 2". The system is intended as a hobbyist computing / microcontroller expandable platform. The CPU of choice is MOS 6502 compatible microprocessor. The design is a passive backplane multiboard computer. Backplane consist of 2 buses:
+
+* Non-buffered 3-slot CPU bus with all signals exposed for CPU, RAM and graphics cards.
+* Buffered 4-slot I/O expansion bus for other peripherals.
+
+Console I/O is implemented over a serial port / UART (9600 baud) and a custom homebrew character terminal device ([PropTermMK](https://github.com/makarcz/proptermmk)) built around Parallax Propeller microcontroller with added mass storage on a SD card. File I/O is impelemented over the same serial port communication channel as console I/O with a custom protocol called SDSAP - SD (card) Serial Access Protocol. It is slow, but it works and there was no need to implement a fully blown file system in MOS 6502 assembly (something that the author didn't find as a fun activity at the time, he preferred messing up with the SPIN code on the Propeller instead) - Propeller based PropTermMK device takes care of the file storage in its own firmware.
+System boots to a rudimentary operating system, which is a simple command processor / monitor kind of program.
+It consists of two parts: 
+1) A firmware, written fully in MOS 6502 assembly language, which consists of a command interpreter, monitor program, low level real-time clock driver, bootstrap sequence, memory check / banked RAM detection, serial port / UART driver, interrupt service code, file I/O (requires PropTermMK) and a jump table,
+2) A ROM library, written in C (CC65 compiler) selection of system functions for date/time setup and presentation, memory dump, binary file loader, string I/O, memory copying / initialization and 16-bit multiplication. These functions are accessed from the calling code in a similar fashion as implemented in CP/M OS - user sets up a number of system function to be called and its parameters in the shared memory section, then there is a single (always the same) entry point / address to call to execute that function.
+
+Other features (as of today - 11/22/2023):
+
+* Real Time Clock with non-volatile battery backed SRAM for BIOS settings (DS1685).
+* Banked RAM (128 kB: 16 kB x 8).
+
+Memory Map.
+
+* $0000 - $7FFF: Base RAM, 32 kB.
+* $6000 - $7FFF: Optional Video RAM, 8 kB (shared with the base RAM space).
+* $8000 - $BFFF: Banked RAM, 16 kB space x 8 banks = 128 kB.
+* $C000 - $C7FF: I/O space, 8 slots x 256 Bytes = 2 kB.
+* $C800 - $FFFF: EPROM, 14 kB.
+
+In the works (as of 11/22/2023):
+
+* Parallel I/O card - testing a prototype on the breadboard.
+* GPU card - design phase.
+* New mobo - being assembled using point-to-point soldering technique.
+
+Plans (as of 11/22/2023):
+
+* Add sound.
+* Add more proper file I/O and direct access to a mass storage device.
+
+Code (hellorld):
+```
+8000 : A9 0C 85 E0 A9 80 85 E1 20 F6 FF 60 48 65 6C 6C
+8010 : 6F 72 6C 64 21 0D 0A 00 00 00 00 00 00
+```
+
+[Full system design and code on github.](https://github.com/makarcz/mkhbc8rx) (note - as of 11/22/2023, the code published on github is not up to date with above description - there is no file I/O / SDSAP code published, author plans to do it very soon, holding off updates due to some recent design changes coming to the system)
+
+![Full view of the system.](https://github.com/makarcz/Hellorld/blob/main/Homebrews/MKHBC-8-R2_fullview.JPG)
+![Populated backplane view.](https://github.com/makarcz/Hellorld/blob/main/Homebrews/MKHBC-8-R2_backplane.JPG)
+![The making of the "hellorld" program on MKHBC-8-R2.](https://github.com/makarcz/Hellorld/blob/main/Homebrews/MKHBC-8-R2_hellorld-is-born.JPG)
+
+[Check out the running of hellorld program on MKHBC-8-R2 on Youtube.](https://youtu.be/kRwa0bQSEtg)
