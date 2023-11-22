@@ -6,9 +6,9 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#commodorezs-cactus) | [Frank's RC2014 Pro](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#franks-rc2014-pro) |
 | [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) | [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) |
-| [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | 
-| [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | 
-| [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) |[6502 SBC Kit from kswichit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#6502-kit-mos-6502-based-sbc-from-ebay-kswichit) |[PAL-1 (KIM-1 replica)](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pal-1-modern-kim-1-replica) | |
+| [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#6502-kit-mos-6502-based-sbc-from-ebay-kswichit) |[Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pal-1-modern-kim-1-replica) |
+| [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | 
+| [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) |
 
 ## Barnacle's ROM-less 6502
 I'm (barnacle) looking at ways in which a single board computer can be used in the same way as a modern microcontroller development board - say an Arduino, a Nucleo, or some of the RISCV and ARM dev boards. Basically, write code on a development system and then upload to an SBC. This is a proof of concept of one way of doing this which has only RAM on the board - no rom/eprom/eeprom/flash/whatever. It takes a carefully crafted binary image which is simply generated from a hex file.
@@ -277,6 +277,69 @@ Code:
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_2.jpg)
 
+## Makarcz's 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
+The 6502 Microprocessor Kit is designed for self-learning the low level programming of 6502 CPU. Kit provides 32kB RAM for testing the 6502 instruction directly. The monitor program provides functions for memory examining, user registers for saving CPU status, insert/delete byte, and single step running.
+
+Hardware features:
+
+* CPU: 6502, 8-bit Microprocessor @1MHz clock
+* Memory: 32kB RAM, 16kB EPROM
+* Decoder chip: GAL16V8 PLD 
+* Display: 6-digit 7-segment LED
+* Keyboard: 36 keys
+* RS232 port: 2400 bit/s
+* Debugging LED: 8-bit GPIO1 LED
+* SystemTick: 10ms tick
+* Text LCD interface: direct CPU bus interface text LCD
+* Expansion header: 40-pin header
+
+To see the eBay listing, click [here.](https://www.ebay.com/usr/kswichit)
+
+More technical details: User's Manual, Hardware schematic, Program examples, please visit
+https://kswichit.net/6502/6502.html
+
+Code:
+[Github](https://github.com/makarcz/Hellorld/blob/main/Others/hellord6502Kit.asm)
+```
+:180200004C71024D4F532036353032204B69740048656C6C6F726C64CD
+:18021800210048AD02902980D0F96860201A028D009060201A028D0169
+:180230009060201A02A90120240260A938202402A90C202402203202C4
+:18024800A200A000205002608AC900D0089818698020240260C901D086
+:1802600008981869C02024026060201A02202B0260203B02A200BD03F7
+:1802780002F006206A02E8D0F5A000A201205002A200BD1002F0062001
+:070290006A02E8D0F500004E
+:05030000203B0200009B
+:00000001FF
+```
+
+![](https://github.com/makarcz/Hellorld/blob/main/Others/make6502Kit.png)
+![](https://github.com/makarcz/Hellorld/blob/main/Others/6502KitHellord.JPG)
+
+## Makarcz's, modern KIM-1 replica 
+
+Check out [the seller's page](https://www.tindie.com/products/tkoak/pal-1-a-mos-6502-powered-computer-kit/) and also [KIM-1 and KIM clones manuals/resources, including PAL-1.](http://retro.hansotten.nl/6502-sbc/kim-1-manuals-and-software/kim-replicas-and-clones/pal-1/)
+
+Code:
+[Github](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_hellorld.asm)
+
+MOS hex dump:
+```
+;1802004CB202F6F9B8B8BFD0F9B8B8BFD0B8B8B8BFD0B8DEB8BFD01194
+;180218B8DE00BFD0B8DE00F3D0B8DE00F3F7B8DE00F3F7B8DE00F31039
+;180230F7B8C000F3F7B8C086F3F7B8C08600F7B8C0860000B8C0860F7C
+;180248000000C086000000008600000000F600000000F6F90000000513
+;180260F6F9B80000F6F9B8B800F6F9B8B8BFAA090B0D0F111300040BA0
+;180278FF8A489848AE7702A0FF88D0FDCAF002D0F668A868AA60A20F04
+;18029000AC76028E4017BD70028D4217B903028D4017A9018D7702081A
+;1802A8207902C8E8E006D0E660A97F8D4117A9008D7602A9308D780BA2
+;1802C002208F02CE7802D0F8EE7602EE7602EE7602EE7602EE76020B9B
+;1002D8EE7602AE7602BD0302C9AAF0D238B0D40929
+;00
+```
+
+![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldMakeAndPtpListing.png)
+![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldScroll.gif)
+
 ## MSpeculatrix's Zolatron64
 The Zolatron64, designed and built by the very capable MSpeculatrix, is easily one of the most beautiful homebrews I've seen yet.  But it's no slouch from a hardware perspective either. Here's a breakdown of each card:
 * CPU board: 65C02 processor; AS6C62256 32KB RAM chip; AT28C256 EEPROM (32KB in use); 1MHz oscillator; reset button
@@ -383,66 +446,3 @@ Code:
 8010: 4C 4C 4F 52 4C 44 21 00 1A 1A 1A 1A 1A 1A 1A 1A
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/BBZ80.jpg)
-
-## 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
-The 6502 Microprocessor Kit is designed for self-learning the low level programming of 6502 CPU. Kit provides 32kB RAM for testing the 6502 instruction directly. The monitor program provides functions for memory examining, user registers for saving CPU status, insert/delete byte, and single step running.
-
-Hardware features:
-
-* CPU: 6502, 8-bit Microprocessor @1MHz clock
-* Memory: 32kB RAM, 16kB EPROM
-* Decoder chip: GAL16V8 PLD 
-* Display: 6-digit 7-segment LED
-* Keyboard: 36 keys
-* RS232 port: 2400 bit/s
-* Debugging LED: 8-bit GPIO1 LED
-* SystemTick: 10ms tick
-* Text LCD interface: direct CPU bus interface text LCD
-* Expansion header: 40-pin header
-
-To see the eBay listing, click [here.](https://www.ebay.com/usr/kswichit)
-
-More technical details: User's Manual, Hardware schematic, Program examples, please visit
-https://kswichit.net/6502/6502.html
-
-Code:
-[Github](https://github.com/makarcz/Hellorld/blob/main/Others/hellord6502Kit.asm)
-```
-:180200004C71024D4F532036353032204B69740048656C6C6F726C64CD
-:18021800210048AD02902980D0F96860201A028D009060201A028D0169
-:180230009060201A02A90120240260A938202402A90C202402203202C4
-:18024800A200A000205002608AC900D0089818698020240260C901D086
-:1802600008981869C02024026060201A02202B0260203B02A200BD03F7
-:1802780002F006206A02E8D0F5A000A201205002A200BD1002F0062001
-:070290006A02E8D0F500004E
-:05030000203B0200009B
-:00000001FF
-```
-
-![](https://github.com/makarcz/Hellorld/blob/main/Others/make6502Kit.png)
-![](https://github.com/makarcz/Hellorld/blob/main/Others/6502KitHellord.JPG)
-
-## PAL-1, modern KIM-1 replica 
-
-Check out [the seller's page](https://www.tindie.com/products/tkoak/pal-1-a-mos-6502-powered-computer-kit/) and also [KIM-1 and KIM clones manuals/resources, including PAL-1.](http://retro.hansotten.nl/6502-sbc/kim-1-manuals-and-software/kim-replicas-and-clones/pal-1/)
-
-Code:
-[Github](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_hellorld.asm)
-
-MOS hex dump:
-```
-;1802004CB202F6F9B8B8BFD0F9B8B8BFD0B8B8B8BFD0B8DEB8BFD01194
-;180218B8DE00BFD0B8DE00F3D0B8DE00F3F7B8DE00F3F7B8DE00F31039
-;180230F7B8C000F3F7B8C086F3F7B8C08600F7B8C0860000B8C0860F7C
-;180248000000C086000000008600000000F600000000F6F90000000513
-;180260F6F9B80000F6F9B8B800F6F9B8B8BFAA090B0D0F111300040BA0
-;180278FF8A489848AE7702A0FF88D0FDCAF002D0F668A868AA60A20F04
-;18029000AC76028E4017BD70028D4217B903028D4017A9018D7702081A
-;1802A8207902C8E8E006D0E660A97F8D4117A9008D7602A9308D780BA2
-;1802C002208F02CE7802D0F8EE7602EE7602EE7602EE7602EE76020B9B
-;1002D8EE7602AE7602BD0302C9AAF0D238B0D40929
-;00
-```
-
-![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldMakeAndPtpListing.png)
-![](https://github.com/makarcz/Hellorld/blob/main/Others/PAL1_HellorldScroll.gif)
