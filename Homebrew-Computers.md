@@ -279,7 +279,7 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_2.jpg)
 
 ## MC14500 - 6502
-
+Coming soon - editing
 
 ## Makarcz's 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
 The 6502 Microprocessor Kit is designed for self-learning the low level programming of 6502 CPU. Kit provides 32kB RAM for testing the 6502 instruction directly. The monitor program provides functions for memory examining, user registers for saving CPU status, insert/delete byte, and single step running.
