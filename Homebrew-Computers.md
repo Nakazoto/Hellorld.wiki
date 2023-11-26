@@ -7,7 +7,8 @@ Quick links:
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#commodorezs-cactus) | [Frank's RC2014 Pro](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#franks-rc2014-pro) |
 | [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) | [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) |
 | [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-6502-kit-mos-6502-based-sbc-from-ebay-kswichit) | [Makarcz's MKHBC-8-R2](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mkhbc-8-r2-mos-6502-based-system) |
-| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-modern-kim-1-replica) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) |
+| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-modern-kim-1-replica) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [MC14500 - 6502]
+(https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computer#mc14500-6502 | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) |
  [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) | |
 
 ## Barnacle's ROM-less 6502
@@ -276,6 +277,9 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_1.jpg)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/maniek86_2.jpg)
+
+## MC14500 - 6502
+
 
 ## Makarcz's 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
 The 6502 Microprocessor Kit is designed for self-learning the low level programming of 6502 CPU. Kit provides 32kB RAM for testing the 6502 instruction directly. The monitor program provides functions for memory examining, user registers for saving CPU status, insert/delete byte, and single step running.
