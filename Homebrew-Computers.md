@@ -281,7 +281,7 @@ Code:
 ## MC14500_6502
 My solution to this challenge involves using a 1-bit computer based on the Motorola MC14500 Industrial Control Unit to generate 7-bit ASCII characters, which connects to my 6502 based computer via a 6821 Peripheral Interface Adapter (PIA). The MC14500 computer also triggers an Interrupt Request on the 6821, to which the 6502 responds with an Interrupt Service Routine (ISR). The ISR reads the data from the 6821, and saves it to the 6551 Asynchronous Communications Interface Adapter, with the ASCII character values sent to a serial display terminal.
 
-The image below show the MC14500 computer (breadboard based), connected to the 6502 computer.
+The image below shows the MC14500 computer (breadboard based), connected to the 6502 computer.
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRe4UACmkspyAkrZahyrBjgJrgCCwx_0qmBH6Lz9D4zqPG9DuZ2-p76VctWrwtT1emBrqWCoZ50TsCuIf7RLwM5vsyBmTbtEgl86Fl8dFwgDJyVwmBku9-W4xwul-sWG6vxOA4OeSabmpnj4MhXF2K-uIpP9eqQJGIU6oACOl6MmEkx2FSyS67eW038uk/s320/Full-View.jpg)
 
@@ -293,10 +293,8 @@ The image below shows the serial terminal displaying 'Hellorld!'
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEibHJ455LeIeBg-JAvDDh-EqF0_jtpFJFiJrI-o4U8XE5JEHQuN0WvFfTbjduqNU0fQ8h-QkhsErKwxVHDdP0l0pSPJq8O_5Ju5lXw2rKxX11Pac-al-S2-Bmuv9ZXCJoG36pcNycO7QGVIRXMDSq5yBg17gn39soirJoA4HbWySjmkPi6QuYm36OaY22w/s320/Serial-Terminal.jpg)
 
-The MC14500 is programmed to create ASCII characters, 1-bit at a time, provides a 'trigger' pulse to my 6502 based computer which then
-runs an Interrupt Service Routine to read the ASCIi character and print to the serial terminal.
-
 A full description of the whole project can be found at:
+
 http://electronicsadventures.blogspot.com/2023/11/i-follow-usagi-electric-on-youtube.html
 
 ## Makarcz's 6502 Kit, MOS-6502 based SBC from eBay (kswichit)
