@@ -259,7 +259,7 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/PRO-83.jpg)
 
 ## RCA VIP
-The [RCA 1802 Microprocessor](https://en.wikipedia.org/wiki/COSMAC_VIP) was introduced in the 1970's and gave rise to host of homebrew designs. The most notable was the COSMAC ELF. RCA produced a single board microprocessor system, [RCA VIP](https://en.wikipedia.org/wiki/COSMAC_VIP), that allowed for small programming experiments in machine language and an interpretive virtual machine, [Chip-8](https://en.wikipedia.org/wiki/CHIP-8). 
+The [RCA 1802 Microprocessor](https://en.wikipedia.org/wiki/COSMAC_VIP) was introduced in the 1970's and gave rise to host of homebrew designs. The most notable was the [COSMAC ELF](https://en.wikipedia.org/wiki/COSMAC_ELF). RCA produced a single board microprocessor system, [RCA VIP](https://en.wikipedia.org/wiki/COSMAC_VIP), that allowed for small programming experiments in machine language and an interpretive virtual machine, [Chip-8](https://en.wikipedia.org/wiki/CHIP-8). 
 
 Looking for a unique system to implement "Hellorld", I (Mike A) realized that my 40 year old VIP + Chip-8 would make for an interesting choice. The VIP video out is pretty simple, 64 x 32 pixels (big chonkers!), and no pre-defined character set. All the characters must be part of the program, and drawn as sprites. The "Enterprise" was a canonical image for 1802 systems of the era, so I thought it would be appropriate to include. 
 
