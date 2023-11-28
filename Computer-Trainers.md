@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Rockwel AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) |
-| [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | | | |
+| [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP] (https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#rca-vip) | | |
 
 ## Rockwell AIM-65
 The Rockwell AIM-65 was introduced in 1978 as a 6502 trainer. Interestingly, it is quite similar to the KIM-1, only with more features and capability. Unlike most other trainers, it has a Built-in full-sized QWERTY keyboard, a 20 character alphanumeric LED display (16 segments), an integrated 20 character thermal printer, and a 20 mA current-loop serial interface that can be adapted to RS-232. With a 6502, 6522, 4kB of RAM, and five sockets for expanded ROM, it's a quite capable little machine. But can it "Hellorld!"? You betcha!
@@ -257,3 +257,147 @@ Code:
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/PRO-83.jpg)
+
+## RCA VIP
+The [RCA 1802 Microprocessor](https://en.wikipedia.org/wiki/COSMAC_VIP) was introduced in the 1970's and gave rise to host of homebrew designs. The most notable was the COSMAC ELF. RCA produced a single board microprocessor system, [RCA VIP](https://en.wikipedia.org/wiki/COSMAC_VIP), that allowed for small programming experiments in machine language and an interpretive virtual machine, [Chip-8](https://en.wikipedia.org/wiki/CHIP-8). 
+Looking for a unique system to implement "Hellorld", I (Mike A) realized that my 40 year old VIP + Chip-8 would make for an interesting choice. The VIP video out is pretty simple, 64 x 32 pixels (big chonkers!), and no pre-defined character set. All the characters must be part of the program, and drawn as sprites. The "Enterprise" was a canonical image for 1802 systems of the era, so I thought it would be appropriate to include. The program (Chip-8) is written in a fairly standard assembly like form. I needed to whip up my own assembler, as I didn't like any of the multitudes available!
+![Micro setup](https://github.com/Nakazoto/Hellorld/assets/62960549/13f4b008-e433-4c53-9145-82f22b5e0faf)
+![The display](https://github.com/Nakazoto/Hellorld/assets/62960549/c19d46c1-ebb0-4d5f-968b-cfbebeb3cb1f)
+
+The following is an assembler listing, but the raw hex dump follows the listing.
+
+Code:
+```
+0x200 00e0  cls
+
+0x202 6003  ld V0,3
+0x204 6102  ld V1,2
+0x206 6206  ld V2,6
+
+0x208 a264  ld I,H
+0x20a d017  drw V0,V1,7
+
+0x20c 8024  add V0,V2
+0x20e a26b  ld I,E
+0x210 d017  drw V0,V1,7
+
+0x212 8024  add V0,V2
+0x214 a272  ld I,L
+0x216 d017  drw V0,V1,7
+
+0x218 8024  add V0,V2
+0x21a a272  ld I,L
+0x21c d017  drw V0,V1,7
+
+0x21e 8024  add V0,V2
+0x220 a279  ld I,O
+0x222 d017  drw V0,V1,7
+
+0x224 8024  add V0,V2
+0x226 a280  ld I,R
+0x228 d017  drw V0,V1,7
+
+0x22a 8024  add V0,V2
+0x22c a272  ld I,L
+0x22e d017  drw V0,V1,7
+
+0x230 8024  add V0,V2
+0x232 a287  ld I,D
+0x234 d017  drw V0,V1,7
+
+0x236 8024  add V0,V2
+0x238 a28e  ld I,BANG
+0x23a d017  drw V0,V1,7
+
+0x23c   #
+0x23c 6000  ld V0,0
+0x23e 610c  ld V1,12
+0x240 6214  ld V2,20
+
+0x242 a295  ld I,C1T
+0x244 2256  call DRWCOL
+0x246 2256  call DRWCOL
+0x248 2256  call DRWCOL
+0x24a 2256  call DRWCOL
+0x24c 2256  call DRWCOL
+0x24e 2256  call DRWCOL
+0x250 2256  call DRWCOL
+0x252 2256  call DRWCOL
+
+0x254 1254 X: jp X
+
+0x256 d018  drwcol: drw V0,V1,8
+0x258 6308  ld V3,8
+0x25a f31e  add I,V3
+0x25c d028  drw V0,V2,8
+0x25e f31e  add I,V3
+0x260 7008  add V0,8
+0x262 00ee  ret
+
+0x264 1111111f111111 H: byte 0X11,0X11,0X11,0X1F,0X11,0X11,0X11
+0x26b 00000e111f100f E: byte 0X00,0X00,0X0E,0X11,0X1F,0X10,0X0F
+0x272 0c040404040404 L: byte 0X0C,0X04,0X04,0X04,0X04,0X04,0X04
+0x279 00000e1111110e O: byte 0X00,0X00,0X0E,0X11,0X11,0X11,0X0E
+0x280 00001619101010 R: byte 0X00,0X00,0X16,0X19,0X10,0X10,0X10
+0x287 01010107090907 D: byte 0X01,0X01,0X01,0X07,0X09,0X09,0X07
+0x28e 04040404040004 BANG: byte 0X04,0X04,0X04,0X04,0X04,0X00,0X04
+
+0x295 000000007f407f00 C1T: byte 0X00,0X00,0X00,0X00,0X7F,0X40,0X7F,0X00
+0x29d 0000000000000000 C1B: byte 0X00,0X00,0X00,0X00,0X00,0X00,0X00,0X00
+0x2a5 0000067fc00fc03f C2T: byte 0X00,0X00,0X06,0X7F,0XC0,0X0F,0XC0,0X3F
+0x2ad 0f00000000000000 C2B: byte 0X0F,0X00,0X00,0X00,0X00,0X00,0X00,0X00
+0x2b5 000000e03f003fd0 C3T: byte 0X00,0X00,0X00,0XE0,0X3F,0X00,0X3F,0XD0
+0x2bd 0807183073301807 C3B: byte 0X08,0X07,0X18,0X30,0X73,0X30,0X18,0X07
+0x2c5 00000101e010e040 C4T: byte 0X00,0X00,0X01,0X01,0XE0,0X10,0XE0,0X40
+0x2cd 20907f00fc000ff0 C4B: byte 0X20,0X90,0X7F,0X00,0XFC,0X00,0X0F,0XF0
+0x2d5 00ff0000fc040404 C5T: byte 0X00,0XFF,0X00,0X00,0XFC,0X04,0X04,0X04
+0x2dd 0404fc00003fc000 C5B: byte 0X04,0X04,0XFC,0X00,0X00,0X3F,0XC0,0X00
+0x2e5 00ff0000ff808080 C6T: byte 0X00,0XFF,0X00,0X00,0XFF,0X80,0X80,0X80
+0x2ed 8080f01010f00000 C6B: byte 0X80,0X80,0XF0,0X10,0X10,0XF0,0X00,0X00
+0x2f5 07ff0000ff000000 C7T: byte 0X07,0XFF,0X00,0X00,0XFF,0X00,0X00,0X00
+0x2fd 0000000000000000 C7B: byte 0X00,0X00,0X00,0X00,0X00,0X00,0X00,0X00
+0x305 e0ff0102fe000000 C8T: byte 0XE0,0XFF,0X01,0X02,0XFE,0X00,0X00,0X00
+0x30d 0000000000000000 C8B: byte 0X00,0X00,0X00,0X00,0X00,0X00,0X00,0X00
+
+0x315 00  end
+```
+
+Code:
+```
+200: 00 e0 60 03 61 02 62 06
+208: a2 64 d0 17 80 24 a2 6b
+210: d0 17 80 24 a2 72 d0 17
+218: 80 24 a2 72 d0 17 80 24
+220: a2 79 d0 17 80 24 a2 80
+228: d0 17 80 24 a2 72 d0 17
+230: 80 24 a2 87 d0 17 80 24
+238: a2 8e d0 17 60 00 61 0c
+240: 62 14 a2 95 22 56 22 56
+248: 22 56 22 56 22 56 22 56
+250: 22 56 22 56 12 54 d0 18
+258: 63 08 f3 1e d0 28 f3 1e
+260: 70 08 00 ee 11 11 11 1f
+268: 11 11 11 00 00 0e 11 1f
+270: 10 0f 0c 04 04 04 04 04
+278: 04 00 00 0e 11 11 11 0e
+280: 00 00 16 19 10 10 10 01
+288: 01 01 07 09 09 07 04 04
+290: 04 04 04 00 04 00 00 00
+298: 00 7f 40 7f 00 00 00 00
+2a0: 00 00 00 00 00 00 00 06
+2a8: 7f c0 0f c0 3f 0f 00 00
+2b0: 00 00 00 00 00 00 00 00
+2b8: e0 3f 00 3f d0 08 07 18
+2c0: 30 73 30 18 07 00 00 01
+2c8: 01 e0 10 e0 40 20 90 7f
+2d0: 00 fc 00 0f f0 00 ff 00
+2d8: 00 fc 04 04 04 04 04 fc
+2e0: 00 00 3f c0 00 00 ff 00
+2e8: 00 ff 80 80 80 80 80 f0
+2f0: 10 10 f0 00 00 07 ff 00
+2f8: 00 ff 00 00 00 00 00 00
+300: 00 00 00 00 00 e0 ff 01
+308: 02 fe 00 00 00 00 00 00
+310: 00 00 00 00 00 00
+```
+
