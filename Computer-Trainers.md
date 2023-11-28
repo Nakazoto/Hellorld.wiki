@@ -4,7 +4,7 @@ This is a page dedicated to seeing "Hellorld!" run on Computer Trainers. This is
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Rockwel AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) |
+| [Rockwell AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) |
 | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rca-vip) | | |
 
 ## Rockwell AIM-65
@@ -261,12 +261,12 @@ Code:
 ## RCA VIP
 The [RCA 1802 Microprocessor](https://en.wikipedia.org/wiki/COSMAC_VIP) was introduced in the 1970's and gave rise to host of homebrew designs. The most notable was the COSMAC ELF. RCA produced a single board microprocessor system, [RCA VIP](https://en.wikipedia.org/wiki/COSMAC_VIP), that allowed for small programming experiments in machine language and an interpretive virtual machine, [Chip-8](https://en.wikipedia.org/wiki/CHIP-8). 
 
-Looking for a unique system to implement "Hellorld", I (Mike A) realized that my 40 year old VIP + Chip-8 would make for an interesting choice. The VIP video out is pretty simple, 64 x 32 pixels (big chonkers!), and no pre-defined character set. All the characters must be part of the program, and drawn as sprites. The "Enterprise" was a canonical image for 1802 systems of the era, so I thought it would be appropriate to include. The program (Chip-8) is written in a fairly standard assembly like form. I needed to whip up my own assembler, as I didn't like any of the multitudes available!
+Looking for a unique system to implement "Hellorld", I (Mike A) realized that my 40 year old VIP + Chip-8 would make for an interesting choice. The VIP video out is pretty simple, 64 x 32 pixels (big chonkers!), and no pre-defined character set. All the characters must be part of the program, and drawn as sprites. The "Enterprise" was a canonical image for 1802 systems of the era, so I thought it would be appropriate to include. 
 
 ![Micro setup](https://github.com/Nakazoto/Hellorld/assets/62960549/13f4b008-e433-4c53-9145-82f22b5e0faf)
 ![The display](https://github.com/Nakazoto/Hellorld/assets/62960549/c19d46c1-ebb0-4d5f-968b-cfbebeb3cb1f)
 
-The following is an assembler listing, but the raw hex dump follows the listing.
+The program (Chip-8) is written in a fairly standard assembly like form. I needed to whip up my own assembler, as I didn't like any of the multitudes available! The following is an assembler listing, but the raw hex dump follows the listing.
 
 Code:
 ```
