@@ -6,6 +6,6 @@
 * [Hellorld! on Completely Custom Homebrews](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers)
 * [Hellorld! on Homebrews with Known CPUs](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers)
   * [6502 Based Homebrews](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews)
-  * [Z80 Based Homebrews](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews)
+  * [Z80 Based Homebrews](https://github.com/Nakazoto/Hellorld/wiki/Z80-Based-Homebrews)
 * [Hellorld! on All The Things!](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things)
 * [Almost There!](https://github.com/Nakazoto/Hellorld/wiki/Almost-There)
