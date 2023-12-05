@@ -46,7 +46,7 @@ Hex:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/OmenAlpha2.PNG)
 
 ## MC14500_6502
-My solution to this challenge involves using a 1-bit computer based on the Motorola MC14500 Industrial Control Unit to generate 7-bit ASCII characters, which connects to my 6502 based computer via a 6821 Peripheral Interface Adapter (PIA). The MC14500 computer also triggers an Interrupt Request on the 6821, to which the 6502 responds with an Interrupt Service Routine (ISR). The ISR reads the data from the 6821, and saves it to the 6551 Asynchronous Communications Interface Adapter, with the ASCII character values sent to a serial display terminal.
+My solution to this challenge involves using a 1-bit computer based on the Motorola MC14500 Industrial Control Unit (Usagi: My favorite CPU of all time!!) to generate 7-bit ASCII characters, which connects to my 6502 based computer via a 6821 Peripheral Interface Adapter (PIA). The MC14500 computer also triggers an Interrupt Request on the 6821, to which the 6502 responds with an Interrupt Service Routine (ISR). The ISR reads the data from the 6821, and saves it to the 6551 Asynchronous Communications Interface Adapter, with the ASCII character values sent to a serial display terminal.
 
 [A full description of the whole project can be found at this link!](http://electronicsadventures.blogspot.com/2023/11/i-follow-usagi-electric-on-youtube.html)
 
