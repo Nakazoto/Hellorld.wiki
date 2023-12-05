@@ -7,7 +7,27 @@ Quick links:
 | [Bill's Magic-1](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#bill-buzbees-magic-1) | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#paulas-pj5) | |
 
 ## Bill Buzbee's Magic-1
-Coming soon
+The Magic-1 is a beautifful piece of engineering and artwork. Bill Buzbee went above and beyond and built a full-fledged minicomputer from scratch! The CPU is completely custom made using 7400-series logic chips around a completely custom architecture. But, not only is it a beautiful collection of hardware, Bill got some pretty epic software working for it as well. To quote:
+
+"There's a ANSI C cross-compiler for Magic-1 [LCC](http://www.cs.princeton.edu/software/lcc/), a fully multi-user, multi-tasking port of the [Minix 2](http://minix1.woodhull.com/) operating system, a TCP/IP stack and hundreds of programs."
+
+There is a ton of excellent information out there on this system. [Check this link for a boat load more information](http://www.homebrewcpu.com/index.htm).
+
+Pretty epic stuff! Here's the wild looking architecture that Magic-1 is built around (though this diagram is a little out of date, it's still very impressive). 
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magic1/Magic1_3.jpg)
+
+And Magic-1 itself is absolutely stunning as well:
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magic1/Magic1_1.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magic1/Magic1_2.jpg)
+
+But, can it Hellorld? Well, if it can run Minix, it absolutely can, haha. Bill created a pretty awesome video about toggling Hellorld in and running straight from the front panel. It's well worth the watch!
+
+[Click me for the Youtube video!](https://youtu.be/WmLNSnHxv20?si=W1HRlZD3bwC3OC-b)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magic1/Magic1_4.jpg)
 
 ## James Sharman's CPU
 In quite possibly the greatest crossover in the history of Youtube, James Sharman ported the Centurion Hellorld! program over to his absolutely stunning 8-bit pipelined homebrew CPU. If you haven't been watching James Sharman's content, go check it out, his CPU is glorious! 
