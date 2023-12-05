@@ -171,6 +171,10 @@ $
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP12.jpg)
 
+There is an amazing video on [the entire story at this link!](https://youtu.be/zcP_Dfgvuo8?si=LULyIQVlCYr0zVk-)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/PDP12_1.jpg)
+
 ## SEL810A
 Aint nothing like getting an oil and gas pipeline mini-computer from the 60s to print "Hellorld!" which is exactly what SomeComputerGuy did, and it's every bit as glorious as it sounds! Not only that, he got it to literally print using an ASR33 teletype as the terminal! The SEL810A is a beautiful "little" minicomputer that's actually built using discrete transistor cards that plug into wire-wrapped backplanes. The machine is surprisingly reliable for creeping up on 70 years old, and it's an absolute work of art inside!
 
