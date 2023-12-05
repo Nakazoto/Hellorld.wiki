@@ -82,7 +82,7 @@ You bet your bottom dollar it will!
 Code:
 ```
 1000   ILDB 0,1010        ; Increment the byte pointer at 1010, then use it to get nine bits in AC 0.
-                          ; The rest of the word will be zeroed. The ninth bit is the "Character Pending" flag for the 8080.
+                          ; Rest of the word will be zeroed. Ninth bit is "Character Pending" flag for the 8080.
 1001   SKIPN 0            ; Skip if AC 0 is not zero
 1002   JRST 0,DDT         ; Jump to DDT's entry point. "DDT" is a symbol that DDT knows about (it goes to 774000)
 1003   MOVEM 0,33         ; Move the character and flag to the console output status word in the 8080 mailbox
