@@ -4,7 +4,6 @@ There's nothing I love more than seeing the ingenuity and heart poured into home
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-
 | [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) |
 
 ## Kulicheg's Omen Alpha
