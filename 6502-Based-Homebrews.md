@@ -6,7 +6,7 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#commodorezs-cactus) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#aynes-6502-homebrew) |
 | [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#kaos116s-6502-homebrew) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#maniek86s-6502) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-6502-kit-mos-6502-based-sbc-from-ebay-kswichit) | [Makarcz's MKHBC-8-R2](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mkhbc-8-r2-mos-6502-based-system) |
-| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-modern-kim-1-replica)  | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mspeculatrixs-zolatron64) | |
+| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-modern-kim-1-replica)  | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mspeculatrixs-zolatron64) | | |
 
 
 ## Barnacle's ROM-less 6502
