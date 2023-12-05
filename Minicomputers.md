@@ -70,7 +70,7 @@ Since I don't have an operating system running on my machine, code has been cros
 
 Finally, this is the result of "HELLORLD!" running on MERA-400 with a MERA 7953N terminal connected:
 
-<img src="https://github.com/Nakazoto/Hellorld/assets/1270167/43d43d9a-84c8-48c4-92a4-b221e62c722c" width="800">
+![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/Mera400.jpg)
 
 ## PDP-10
 The PDP-10 is a 36-bit mainframe class machine from 1966. Early models were fully transistorized and built using logic modules called flip-chips, making the PDP-10 is the very definition of "large-scale." The PDP-10 architecture is very similar to the preceding PDP-6, just with a slightly expanded instruction set. Later models of the PDP-10, such as the KS10, evolved to use ICs, including the venerable AM-2901 bit-slice ALU. Suzuran, over on the RTC Discord happens to have a DECSystem 2020, which is an evolution of the PDP-10 hailing from 1977 running the TOPS-20 operating system. One day sitting at the machine, they found themselves asking the most important question in programming: "Will it Hellorld!"
