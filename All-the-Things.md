@@ -2,7 +2,7 @@
 One of the greatest things about "Hellorld!" is it's really friendly for being displayed on all sorts of interesting displays, even 7-segment LED displays. This page is dedicated to getting all sorts of wild things to show "Hellorld!" Entries are in alphabetical order.
 
 Quick links:
-| | | | | |
+| | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
 | [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [TI-83 / TI-86](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ti-83-plus--ti-86) |
 | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VMU (Dreamcast)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#visual-memory-unit-dreamcast) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | |
