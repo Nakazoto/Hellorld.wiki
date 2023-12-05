@@ -23,7 +23,49 @@ And Magic-1 itself is absolutely stunning as well:
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Magic1/Magic1_2.jpg)
 
-But, can it Hellorld? Well, if it can run Minix, it absolutely can, haha. Bill created a pretty awesome video about toggling Hellorld in and running straight from the front panel. It's well worth the watch!
+But, can it Hellorld? Well, if it can run Minix, it absolutely can, haha. 
+
+Code:
+```
+     :            | ;	"Hellorld!" test program.
+     :            | ; Repeatedly outputs string to front panel POSTCODE
+     :            | ; display. Single-stepped or run in slow-clock mode.
+     :            | ;
+     :            | 
+     :            |   .cseg
+     :            | 
+     :            | POST  .equ  0xFFC0  ; Address of POST_CODE display
+     :            | 
+     :            |   .global hellorld
+     :            | hellorld:
+0000 : 7a 00      |   ld.16 a,0
+0002 : b6         |   copy  dp,a        ; Initialize global data pointer
+     :            | lp1:
+0003 : 74 0018    |   lea b,msg(dp)     ; Address of "Hellorld!" message
+     :            | lp2:
+0006 : 78 00      |   ld.8  a,0
+0008 : d0 ffc0    |   st.8  POST(dp),a  ; Clear POST display
+000b : 13 0000    |   ld.8  a,0(b)      ; Get next char
+000e : 95 f3      |   cmpb.eq.8 a,0,lp1 ; Restart if we're at the end
+0010 : d0 ffc0    |   st.8  POST(dp),a
+0013 : 77 0001    |   lea   b,1(b)      ; Move to next char in msg
+0016 : 84 ee      |   br    lp2
+     :            | 
+     :            | msg:
+0018 : 48         | 	.defb 0x48  ; "H"
+0019 : 65         | 	.defb 0x65  ; "e"
+001a : 6c         | 	.defb 0x6C  ; "l"
+001b : 6c         | 	.defb 0x6C  ; "l"
+001c : 6f         | 	.defb 0x6F  ; "o"
+001d : 72         | 	.defb 0x72  ; "r"
+001e : 6c         | 	.defb 0x6C  ; "l"
+001f : 64         | 	.defb 0x64  ; "d"
+0020 : 21         |   .defb 0x21  ; "!"
+0021 : 00         | 	.defb 0
+     :            | 	.end
+```
+
+Bill created a pretty awesome video about toggling Hellorld in and running straight from the front panel. It's well worth the watch!
 
 [Click me for the Youtube video!](https://youtu.be/WmLNSnHxv20?si=W1HRlZD3bwC3OC-b)
 
