@@ -6,10 +6,10 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#commodorezs-cactus) | [Frank's RC2014 Pro](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#franks-rc2014-pro) |
 | [Grant Searle's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#grant-searles-minimal-chip-count-z80) | [Interis 64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#interis-64) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#jaynes-6502-homebrew) | [John Winan's Z80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#john-winans-z80-retro) |
-| [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-6502-kit-mos-6502-based-sbc-from-ebay-kswichit) | [Makarcz's MKHBC-8-R2](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mkhbc-8-r2-mos-6502-based-system) |
-| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-modern-kim-1-replica) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mc14500_6502) | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) |
-| [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) |
-| [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) | |
+| [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kaos116s-6502-homebrew) | [Kulicheg's Omen Alpha](LINK ME!!!!) | [MAGI-B 2015](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#magi-b-2015) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-6502-kit-mos-6502-based-sbc-from-ebay-kswichit) |
+| [Makarcz's MKHBC-8-R2](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mkhbc-8-r2-mos-6502-based-system) | [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#makarczs-modern-kim-1-replica) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#maniek86s-6502) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mc14500_6502) |
+| [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#mspeculatrixs-zolatron64) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [PixelBrush's PIX80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pixelbrushs-pix80) | [Test_Nuke's Z80 Breadboard](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#test_nukes-z80-breadboard-computer) |
+| [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | [ZephyrZ80's BBZ80](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#zephyrz80s-bbz80) | | |
 
 ## Barnacle's ROM-less 6502
 I'm (barnacle) looking at ways in which a single board computer can be used in the same way as a modern microcontroller development board - say an Arduino, a Nucleo, or some of the RISCV and ARM dev boards. Basically, write code on a development system and then upload to an SBC. This is a proof of concept of one way of doing this which has only RAM on the board - no rom/eprom/eeprom/flash/whatever. It takes a carefully crafted binary image which is simply generated from a hex file.
@@ -221,6 +221,45 @@ IRQ:           RTI
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Kaos116.jpg)
+
+## Kulicheg's Omen Alpha
+The [Omen Alpha](https://github.com/omenmicro/alpha/tree/master) is a neat little homebrew single board computer as it's based on the 8085 processor. The 80C85 processor is clocked at 1.8432MHz, and the board features 32kB of RAM, 32kB of ROM, a serial interface based on the MC6850 and capable of speeds up to 115,200, three parallel ports based on the Intel 8255, and an application system bus. Kulicheg's version of the board has been equipped with the CP/M upgrade board that brings the little single board computer into a really capable state. But is it capable enough to run "Hellorld!"? You betcha!
+
+Code:
+```
+            .ORG    8000h 
+START:               
+            LXI     H,MESSAGE 
+            CALL    TXTOUT 
+            HLT      
+TXTOUT:              
+            CALL    WAITOUT 
+            MOV     A,M 
+            ANI     07Fh
+            OUT     0DFh 
+            MOV     A,M 
+            ANI     80h 
+            RNZ      
+            INX     H 
+            JMP     TXTOUT 
+WAITOUT:             
+            IN      0DEh 
+            ANI     02h 
+            JZ      WAITOUT 
+            RET      
+MESSAGE:             
+            .ISTR   "HELLORD!"
+```
+Hex:
+```
+8000	21 1F 80 CD 07 80 76 CD 17 80 7E E6 7F D3 DF 7E
+8010	E6 80 C0 23 C3 07 80 DB DE E6 02 CA 17 80 C9 48
+8020	45 4C 4C 4F 52 44 A1 00 00 00 00 00 00 00 00 00
+```
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/OmenAlpha1.jpg)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/OmenAlpha2.PNG)
 
 ## MAGI-B 2015
 This one is unique among the homebrew world for one very big reason, but first, the main specs. It's a Z80 based homebrew running at 1.834MHz with 32k of RAM and ROM and an 8251 USART for serial communication with a terminal. But if you look closely, the text on the screen isn't being printed by serial communication, it's coming from a full on TMS9918 Video Display Processor! The very same VDP used in the venerable TI-99, a system I have [a particular soft spot for](https://youtu.be/VPdfSVC9P4Y). This particular setup uses an SRAM chip to give the 9918 VDP access to 16k of video memory. It also uses a PATA port for mass storage, a PIO for future keyboard support and expansion, as well as an SN76489 for some audio shenanigans that are in the works (another TI chip, so another point from me!). 
