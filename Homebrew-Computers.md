@@ -4,7 +4,8 @@ There's nothing I love more than seeing the ingenuity and heart poured into home
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11]() | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) |
+| [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#ksteinhaus-68hc11) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | 
+| [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | | | |
 
 ## Ksteinhaus 68HC11
 The [Motorola 68HC11](https://en.wikipedia.org/wiki/Motorola_68HC11) is an 8-bit microcontroller developed in 1984 featuring an instruction set that is backwards compatible with the 6800 and the ability to be used with an internal or external program. But, this was the 1980s after all, so there is very limited internal RAM available, just 256 bytes. Still, that's enough to do some tricky things, and the HC11 is an awesome vector for a homebrew! This particular homebrew was built by Ksteinhaus back in 1995. They put the BUFFALO monitor in the internal ROM which has a built-in assembler/disassembler, and output is via RS-232 serial.
