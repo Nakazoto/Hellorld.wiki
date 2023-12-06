@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Apple II](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#apple-ii) | [Bally Astrocade](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#bally-astrocade-home-console) | [Intel 8088](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-8088-and-compatibles) | [Intel x86 Assembly](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-x86-assembly) | 
-| [Oscilloscope (Analog)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#oscilloscope-analog) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) |  | |
+| [Oscilloscope (Analog)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#oscilloscope-analog) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | [T-962A Reflow Oven](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#t-962a-reflow-oven)  | |
 
 ## Apple II
 The Apple II itself is not exactly a rare or unique machine, but I'm a sucker for a fully kitted out original machine. An early Apple II with Sanyo VM-2409 and proper disk drive (essentially recreating the original Apple II ad from 1977) could definitely find a place! If you happen to have this exact setup, Mouse over on the Discord has written some excellent code that could work on it!
