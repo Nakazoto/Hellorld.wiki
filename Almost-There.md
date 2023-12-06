@@ -166,3 +166,10 @@ Code:
 It's actually too long to paste here in its entirety, but check out the [full Assembly file by clicking here!](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_Code.asm)
 
 ![](https://github.com/Nakazoto/CenturionComputer/blob/main/Hellorld/Hellorld_SG1000_ASM.png)
+
+## T-962A Reflow Oven
+This was a recent submission, unfortunately, it's missing a whole lot of extra information to make it a good fit. If this was your submission, please update with some information on the machine, the code and a bit more story of how you managed to get a reflow oven to display "Hellorld!" 
+
+Recently completed a custom controller for this oven, based on an STM32F405VGT6 ARM Cortex M4 microcontroller. It drives a Samsung KS0108 128x64 LCD, with custom written GUI code.
+
+![PXL_20231114_095211749](https://github.com/Nakazoto/Hellorld/assets/52154423/7ab04eea-6bf8-4878-91be-e6761498d235)
