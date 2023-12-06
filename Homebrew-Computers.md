@@ -4,7 +4,19 @@ There's nothing I love more than seeing the ingenuity and heart poured into home
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) |
+| [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11]() | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) |
+
+## Ksteinhaus 68HC11
+The [Motorola 68HC11](https://en.wikipedia.org/wiki/Motorola_68HC11) is an 8-bit microcontroller developed in 1984 featuring an instruction set that is backwards compatible with the 6800 and the ability to be used with an internal or external program. But, this was the 1980s after all, so there is very limited internal RAM available, just 256 bytes. Still, that's enough to do some tricky things, and the HC11 is an awesome vector for a homebrew! This particular homebrew was built by Ksteinhaus back in 1995. They put the BUFFALO monitor in the internal ROM which has a built-in assembler/disassembler, and output is via RS-232 serial.
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/HC11_1.jpeg)
+
+Which means, it can do the most important thing it's ever done, and that is print "Hellorld!"
+
+Code:
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/HC11_3.png)
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/HC11_2.png)
 
 ## Kulicheg's Omen Alpha
 The [Omen Alpha](https://github.com/omenmicro/alpha/tree/master) is a neat little homebrew single board computer as it's based on the 8085 processor. The 80C85 processor is clocked at 1.8432MHz, and the board features 32kB of RAM, 32kB of ROM, a serial interface based on the MC6850 and capable of speeds up to 115,200, three parallel ports based on the Intel 8255, and an application system bus. Kulicheg's version of the board has been equipped with the CP/M upgrade board that brings the little single board computer into a really capable state. But is it capable enough to run "Hellorld!"? You betcha!
