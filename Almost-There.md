@@ -156,7 +156,7 @@ To quote:
 My code can be found [here](https://github.com/coopstools/nes/tree/hellorld) (please note this is on the hellorld branch). There is a [.mov](https://github.com/coopstools/nes/raw/hellorld/Hellorld.mov) file included that shows it being run on an fceux NES emulator.
 
 Now, the NES has no concept of ASCII or any letters. So, to display a character, you first need to program in the letters. Each character is a sprite, and below is an excerpt from the creation of those sprites.
-
+```
   .byte $F8, $cc, $c6, $c6, $c6, $cc, $f8, $00	; D ($03)
   .byte $00, $30, $20, $21, $21, $23, $06, $7c
 
@@ -174,9 +174,9 @@ Now, the NES has no concept of ASCII or any letters. So, to display a character,
 
   .byte $fe, $c6, $c6, $f8, $dc, $ce, $c6, $00	; R ($11)
   .byte $00, $39, $21, $07, $20, $20, $21, $63
-
+```
 The sprites and their location are then stored in rom. They are defined by their Y position, the character they display, the color pallet they will use (a sprite can only be 3 colors), and their X position.
-
+```
 hellorld: 
         ; Y  CHR  ATTR   X
   .byte $60, $07, $00, $68 ; 00-03 H
@@ -188,9 +188,9 @@ hellorld:
   .byte $69, $0b, $00, $83 ; 18-1b L
   .byte $69, $03, $00, $8c ; 1c-1f D
   .byte $69, $1a, $00, $95 ; 20-23 !
-
+```
 In the startup code, the sprite are pulled out of ROM and into memory ($0200 through $02ff are the available addresses for usable memory at run time.)
-
+```
   ldx #$00
 @next_sprite:
   lda devexp, x
@@ -198,9 +198,9 @@ In the startup code, the sprite are pulled out of ROM and into memory ($0200 thr
   inx
   cpx #$20
   bne @next_sprite
-
+```
 And finally, there is an interrupt setup for each screen refresh that runs the code to pull the sprite info out of memory and send it to the graphics chip (PPU) through the register at $2004:
-
+```
   ldx #$00 	; Set SPR-RAM address to 0
   stx $2003 ; store value in X in location $2003
 @loop:
@@ -209,7 +209,7 @@ And finally, there is an interrupt setup for each screen refresh that runs the c
   inx
   cpx #$20 ; end of sprite memory
   bne @loop
-
+```
 This all comes together to produce the following image:
 
 ![](https://github.com/coopstools/nes/blob/hellorld/hellorld_screenShot.png)
