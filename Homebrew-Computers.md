@@ -7,6 +7,75 @@ Quick links:
 | [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#ksteinhaus-68hc11) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | 
 | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | | | |
 
+## Dburr's SBC6120 (PDP-8 Replica)
+In the late 90s, Robert Armstrong of [Spare Time Gizmos](http://sparetimegizmos.com/) designed a single board computer using the Harris HD-6120 CMOS “PDP-8 on a chip” called the [SBC6120](https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:sbc6120-rbc-edition:start). All of the schematics and board design files are available at the link above, and it's a really cool Homebrew take on the venerable PDP-8 Minicomputer, there were even highly accurate front panels available for it. Donald Burr happens to have one of these machines and figured what better way to stretch its legs than by getting it to run "Hellorld!"
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/SBC6120_1.jpg)
+
+Donald actually ran "Hellorld!" in three different ways, in PAL-8 Assembly, directly input to the machine language monitor ROM (using hand assembled code), and directly input into the PDP-8 memory using the front panel switch register.
+
+[Check the video at this link to see all three running!](https://youtu.be/GPev-pATQYo?si=7ZNOhGVNJV-7kVh1)
+
+Code (PAL-8 assembly):
+```
+/ PDP-8 PAL ASSEMBLY LANGUAGE PROGRAM TO PRINT "HELLORLD!"
+/
+/ TO LOAD TO PDP-8:
+/ - BOOT INTO OS/8
+/ - AT "." PROMPT, TYPE "CREATE HELLO.PA"
+/ - AT "#" PROMPT, TYPE "A"
+/ - PASTE CONTENTS OF FILE
+/ - ON A BLANK LINE TYPE <CONTROL-L>
+/ - AT "#" PROMPT, TYPE "E"
+/ - AT "." PROMPT, TYPE "PAL HELLO" TO ASSEMBLE
+/   (OR "PAL HELLO,HELLO<HELLO/H" TO ASSEMBLE WITH LISTING)
+/ - IF THERE WERE NO ERRORS, AT "." PROMPT, TYPE "LOAD HELLO/G" TO RUN
+
+        *200                    / START ADDRESS
+        AIX1=10                 / SETUP AUTOINDEX REGISTER 1
+
+        CLA                     / CLEAR ACCUMULATOR
+        CLL                     / CLEAR AC LINK
+        TAD MSG                 / LOAD ADDRESS OF MSG TO PRINT (2'S COMP ADD
+                                / TRANSFERS TO AC)
+        DCA AIX1                / ...AND STORE IN AUTOINDEX REG 1
+                                / (DEPOSIT + CLEAR ACC)
+
+LOOP,   NOP                     / TOP OF PRINT-STRING LOOP
+        TAD I AIX1              / INCREMENT INDEX REG, LOAD AC (2'S COMPLEMENT
+                                / ADD INDIRECT)
+        SNA                     / SKIP NEXT INSTRUCTION IF AC IS NONZERO
+        JMP I [7600             / END OF STRING, RETURN TO OS
+                                / NOTE: REPLACE WITH "HLT" IF ON BARE METAL
+        JMS PRINT               / OUTPUT CHARACTER ON ACCUMULATOR
+        JMP LOOP                / LATHER, RINSE, REPEAT
+
+PRINT,  0                       / TTY OUTPUT ROUTINE. FIRST WORD MUST BE
+                                / EMPTY (NULL) BECAUSE THE JUMP TO SUBROUTINE
+                                / INSTRUCTION INSERTS THE RETURN ADDRESS HERE.
+        TLS                     / WRITE ACCUMULATOR TO THE OUTPUT DEVICE (TTY)
+        TSF                     / SKIP NEXT INSTR IF TTY IS READY
+        JMP .-1                 / TTY IS NOT READY, CHECK AGAIN (RELATIVE JUMP)
+        CLA                     / CLEAR ACCUMULATOR
+        JMP I PRINT             / RETURN TO CALLER (INDIRECT JMP TO ADDRESS
+                                / STORED IN FIRST WORD OF SUB WHEN CALLED)
+
+MSG,    .                       / 1ST WORD IS ADDRESS OF STRING
+        110                     / "H"
+        105                     / "E"
+        114                     / "L"
+        114                     / "L"
+        117                     / "O"
+        122                     / "R"
+        114                     / "L"
+        104                     / "D"
+        041                     / "!"
+        000                     / NULL (END OF STRING)
+
+/ *** TYPE <CONTROL-L> HERE ***
+```
+![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/SBC6120_2.jpg)
+
 ## Ksteinhaus 68HC11
 The [Motorola 68HC11](https://en.wikipedia.org/wiki/Motorola_68HC11) is an 8-bit microcontroller developed in 1984 featuring an instruction set that is backwards compatible with the 6800 and the ability to be used with an internal or external program. But, this was the 1980s after all, so there is very limited internal RAM available, just 256 bytes. Still, that's enough to do some tricky things, and the HC11 is an awesome vector for a homebrew! This particular homebrew was built by Ksteinhaus back in 1995. They put the BUFFALO monitor in the internal ROM which has a built-in assembler/disassembler, and output is via RS-232 serial.
 
