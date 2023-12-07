@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Apple II](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#apple-ii) | [Bally Astrocade](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#bally-astrocade-home-console) | [Intel 8088](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-8088-and-compatibles) | [Intel x86 Assembly](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#intel-x86-assembly) | 
-| [Oscilloscope (Analog)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#oscilloscope-analog) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | [T-962A Reflow Oven](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#t-962a-reflow-oven)  | |
+| [NES]() | [Oscilloscope (Analog)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#oscilloscope-analog) | [Sega SG-1000](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#sega-sg-1000) | [T-962A Reflow Oven](https://github.com/Nakazoto/Hellorld/wiki/Almost-There#t-962a-reflow-oven)  |
 
 ## Apple II
 The Apple II itself is not exactly a rare or unique machine, but I'm a sucker for a fully kitted out original machine. An early Apple II with Sanyo VM-2409 and proper disk drive (essentially recreating the original Apple II ad from 1977) could definitely find a place! If you happen to have this exact setup, Mouse over on the Discord has written some excellent code that could work on it!
@@ -148,6 +148,73 @@ string:
 times 510-($-$$) db 0
 dw 0xAA55
 ```
+
+## NES (Nintendo Entertainment System)
+The Nintendo Entertainment System, or NES, isn't exactly a rare machine, they sold millions of them, but the coding work that coopstools did is very impressive! Unfortunately, we have a pretty hard and fast rule that emulators don't quite count, but I did want to showcase his work, because it's awesome.
+
+To quote:
+My code can be found [here](https://github.com/coopstools/nes/tree/hellorld) (please note this is on the hellorld branch). There is a [.mov](https://github.com/coopstools/nes/raw/hellorld/Hellorld.mov) file included that shows it being run on an fceux NES emulator.
+
+Now, the NES has no concept of ASCII or any letters. So, to display a character, you first need to program in the letters. Each character is a sprite, and below is an excerpt from the creation of those sprites.
+
+  .byte $F8, $cc, $c6, $c6, $c6, $cc, $f8, $00	; D ($03)
+  .byte $00, $30, $20, $21, $21, $23, $06, $7c
+
+  .byte $ff, $ff, $c0, $fc, $fc, $c0, $ff, $ff  ; E ($04)
+  .byte $00, $00, $00, $00, $00, $00, $00, $00
+
+  .byte $c3, $c3, $c3, $ff, $ff, $c3, $c3, $c3	; H ($07)
+  .byte $00, $00, $00, $00, $00, $00, $00, $00
+
+  .byte $c0, $c0, $c0, $c0, $c0, $c0, $ff, $ff	; L (0b)
+  .byte $00, $00, $00, $00, $00, $00, $00, $00
+
+  .byte $7e, $e7, $c3, $c3, $c3, $c3, $e7, $7e	; O ($0e)
+  .byte $00, $00, $00, $00, $00, $00, $00, $00
+
+  .byte $fe, $c6, $c6, $f8, $dc, $ce, $c6, $00	; R ($11)
+  .byte $00, $39, $21, $07, $20, $20, $21, $63
+
+The sprites and their location are then stored in rom. They are defined by their Y position, the character they display, the color pallet they will use (a sprite can only be 3 colors), and their X position.
+
+hellorld: 
+        ; Y  CHR  ATTR   X
+  .byte $60, $07, $00, $68 ; 00-03 H
+  .byte $60, $04, $00, $71 ; 04-07 E
+  .byte $60, $0b, $00, $7a ; 08-0b L
+  .byte $60, $0b, $00, $83 ; 0c-0f L
+  .byte $60, $0e, $00, $8c ; 10-13 O
+  .byte $69, $11, $00, $7a ; 14-17 R
+  .byte $69, $0b, $00, $83 ; 18-1b L
+  .byte $69, $03, $00, $8c ; 1c-1f D
+  .byte $69, $1a, $00, $95 ; 20-23 !
+
+In the startup code, the sprite are pulled out of ROM and into memory ($0200 through $02ff are the available addresses for usable memory at run time.)
+
+  ldx #$00
+@next_sprite:
+  lda devexp, x
+  sta $0200, x
+  inx
+  cpx #$20
+  bne @next_sprite
+
+And finally, there is an interrupt setup for each screen refresh that runs the code to pull the sprite info out of memory and send it to the graphics chip (PPU) through the register at $2004:
+
+  ldx #$00 	; Set SPR-RAM address to 0
+  stx $2003 ; store value in X in location $2003
+@loop:
+  lda $0200, x 	; Load the sprite info
+  sta $2004
+  inx
+  cpx #$20 ; end of sprite memory
+  bne @loop
+
+This all comes together to produce the following image:
+
+![](https://github.com/coopstools/nes/blob/hellorld/hellorld_screenShot.png)
+
+The rest of the code is either associated with startup, or with moving the sprites around the screen. I know the true hellorld would exclude the movement, but it's an NES. How could I not include some interactive element?
 
 ## Oscilloscope (analog)
 An analog oscilloscope isn't a computer but it does have a CRT and thus it can display Hellord. This series of coordinates was painstakingly made by hand-tracing points in Inkscape and then cleaning it up in a spreadsheet. When converted to WAV sample data and connecting the analog output to the X-Y inputs on an oscilloscope the vector graphic is displayed.
