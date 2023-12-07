@@ -4,8 +4,8 @@ There's nothing I love more than seeing the ingenuity and heart poured into home
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#ksteinhaus-68hc11) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) | [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | 
-| [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | | | |
+| [Dburr's SBC6120 (PDP-8 Replica)](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#dburrs-sbc6120-pdp-8-replica) | [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#ksteinhaus-68hc11) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) |
+| [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | | |
 
 ## Dburr's SBC6120 (PDP-8 Replica)
 In the late 90s, Robert Armstrong of [Spare Time Gizmos](http://sparetimegizmos.com/) designed a single board computer using the Harris HD-6120 CMOS “PDP-8 on a chip” called the [SBC6120](https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:sbc6120-rbc-edition:start). All of the schematics and board design files are available at the link above, and it's a really cool Homebrew take on the venerable PDP-8 Minicomputer, there were even highly accurate front panels available for it. Donald Burr happens to have one of these machines and figured what better way to stretch its legs than by getting it to run "Hellorld!"
