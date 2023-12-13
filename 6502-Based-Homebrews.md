@@ -6,7 +6,7 @@ Quick links:
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Barnacle's ROM-less 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#barnacles-rom-less-6502) | [Catelyn's 6502 Testbed](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#catelyns-6502-testbed) | [CommodoreZ's Cactus](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#commodorezs-cactus) | [Jayne's 6502 Homebrew](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#aynes-6502-homebrew) |
 | [Kaos116's 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#kaos116s-6502-homebrew) | [Maniek86's 6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#maniek86s-6502) | [Makarcz's 6502 Kit](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-6502-kit-mos-6502-based-sbc-from-ebay-kswichit) | [Makarcz's MKHBC-8-R2](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mkhbc-8-r2-mos-6502-based-system) |
-| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-modern-kim-1-replica)  | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mspeculatrixs-zolatron64) | | |
+| [Makarcz's PAL-1](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#makarczs-modern-kim-1-replica)  | [Mspeculatrix's Zolatron64](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mspeculatrixs-zolatron64) | [Steckschwein](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#steckschwein) | |
 
 
 ## Barnacle's ROM-less 6502
@@ -286,3 +286,30 @@ JMP 2000
 [ Check out this website for more information on the Zolatron64!](https://mansfield-devine.com/speculatrix/projects/zolatron-64-6502-homebrew-microcomputer/)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Zolatron64.jpg)
+
+## Steckschwein
+The [Steckschwein](https://www.steckschwein.de) is a 65C02 based homebrew computer. It's design goal was to build an 8bit computer that could have existed back in the 80s oder 90s, using (mostly) period correct chips. It's operating system steckOS is also homebrew and among EhBasic, TaliForth2 and lots of other stuff, it of course runs Hellorld!, too! The screenshot is taken from the Steckschwein emulator.
+
+```
+.include "steckos.inc" ; system includes 
+
+appstart $1000         ; set the load address, this will go into the first 2 bytes
+                       ; of an commodore style PRG file
+
+.code                  ; begin of code segment
+    ldx #0
+loop:
+    lda hellorld,x 
+    beq exit
+    jsr krn_chrout     ; output character via steckOS. Everything beginning with krn_ is in the kernel jumptable 
+    inx 
+    bne loop
+
+exit:
+    jmp (retvec)       ; jump to return vector to get back into the shell
+.data                  ; begin of data segment, page aligned, hence the rather big binary
+hellorld:   .asciiz "Hellorld!"
+```
+
+![steckschwein_hellorld](https://github.com/Nakazoto/Hellorld/assets/20434080/33a29a75-d198-49d5-ba6d-66c6b545c3d4)
+![sbc_0 6](https://github.com/Nakazoto/Hellorld/assets/20434080/145b29d2-5f9d-4b10-ad89-d2b46943d49e)
