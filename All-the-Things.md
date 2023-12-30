@@ -4,8 +4,8 @@ One of the greatest things about "Hellorld!" is it's really friendly for being d
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) | [TI-83 / TI-86](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ti-83-plus--ti-86) |
-| [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VMU (Dreamcast)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#visual-memory-unit-dreamcast) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) | |
+| [CARDIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#CARDIAC) | [ENIAC](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ENIAC) | [Fluke DMM](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#fluke-digital-multimeter) | [Psion Organiser II LZ](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#psion-organiser-ii-lz) |
+| [TI-83 / TI-86](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#ti-83-plus--ti-86) | [Tranz 330 Credit Card POS](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#tranz-330-credit-card-machine) | [VMU (Dreamcast)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#visual-memory-unit-dreamcast) | [VTech Genius Leader 4000](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#vtech-genius-leader-4000-aka-precomputer) |
 
 ## CARDIAC
 CARDIAC is short for CARDboard Illustrative Aid to Computation.  It was created by Bell Labs to teach how computers work to school children. I use it in my introductory Computer Science class at Drexel University.  For the purposes of Hellorld, the CARDIAC doesn't have textual output, so I have had it output the ASCII codes in decimal form.  My [CARDIAC page](https://www.cs.drexel.edu/~bls96/museum/cardiac.html) will tell you more than you ever want to know about it.
@@ -45,6 +45,7 @@ Running the code on an [online implementation](https://www.cs.drexel.edu/~bls96/
 ![](https://www.cs.drexel.edu/~bls96/museum/cardiac_hellorld.jpg)
 
 The following is a bootable card deck that can be put into the simulator and run.
+
 ```
 002
 800
@@ -92,6 +93,145 @@ The following is a bootable card deck that can be put into the simulator and run
 -001
 810
 ```
+
+## ENIAC
+When it comes to Turing-complete machines it's hard to beat the ENIAC for uniqueness.  Not only was there only ever one built, but its method of program control was very different from almost everything else.  As originally built and used, operation sequencing was determined through patch cable wiring, rather than numerical encoding of instructions.  (Later, instruction decoding was implemented on the ENIAC, and that's how it was programmed for most of its life.  But that's a story for another time.)  This [page](http://cs.drexel.edu/~bls96/eniac/) is where I attempt to document some subset of my trip down the rabbit hole with the ENIAC.
+
+The ENIAC's output mechanism was an off-the-shelf IBM card punch.  It was used exclusively for numerical output.  For that reason, we are implementing Hellorld in terms of the numerical encodings of the characters.  Because EBCDIC evolved from punched card representations of alphanumeric material, it seems the most appropriate encoding to use here.  However, it's quite anachronistic, as EBCDIC didn't come into use until about 10 years after the ENIAC was retired.
+
+A view of the simulator after the completion of the Hellorld! run:
+
+![image](https://github.com/Nakazoto/Hellorld/assets/68784559/eef21fad-39a8-4c31-acbf-f259fc8e3fad)
+
+A straight-on view of Accumulators 15-18 and Function Tables 2 and 3 after the 'r' character has been read from the function table but before it has been punched:
+
+![image](https://github.com/Nakazoto/Hellorld/assets/68784559/5d1d35a9-fa7e-40d5-8b33-117c2aafb9f2)
+
+
+The programming is shown here in a sort of ENIAC "assembly language" configuration for an ENIAC simulator.
+Lines beginning with 'p' describe patch cable pluggings, those with 's' specify switch settings, and those with '#' are comments.
+
+```
+#
+# Usagi Electric's Hellorld challenge
+#
+
+# EBCDIC characters in decimal on the second function table
+# Mark the end of the string with a negative value and use the
+# sign to determine whether we're continuing or halting.
+s f2.mpm1 T
+s f2.RA0S P
+s f2.RA0L3 2
+s f2.RA0L2 0
+s f2.RA0L1 0
+s f2.RA1S P
+s f2.RA1L3 1
+s f2.RA1L2 3
+s f2.RA1L1 3
+s f2.RA2S P
+s f2.RA2L3 1
+s f2.RA2L2 4
+s f2.RA2L1 7
+s f2.RA3S P
+s f2.RA3L3 1
+s f2.RA3L2 4
+s f2.RA3L1 7
+s f2.RA4S P
+s f2.RA4L3 1
+s f2.RA4L2 5
+s f2.RA4L1 0
+s f2.RA5S P
+s f2.RA5L3 1
+s f2.RA5L2 5
+s f2.RA5L1 3
+s f2.RA6S P
+s f2.RA6L3 1
+s f2.RA6L2 4
+s f2.RA6L1 7
+s f2.RA7S P
+s f2.RA7L3 1
+s f2.RA7L2 3
+s f2.RA7L1 2
+s f2.RA8S P
+s f2.RA8L3 0
+s f2.RA8L2 9
+s f2.RA8L1 0
+s f2.RA9S M
+s f2.RA9L3 0
+s f2.RA9L2 0
+s f2.RA9L1 1
+
+# Printing lower half of Acc 18
+s pr.12 P
+
+# Use the initial pulse to start the ball rolling
+p i.Io 1-1
+
+# Set up the data trunks
+p 1 f2.arg
+p f2.A 1
+p a17.A 1
+p 1 a18.α
+p a18.A 1
+
+# Start a function table lookup
+p 1-1 f2.1i
+s f2.op1 A0
+s f2.cl1 NC
+s f2.rp1 1
+p f2.NC 1-2
+
+# Transmit the table argument from Acc 17
+p 1-2 a17.5i
+s a17.op5 A
+s a17.cc5 0
+s a17.rp5 1
+p a17.5o 1-3
+
+# Increment the table argument in parallel with lookup
+p 1-3 a17.6i
+s a17.op6 ε
+s a17.cc6 C
+s a17.rp6 1
+p a17.6o 1-4
+
+# Clear Acc 18 in parallel with increment and lookup
+p 1-3 a18.1i
+s a18.op1 0
+s a18.cc1 C
+
+# Delay to end of FT loolup
+p 1-4 a17.7i
+s a17.op7 0
+s a17.cc7 0
+s a17.rp7 1
+p a17.7o 1-5
+
+# Transfer FT output to Acc 18
+p 1-5 a18.5i
+s a18.op5 α
+s a18.cc5 0
+s a18.rp5 1
+p a18.5o 1-6
+
+# Transmit Acc 18 subtractively.  The adapter connects
+# the sign to control line 1-7.  Because we're transmitting
+# subtractively, there will be no pulses for a negative number
+# and 9 pulses for a positive number.  The pulses are sent
+# through a dummy program to synchronize them with the
+# central programming pulse and its output triggers the
+# printing.  Completion of the printing starts the whole cycle
+# over again.
+p 1-6 a18.6i
+s a18.op6 S
+s a18.cc6 0
+s a18.rp6 1
+p a18.S ad.dp.1.11
+p ad.dp.1.11 1-7
+p 1-7 i.Pi
+p i.Po 1-1
+```
+
 
 ## Fluke Digital Multimeter
 This is my kind of crazy! Getting Hellorld! running on bonkers things is 100% up my alley, but a digital multimeter is taking it to an extreme that makes me smile ear-to-ear. The Fluke 45 is based upon a HD6303Y CPU from Hitachi, has a 16 bit address bus and 8 bit data bus. Hiding out on that address/data bus is a 64kb not-reprogrammable ROM, so Pengi got to work making an adapter to stuff an 8kB AT28C64B EEPROM in place and get the multimeter to do some tricky things.
