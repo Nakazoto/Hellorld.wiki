@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Rockwell AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) |
-| [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rca-vip) | | |
+| [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rca-vip) | [NEC TK-80/TK-85](#nec-tk-80tk-85) | |
 
 ## Rockwell AIM-65
 The Rockwell AIM-65 was introduced in 1978 as a 6502 trainer. Interestingly, it is quite similar to the KIM-1, only with more features and capability. Unlike most other trainers, it has a Built-in full-sized QWERTY keyboard, a 20 character alphanumeric LED display (16 segments), an integrated 20 character thermal printer, and a 20 mA current-loop serial interface that can be adapted to RS-232. With a 6502, 6522, 4kB of RAM, and five sockets for expanded ROM, it's a quite capable little machine. But can it "Hellorld!"? You betcha!
@@ -403,3 +403,28 @@ Code:
 310: 00 00 00 00 00 00
 ```
 
+NEC TK-80/TK-85
+---------------
+
+The NEC [TK-80] is a trainer board using the NEC μCOM-80 (μPD8080A), a CPU
+that was (mostly) compatible with the Intel 8080A. Released in 1976, it was
+one of the first microprocessor systems easily available to the public in
+Japan and, though developed for engineers considering using the μCOM-80 in
+their products, became immensely popular with hobbyists who could afford
+neither more expensive systems nor the terminals that they usually
+required. The TK-85, released in 1980, was essentially the same but with an
+8085-compatible μPD8085AC processor.
+
+![](https://github.com/Nakazoto/Hellorld/blob/main/Others/TK-85.jpg)
+
+The following program is [TK-80/85 Hello Program][re-hello] from the
+[TK-80/TK-85 Reverse Engineering repo][re].
+
+    8000: 21 12 80 11 F8 83 7E B7
+    8008: C2 0C 80 76 12 23 13 C3
+    8010: 06 80 76 79 38 38 3F 50
+    8018: 38 5E 00
+
+[TK-80]: https://en.wikipedia.org/wiki/TK-80
+[re-hello]: https://gitlab.com/retroabandon/tk80-re/-/blob/main/programs/hello.md
+[re]: https://gitlab.com/retroabandon/tk80-re/
