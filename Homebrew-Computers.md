@@ -5,7 +5,7 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Dburr's SBC6120 (PDP-8 Replica)](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#dburrs-sbc6120-pdp-8-replica) | [Kulicheg's Omen Alpha](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#kulichegs-omen-alpha) | [Ksteinhaus' 68HC11](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#ksteinhaus-68hc11) | [Pngwen's 1802](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#pngwens-1802-membership-card) |
-| [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | | |
+| [MC14500_6502](https://github.com/Nakazoto/Hellorld/wiki/6502-Based-Homebrews#mc14500_6502) | [Tholin's 2650](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#tholins-2650) | [Paulas DCJ11 Hack+](https://github.com/Nakazoto/Hellorld/wiki/Homebrew-Computers#Paula's-DCJ11-Hack-plus) | |
 
 ## Dburr's SBC6120 (PDP-8 Replica)
 In the late 90s, Robert Armstrong of [Spare Time Gizmos](http://sparetimegizmos.com/) designed a single board computer using the Harris HD-6120 CMOS “PDP-8 on a chip” called the [SBC6120](https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:sbc6120-rbc-edition:start). All of the schematics and board design files are available at the link above, and it's a really cool Homebrew take on the venerable PDP-8 Minicomputer, there were even highly accurate front panels available for it. Donald Burr happens to have one of these machines and figured what better way to stretch its legs than by getting it to run "Hellorld!"
@@ -171,3 +171,55 @@ Code:
 6F 72 6C 64 21 0D 0A 00
 ```
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Tholin.jpg)
+
+## Paula's DCJ11 Hack plus
+Paula based this on the work of [Brent Hilpert](http://madrona.ca/e/pdp11hack/index.html) but brought the address and data bus out to a 96way connector, allowing other peripherals to be connected to the CPU as they're developed.
+Currently there are two PCBs, the main CPU board with UART on board and a second PCB with ROM, RAM and displays. She plans to add more cards in the future.
+Paula has uploaded her design files to [git hub here](https://github.com/TechPaula/DCJ11Hack-/tree/main) along with examples.
+
+![](https://raw.githubusercontent.com/TechPaula/DCJ11Hack-/main/images/DCJ11_2.png)
+
+Code (DCJ11 assembly):
+```
+		br 0100					; code starts at 000100 (octal)
+.blkb 76
+
+START:
+		mov #MESG, r0			; the start of the message
+		mov #120036,r1			; display address
+		clr r3					; clr our counter
+
+LOOP:
+		mov (r0),(r1)				; move value in r0 to address held in r1
+		inc r3
+		dec r1
+		dec r1
+		inc r0
+		inc r0
+		cmp r3,#M_LEN
+		blt LOOP
+		
+END:
+		halt
+		
+MESG: .word 000110
+	  .word 000145
+	  .word 000154
+	  .word 000154
+	  .word 000157
+	  .word 000162
+	  .word 000154
+	  .word 000144
+	  .word 000041
+	  .word 000040
+	  .word 000040
+	  .word 000040
+	  .word 000040
+	  .word 000040
+	  .word 000040
+	  .word 000040
+	  
+M_LEN:.word 16d						; message is 16 characters long
+```
+![](https://raw.githubusercontent.com/TechPaula/DCJ11Hack-/main/images/hellorld-working.png)
+
