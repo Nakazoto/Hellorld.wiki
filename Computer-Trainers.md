@@ -4,8 +4,8 @@ This is a page dedicated to seeing "Hellorld!" run on Computer Trainers. This is
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Rockwell AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) |
-| [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rca-vip) | [NEC TK-80/TK-85](#nec-tk-80tk-85) | |
+| [Rockwell AIM-65](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rockwell-aim-65) | [Digirule 2U](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#digirule-2u) |[Multitech MPF-1](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1-aka-microprofessor) | [Multitech MPF-1P (w/ VFD)](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#multitech-mpf-1p-w-vfd) | 
+| [PROFI-5/50E](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#profi-550-e) | [Protec PRO-83](https://github.com/Nakazoto/Hellorld/wiki/All-the-Things#protec-microsystems-pro-83) | [RCA VIP](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers#rca-vip) | [NEC TK-80/TK-85](#nec-tk-80tk-85) |
 
 ## Rockwell AIM-65
 The Rockwell AIM-65 was introduced in 1978 as a 6502 trainer. Interestingly, it is quite similar to the KIM-1, only with more features and capability. Unlike most other trainers, it has a Built-in full-sized QWERTY keyboard, a 20 character alphanumeric LED display (16 segments), an integrated 20 character thermal printer, and a 20 mA current-loop serial interface that can be adapted to RS-232. With a 6502, 6522, 4kB of RAM, and five sockets for expanded ROM, it's a quite capable little machine. But can it "Hellorld!"? You betcha!
@@ -82,6 +82,62 @@ Which gives us a trifecta of output, on the hex displays, the integrated printer
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/AIM-65_1.jpg)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Others/AIM-65_2.jpg)
+
+## Digirule 2U
+
+The Digirule 2U was a kickstarter back in 2020. It's an opensource pocket computer using a modern microcontroller to emulate a fantasy 8 bits CPU with a basic front panel interface.
+
+As describbed by its creator "The Digirule 2U is basically an 8-bit programmable computer from the 1970's, built into a 20cm Ruler".
+
+It's very limited, even by the 70's standard (256 bytes of address space, two groups of 8 leds for display and 8 momentary switches for input) but it's very convenient to use on the go (the whole thing fits in a pocket and is powered with a single CR2032) and pretty fun to write for.
+
+You can also connect it to a PC (USB C) or a serial terminal and use a more advanced monitor if you prefer.
+
+![Digirule2U](https://github.com/Nakazoto/Hellorld/assets/144694/4a0c8013-3463-4aa8-b7ea-b9d4b10bc5c0)
+
+And it can of course "Hellord!" :o)
+
+The 33 bytes program will both flash the ASCII code of each letter on the D0-D7 LEDs and send it to the serial port (if a console is connected).
+
+Source:
+```asm
+; Hellorld!
+; Flash the Hellorld! string in the data register leds and send it to serial port
+            ORG 0      ; Start of the code
+            speed 0x70 ; Slow down the CPU so we can see the leds flashing
+
+            copylr Hellorld,CurrentChar ; Point to the first character of Hellorld string
+
+Loop
+            copylr 0,_dr       ; Blank the data register (switch all leds off)
+            copyia CurrentChar ; Copy next character in accumulator
+            btstsc _z,_sr      ; Test bit Z of status register, and skip 2 bytes if clear
+            halt               ; End of program
+            nop                ; filler
+            copyar _dr         ; copy accumulator in the data register (Leds)
+            comout             ; send character to serial port
+            incr CurrentChar   ; point to the next char in the string
+            jump Loop          ; ...and continue
+
+Hellorld    byte 'H','e','l','l','o','r','l','d','!',0
+CurrentChar byte 42 
+            END 0
+```
+
+If you want to load it from the serial console, here is a ready to use hexdump:
+```
+:1000000002700516200500FF0C202600FC000107E9
+:10001000FFC01E20280548656C6C6F726C6421005F
+:010020002AB5
+:00000001FF
+```
+If you prefer to enter the program using the "front panel", here is a list of bytes to be entered starting at address 0x00:
+```
+02 70 05 16 20 05 00 FF 0C 20 26 00 FC 00 01 07  |.p.. .... &.....|
+FF C0 1E 20 28 05 48 65 6C 6C 6F 72 6C 64 21 00  |... (.Hellorld!.|
+```
+
+And here is a video where you can see the program in action: https://youtu.be/6IpT-52ig0I
 
 ## Multitech MPF-1 (aka Microprofessor)
 The MPF-1 was introduced in 1981 as a training board to teach the fundamentals of Z80 assembly in schools and colleges. Featuring a Z80-A running at 1.7MHz it supports 158 instructions, programmed as hex using a modest keyboard, and a 6 character 7-segment display to show various parameters about the system. It has a ROM monitor program that runs in the background. Admittedly this code does CALL the screen drawing routine, which reads in 6 bytes from an address starting at the location pointed at by register IX, with each byte broken down into binary coded segment positions.
