@@ -51,7 +51,12 @@ G2000
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/Catemon.jpg)
 
 ## CommodoreZ's Cactus
-Coming soon!
+
+This one is very cool, not because of the code (it's really just PRINT "HELLORLD!" because it's running Basic), but because of what it's running on: The Cactus. The Cactus is homebrew 8-bit computer designed and built from the ground up by the talented CommodoreZ using individual cards that were all hand-wired on perfboard. At the heart is a W65C02S @ 1MHz with 32k SRAM, 2k NVRAM, a 16K EPROM and a host of other brilliant stuff. The front panel blinkenlights are a epic, but there is serial support, which means this homebrew can not only run OSI Basic, but also display "Hellorld!" on a terminal!
+
+[More on Cactus here!](https://commodorez.com/cactus.html#C2)
+
+![Hellorld_Cactus_2](https://github.com/Nakazoto/Hellorld/assets/2586652/622d3ae4-6a8d-40ec-8a5e-14c2642ae2a2)
 
 ## Jayne's 6502 Homebrew
 I always love seeing Hellorld on homebrew systems, and this one is a really clean homebrew! The board itself is based on a Western Design Centre 65C02, clocked at 4MHz (though it can go to 14MHz), along with a 65C22 VIA and 65C51 ACIA for terminal communication. There is 128k of flash ROM (flash is cheap compared to EEPROM), but only the top 20k is actually decoded. Likewise with the RAM, only 40k of the 128k is usable. The 4k in-between AC00-ACFF is for I/O. Address decoding is done by a ATF16V8 programmable logic chip (GAL), and allows the memory map to be changed simply by burning a new GAL.
