@@ -4,7 +4,7 @@ These ones are particularly special because they started from scratch. The archi
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [Bill's Magic-1](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#bill-buzbees-magic-1) | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#paulas-pj5) | |
+| [Bill's Magic-1](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#bill-buzbees-magic-1) | [James Sharman's CPU](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#james-sharmans-cpu) | [Paula's PJ5](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers#paulas-pj5) | [Tholin's 2650](#tholins-2650)|
 
 ## Bill Buzbee's Magic-1
 The Magic-1 is a beautifful piece of engineering and artwork. Bill Buzbee went above and beyond and built a full-fledged minicomputer from scratch! The CPU is completely custom made using 7400-series logic chips around a completely custom architecture. But, not only is it a beautiful collection of hardware, Bill got some pretty epic software working for it as well. To quote:
@@ -111,3 +111,15 @@ C1 51 0D D1 51 0E E1 90 05 00 90 03 2F 10 00 55 42 60 E1 12 00 23 10 00 15
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5_Arch.jpg)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Homebrews/PJ5.jpg)
+
+## Tholin's 2650
+I love homebrew computers, but I love homebrew's that use weird, unconventional chips even more, and Tholin's computer is the perfect embodiment of that. At the heart of the machine is a Signetics 2650, an 8-bit microprocessor from 1975 that has some pretty weird design elements, especially when it comes to addressing. With comparatively so few of them actually made it's really awesome to see one of them being put to use in a homebrew! Tholin goes in to a lot more detail on this quirky chip and their entire homebrew system at the link below, but the real question is "Will it Hellorold!"? You bet!
+
+[More on Tholin's 2650 Homebrew here!](https://tholin.dev/2650/)
+
+Code:
+```
+05 FF 0D 31 0C 14 F0 3F 97 FA 1B 76 48 65 6C 6C
+6F 72 6C 64 21 0D 0A 00
+```
+![Hellorld_Tholin](https://github.com/Nakazoto/Hellorld/assets/2586652/05957766-16b1-4956-aa7e-2a73aa9c9b04)
