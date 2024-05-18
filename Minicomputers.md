@@ -4,7 +4,7 @@ This is a page dedicated to "Hellorld!" running on large scale systems. What exa
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [PDP-10](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-10) | [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | [IBM1401] (https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#IBM%201401)
+| [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [PDP-10](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-10) | [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | [IBM1401](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#IBM-1401)
 |
 
 ## MERA-400
@@ -187,7 +187,7 @@ Code:
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A.jpg)
 
-## IBM 1401
+## IBM-1401
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/IBM_1401_at_CHM.jpg/2560px-IBM_1401_at_CHM.jpg)
 
