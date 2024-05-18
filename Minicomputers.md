@@ -221,7 +221,7 @@ The HELORLD! here would be punched onto a card, put that into the reader bin of 
 
 ![](https://github.com/Nakazoto/Hellorld/assets/109661992/612d496a-875a-4d03-936c-3fffc65a8f50)
 
-``,008015,022029,036042,050054,055062,063065,066075/332/M0742102F1.HELLORLD!
+```,008015,022029,036042,050054,055062,063065,066075/332/M0742102F1.HELLORLD!```
 
 Code with memory positions and comments:
 ```
