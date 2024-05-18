@@ -198,7 +198,7 @@ The IBM 1401 is a variable-wordlength decimal computer that was announced by IBM
 
 ----
 
-There are only two knwon working IBM 1401 as of now, both owned by the Computer History Museum (CHM) in Mountain View, California (https://computerhistory.org/hours-admission/) and unfortenautly that's not me nor is it anywhere near where I live in Germany.
+There are only two knwon working IBM 1401 as of now, both owned by the Computer History Museum (CHM) in Mountain View, California (https://computerhistory.org/) and unfortenautly that's not me nor is it anywhere near where I live in Germany.
 So I can't demonstrate the code on a real IBM 1401 - I hope that it still counts when I show it running in the really fantastic "virtual data center" from Rolffson (https://rolffson.de/).
 
 ----
@@ -223,7 +223,7 @@ The HELORLD! here would be punched on a card, out into the reader bin of the 140
 
 ``,008015,022029,036042,050054,055062,063065,066075/332/M0742102F1.HELLORLD!
 
-Code with memory posutuons and comments:
+Code with memory positions and comments:
 ```
 Pos     Op code         Remark
 0001    ,008015         ; set WM at pos 8 and 15
