@@ -2,10 +2,10 @@
 This is a page dedicated to "Hellorld!" running on large scale systems. What exactly classifies a computer as a "minicomputer" vs. a a "mainframe" is sometimes a little blurry, but in general, we're focusing on large scale systems. Entries are in alphabetical order.
 
 Quick links:
-| | | | |
-| ------------------ | ------------------ | ------------------ | ------------------ |
+| | | | | | 
+| ------------------ | ------------------ | ------------------ | ------------------ | ------------------ |
 | [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [PDP-10](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-10) | [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | [IBM1401](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#IBM-1401)
-|
+
 
 ## MERA-400
 The MERA-400 is a 16-bit Polish minicomputer from the mid 70s. See [here](https://mera400.pl/files/mera400-introduction.pdf) for more details and [here](https://mera400.pl/Galeria) for some pictures.
