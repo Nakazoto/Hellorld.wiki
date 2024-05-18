@@ -4,7 +4,8 @@ This is a page dedicated to "Hellorld!" running on large scale systems. What exa
 Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [PDP-10](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-10) | [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | 
+| [MERA-400](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#mera-400) | [PDP-10](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-10) | [PDP-12](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12) | [SEL-810A](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#sel810a) | [IBM1401] (https://github.com/Nakazoto/Hellorld/wiki/Minicomputers#pdp-12)
+|
 
 ## MERA-400
 The MERA-400 is a 16-bit Polish minicomputer from the mid 70s. See [here](https://mera400.pl/files/mera400-introduction.pdf) for more details and [here](https://mera400.pl/Galeria) for some pictures.
@@ -185,3 +186,63 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A_code.png)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Minicomputers/SEL810A.jpg)
+
+## IBM 1401
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/IBM_1401_at_CHM.jpg/2560px-IBM_1401_at_CHM.jpg)
+
+The IBM 1401 is a very interesting computer from my point of view (but I think we all say that about our favorite machines)
+
+Some trivia from Wikipedia (https://en.wikipedia.org/wiki/IBM_1401)
+The IBM 1401 is a variable-wordlength decimal computer that was announced by IBM on October 5, 1959. The first member of the highly successful IBM 1400 series, it was aimed at replacing unit record equipment for processing data stored on punched cards and at providing peripheral services for larger computers.[1] The 1401 is considered by IBM to be the Ford Model-T of the computer industry due to its mass appeal. Over 12,000 units were produced and many were leased or resold after they were replaced with newer technology. The 1401 was withdrawn on February 8, 1971.
+
+----
+
+There are only two knwon working IBM 1401 as of now, both owned by the Computer History Museum (CHM) in Mountain View, California (https://computerhistory.org/hours-admission/) and unfortenautly that's not me nor is it anywhere near where I live in Germany.
+So I can't demonstrate the code on a real IBM 1401 - I hope that it still counts when I show it running in the really fantastic "virtual data center" from Rolffson (https://rolffson.de/).
+
+----
+
+There was no operating system, no bootloader, nothing like that. The 1401 has no console per default, all output was done via the 1403 line printer.
+Later the IBM 1407 inquiry station came up which in fact was a typewriter. 
+
+Still no OS existed to use the 1407. Application programs had to make use of the 1407. It was dead slow and blocked the CPU while waiting for data entry or typing.
+
+
+All the logic was hardwired, unlike the later 360 models which used microcode and hardware abstraction.
+
+The computer loaded programs directly from punched cards and tape drives.
+
+
+The 1401 loads the code into memory from postition 1 to 80, set a so called WORDMARK (WM) at position 1 and execute the code starting at position 1
+Every command (op code) had to be trailored by a WM to mark the end of the op code and the beginning of the next one.
+
+The HELORLD! here would be punched on a card, out into the reader bin of the 1402 reader-punch and executed by pushing the "START" button on the 1401 itself or the 1402.
+
+![](https://github.com/Nakazoto/Hellorld/assets/109661992/612d496a-875a-4d03-936c-3fffc65a8f50)
+
+``,008015,022029,036042,050054,055062,063065,066075/332/M0742102F1.HELLORLD!
+
+Code with memory posutuons and comments:
+```
+Pos     Op code         Remark
+0001    ,008015         ; set WM at pos 8 and 15
+0008    ,022029         ; set WM at pos 22 and 29
+0015    ,036043         ; set WM at pos 36 and 43
+0022    ,050054         ; set WM at pos 50 and 54
+0029    ,055062         ; set WM at pos 55 and 62
+0036    ,063065         ; set WM at pos 63 and 65
+0044    ,066075         ; set WM at pos 66 and 75
+                        ; pos 201 to 332 containes the memory of the 132 printing positions of the current line
+0050    /332            ; clear memory from pos 332 down to 300
+0054    /               ; clear memory from pos 299 down to 200
+                        ; without address, the / op code clears the next 100 positions of memory 
+                        ; starting where the last command left the B adress register
+0055    M074210         ; move memory from pos 75 to 209 (from right to left until a WM is found
+0062    2               ; print out the current line
+0063    F1              ; Eject page
+0065    .               ; HALT CPU
+0066    HELLORLD!       ; Text to be printed
+```
+
+![](https://github.com/Nakazoto/Hellorld/assets/109661992/2072f39e-d4cb-46b5-97c6-af9d4fa6ebd3)
