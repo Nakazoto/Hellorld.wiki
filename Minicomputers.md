@@ -238,7 +238,7 @@ Pos     Op code         Remark
 0054    /               ; clear memory from pos 299 down to 200
                         ; without address, the / op code clears the next 100 positions of memory 
                         ; starting where the last command left the B adress register
-0055    M074210         ; move memory from pos 75 to 209 (from right to left until a WM is found
+0055    M074210         ; move memory from pos 74 to 210 (from right to left until a WM is found
 0062    2               ; print out the current line
 0063    F1              ; Eject page
 0065    .               ; HALT CPU
@@ -246,3 +246,18 @@ Pos     Op code         Remark
 ```
 
 ![](https://github.com/Nakazoto/Hellorld/assets/109661992/2072f39e-d4cb-46b5-97c6-af9d4fa6ebd3)
+
+Same output, but written in AUTOCODER, an assembler for the 1401
+```
+               JOB  HELLORLD.S 05/18/24 20:03:01                           -5381
+               CTL  6611
+               ORG  333
+     START     CS   332
+               CS
+               MCW  @HELLORLD@,210
+               W
+               CC   1
+               H
+               END  START
+
+```
