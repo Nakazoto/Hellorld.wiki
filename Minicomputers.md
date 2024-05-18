@@ -217,7 +217,7 @@ The computer loaded programs directly from punched cards and tape drives.
 The 1401 loads the code into memory from postition 1 to 80, set a so called WORDMARK (WM) at position 1 and execute the code starting at position 1
 Every command (op code) had to be trailored by a WM to mark the end of the op code and the beginning of the next one.
 
-The HELORLD! here would be punched on a card, out into the reader bin of the 1402 reader-punch and executed by pushing the "START" button on the 1401 itself or the 1402.
+The HELORLD! here would be punched onto a card, put that into the reader bin of the 1402 reader-punch and executed by pushing the "LOAD" button on the 1402.
 
 ![](https://github.com/Nakazoto/Hellorld/assets/109661992/612d496a-875a-4d03-936c-3fffc65a8f50)
 
