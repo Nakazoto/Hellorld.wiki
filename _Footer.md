@@ -35,21 +35,31 @@ A piece of aluminum sheet from Menard's
 
 PAIN (A LOT OF IT)
 
+
 This Hellorld! program is written in BASIC for now, but I have a memory monitor and may write another one in machine language too if I have time.
 But yeah. This is the CIM100BC (Completely Impractical Model 100 Based Computer)
 I may hook it up to the internet via an ESP 8266 board, but I don't know.
 
 I may also post other Hellorld! programs here, one on a <FULLY> mechanical computer that I'm working on that uses a Comptometer model C-light from 1911 as the ALU, or on a TI SR-56 programmable calculator with a printer or raspberry pi emulating the printer (that one is from 1976)
 
+
 The code consists of:
 
+
 5CLS
+
 10FOR X=1 TO 69
+
 20?TAB(X);"HELLORLD"
+
 30NEXT X
+
 40?TAB(X);"HELLORLD"
+
 50X=X-1: IF X=1 THEN 10
+
 60GOTO40
+
 
 For context, spaces in model 100 basic aren't always necessary, and ? is a shortcut for PRINT.
 
