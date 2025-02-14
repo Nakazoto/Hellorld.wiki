@@ -1,5 +1,5 @@
 # Hellorld!
-In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtube.com/@UsagiElectric) YouTube channel began restoring a [Centurion minicomputer](https://github.com/Nakazoto/CenturionComputer/wiki). A typo during testing took on a life of its own and propagated across several YouTube channels related to retorcomoputing and homebrewing. 
+In May 2021, David Lovett (that's me!) of the [Usagi Electric](https://www.youtube.com/@UsagiElectric) YouTube channel began restoring a [Centurion minicomputer](https://github.com/Nakazoto/CenturionComputer/wiki). A typo during testing took on a life of its own and propagated across several YouTube channels related to retrocomputing and homebrewing. 
 
 "HELLORLD!" as a test phrase actually makes a lot of sense as it's 7-segment display friendly, really opening up the number of devices that it can run on. If you have "HELLORLD!" running on a unique machine, this Wiki is publicly editable, so feel free to add it!
 
