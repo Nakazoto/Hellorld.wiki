@@ -14,7 +14,7 @@ With that said, scroll on down for links to "Hellorld!" on all sorts of epic stu
 ### [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
 The full story on how this madness began!
 
-### [Hellorld! on Mainframes and Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
+### [Hellorld! on Mainframes and Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Mainframes-and-Minicomputers)
 Minicomputers are decidedly not "mini" by today's standards, but I just love seeing large scale systems run "Hellorld!"
 
 ### [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
