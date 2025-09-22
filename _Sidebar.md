@@ -1,6 +1,6 @@
 **[Hellorld!](https://github.com/Nakazoto/Hellorld/wiki)**
 * [Hellorld! on the Centurion](https://github.com/Nakazoto/Hellorld/wiki#hellorld-on-the-centurion-1)
-* [Hellorld! on Mainframes and Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Minicomputers)
+* [Hellorld! on Mainframes and Minicomputers](https://github.com/Nakazoto/Hellorld/wiki/Mainframes-and-Minicomputers)
 * [Hellorld! on Microcomputers](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers)
 * [Hellorld! on Computer Trainers](https://github.com/Nakazoto/Hellorld/wiki/Computer-Trainers)
 * [Hellorld! on Completely Custom Homebrews](https://github.com/Nakazoto/Hellorld/wiki/Custom-Homebrew-Computers)
