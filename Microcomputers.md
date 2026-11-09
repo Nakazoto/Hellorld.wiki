@@ -5,8 +5,8 @@ Quick links:
 | | | | |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | [Atari 2600](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#atari-2600) | [DEC Rainbow](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#dec-rainbow) | [NABU](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#nabu) | [NDR Klein with SC/MP](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ndr-klein-with-scmp) |
-| [Northstar Advantage](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#northstar-advantage) | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) | [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) |
-| [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) | | | |
+| [NEC PC-8x01](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#nec-pc-8x01) | [Northstar Advantage](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#northstar-advantage) | [SAGE-II 68000](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#sage-ii-68000-later-known-as-stride) | [SWTPC 6800](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#swtpc-6800) |
+| [TI-99/4](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#ti-994) | [Wangwriter](https://github.com/Nakazoto/Hellorld/wiki/Microcomputers#wangwriter) | | |
 
 ## Atari 2600
 At first blush, this one seems ill-suited to this compendium of "Hellorld!" The Atari 2600 was a very common 8-bit video games console that debuted in 1977. As a matter of fact, the first video game I ever played was Frogger on an Atari. And I actually scrolled right by Dadecoza's submission, thinking it wasn't rare enough. Then it hit me - the Atari isn't a computer. It doesn't have a keyboard, but this submission is raw assembly dumped in through a hexadecimal memory monitor! Now we're talking!
@@ -136,6 +136,48 @@ Code:
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/SCMP2.jpg)
 
 ![](https://github.com/Nakazoto/Hellorld/blob/main/Microcomputers/SCMP1.jpg)
+
+## NEC PC-8x01
+The NEC PC-8001 (1979) was the machine that kicked off NEC's 8-bit personal computer line in Japan, and the PC-8801 (1981) followed it as a backward-compatible big brother. Both are Z80-based, and this Hellorld! runs on either one. It was originally posted by yosi2112 to the Usagi Electric Discord (#general, on 2023-10-24) as a bare hex dump loaded at E000H.
+
+The program prints "Hellorld!" through the N-BASIC ROM character print routine at 0257H. On the PC-8801, the ROM banks first have to be switched to the N-BASIC side (CALL 0F16CH) and switched back at the end (CALL 0F175H). To tell the machines apart, the code reads port 31H: on the PC-8801 that returns the DIP switch (mode select) byte, while the PC-8001 has no read device on that port and returns FFH. The two ROM switch calls are therefore made with CALL NZ, so they only execute on the PC-8801. A single binary for both machines!
+
+Code:
+```
+; Hellorld! for NEC PC-8801/8001
+; Original post by yosi2112 on the Usagi Electric Discord (#general, 2023/10/24)
+; Version 1.1.0 - Auto-detect PC-8801 / PC-8001 via port 31H.
+
+        cpu     Z80
+
+        org     0e000h
+
+START:
+        in      a,(31h)         ; machine check: FFH = PC-8001
+        cp      0ffh
+        call    nz,0f16ch       ; PC-8801 only: switch ROM (to N-BASIC side)
+        ld      bc,MSG          ; BC -> "Hellorld!" string
+LOOP:
+        ld      a,(bc)          ; get one character
+        cp      00h             ; end of string ?
+        jp      z,DONE          ; yes -> finish
+        call    0257h           ; print character in A
+        inc     bc              ; next character
+        jp      LOOP
+
+DONE:
+        in      a,(31h)         ; machine check again: FFH = PC-8001
+        cp      0ffh
+        call    nz,0f175h       ; PC-8801 only: switch ROM back
+        rst     38h
+
+MSG:
+        db      "Hellorld!",00h
+
+        end
+```
+
+The full source (Macro Assembler AS format) is also available as Microcomputers/PC-8x01.asm in [pull request #19](https://github.com/Nakazoto/Hellorld/pull/19).
 
 ## Northstar Advantage
 The Northstar Advantage was released in 1982 and came packing with the NorthStar 5-1/4 floppy disk sub-system, a high-resolution display, a Z80 with optional 8088 co-processor card, 64k of RAM (expandable up to 256k). Much like the DEC Rainbow, this was a true tri-boot system that could boot CP/M, NS-GDOS, or MS-DOS. Unfortunately, also like the Rainbow, the 8088 co-processor card wasn’t compatible with other PC-DOS versions, and not very much software was developed for the system. However, where we’re going, we don’t need no stinking software, we have assembly!
